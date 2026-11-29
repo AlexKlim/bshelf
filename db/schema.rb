@@ -70,7 +70,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_120000) do
     t.index ["user_id", "title_key"], name: "index_books_on_user_id_and_title_key"
     t.index ["user_id"], name: "index_books_on_user_id"
     t.index ["uuid"], name: "index_books_on_uuid", unique: true
-    t.check_constraint "genre::text = ANY (ARRAY['fiction'::character varying::text, 'fantasy'::character varying::text, 'crime'::character varying::text, 'psychology'::character varying::text, 'business'::character varying::text, 'science'::character varying::text, 'history'::character varying::text, 'other'::character varying::text])", name: "books_genre"
+    t.check_constraint "genre::text = ANY (ARRAY['fiction'::character varying, 'fantasy'::character varying, 'crime'::character varying, 'psychology'::character varying, 'business'::character varying, 'science'::character varying, 'history'::character varying, 'other'::character varying]::text[])", name: "books_genre"
   end
 
   create_table "catalog_books", force: :cascade do |t|
