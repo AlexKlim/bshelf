@@ -139,6 +139,18 @@ RSpec.describe "MCP endpoint" do
       expect(reading.edition.format).to eq("audio")
     end
 
+    it "marks a book as being read now, new or from the want list" do
+      tool_result(token, "add_book", title: "Дюна", status: "in_progress", format: "audio", started_at: "2026-11-20")
+      expect(user.readings.sole).to have_attributes(status: "in_progress", started_at: Time.zone.parse("2026-11-20"))
+
+      wanted = create(:book, user:, title: "Солярис", status: "want", format: "unknown")
+      result = tool_result(token, "add_book", title: "Солярис", status: "in_progress", format: "ebook")
+
+      expect(result.dig("structuredContent", "code")).to eq("updated")
+      expect(wanted.editions.sole).to have_attributes(format: "ebook")
+      expect(wanted.editions.sole.reading).to have_attributes(status: "in_progress", started_at: be_present)
+    end
+
     it "reports a duplicate instead of adding it twice" do
       existing = create(:book, user:, title: "Дюна", author: "Герберт", status: "want")
 

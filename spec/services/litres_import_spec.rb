@@ -56,6 +56,25 @@ RSpec.describe LitresImport do
     expect(edition(2).book.cover_url).to be_nil
   end
 
+  it "takes over the edition added by hand instead of adding a second one" do
+    book = create(:book, user:, title: "Начни с «Зачем?»", author: "Саймон Синек", format: "audio", status: "done",
+      finished_at: Time.zone.parse("2026-11-28"))
+    hand_reading = book.editions.sole.reading
+    plain = create(:book, user:, title: "От хорошего к великому", author: "Джим Коллинз", format: "unknown", status: "want")
+
+    described_class.call(user, [
+      art(1, "Начни с «Зачем?»", persons: [ { "role" => "author", "full_name" => "Саймон Синек" } ]).merge("status" => "in_progress"),
+      art(2, "От хорошего к великому", persons: [ { "role" => "author", "full_name" => "Джим Коллинз" } ])
+    ])
+
+    expect(book.editions.reload.sole).to eq(edition(1))
+    expect(edition(1).reading).to have_attributes(status: "done", status_source: "manual",
+      finished_at: Time.zone.parse("2026-11-28"))
+    expect(StatusChange.where(reading_id: hand_reading.id)).to be_empty
+    expect(plain.editions.reload.sole).to eq(edition(2))
+    expect(edition(2).reading).to have_attributes(status: "owned", status_source: "litres")
+  end
+
   it "skips entries without an id or a title" do
     expect(described_class.call(user, [ { "id" => 3 }, { "title" => "x" } ])[:books]).to eq(0)
   end
