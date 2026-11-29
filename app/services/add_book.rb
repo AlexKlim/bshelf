@@ -28,11 +28,31 @@ class AddBook
         external_id: store && external_id)
       reading = edition.create_reading!(user: book.user, status:, status_source:, **dates)
       StatusChange.create!(user: book.user, reading:, to_status: status, source: status_source)
+      absorb_twins(edition) if edition.external_id
       edition
     end
   end
 
-  def self.record(book, status:, format:, source:, finished_at: nil)
+  def self.absorb_twins(edition)
+    rank = StatusResolver::STATUS_RANK
+    edition.book.with_lock do
+      mine = edition.reading
+      twins = edition.book.editions.includes(:reading).where(store: nil).where(format: [ edition.format, "unknown" ])
+      twins.where.not(id: edition.id).find_each do |twin|
+        if (theirs = twin.reading&.lock!)
+          if rank[theirs.status] >= rank[mine.status]
+            mine.update!(theirs.slice(:status, :status_source, *StatusResolver::DATE_FIELDS))
+          else
+            mine.update!(theirs.slice(*StatusResolver::DATE_FIELDS).compact.reject { |field, _| mine[field] })
+          end
+          StatusChange.where(reading_id: theirs.id).update_all(reading_id: mine.id)
+        end
+        twin.destroy!
+      end
+    end
+  end
+
+  def self.record(book, status:, format:, source:, started_at: nil, finished_at: nil)
     return if status == "want"
 
     rank = StatusResolver::STATUS_RANK
@@ -41,12 +61,12 @@ class AddBook
       edition = editions.find { it.format == format } || editions.find do
         format == "unknown" || it.format == "unknown" || (it.store.nil? && it.reading&.status == "want")
       end
-      next add_edition(book, status:, format:, source:, finished_at:) unless edition
+      next add_edition(book, status:, format:, source:, started_at:, finished_at:) unless edition
       next if rank[status] <= rank.fetch(edition.reading&.status, -1)
 
       edition.update!(format:) unless format == "unknown"
       reading = edition.reading || edition.create_reading!(user: book.user, status: "want", status_source: "manual")
-      StatusResolver.manual!(reading, status:, **ReadingDates.parse(finished_at:).compact)
+      StatusResolver.manual!(reading, status:, **ReadingDates.parse(started_at:, finished_at:).compact)
       edition
     end
   end
