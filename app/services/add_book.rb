@@ -39,9 +39,11 @@ class AddBook
       mine = edition.reading
       twins = edition.book.editions.includes(:reading).where(store: nil).where(format: [ edition.format, "unknown" ])
       twins.where.not(id: edition.id).find_each do |twin|
-        if (theirs = twin.reading)
+        if (theirs = twin.reading&.lock!)
           if rank[theirs.status] >= rank[mine.status]
-            mine.update!(theirs.slice(:status, :status_source, :started_at, :finished_at, :total_minutes))
+            mine.update!(theirs.slice(:status, :status_source, *StatusResolver::DATE_FIELDS))
+          else
+            mine.update!(theirs.slice(*StatusResolver::DATE_FIELDS).compact.reject { |field, _| mine[field] })
           end
           StatusChange.where(reading_id: theirs.id).update_all(reading_id: mine.id)
         end

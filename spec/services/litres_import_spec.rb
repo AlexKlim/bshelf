@@ -75,6 +75,16 @@ RSpec.describe LitresImport do
     expect(edition(2).reading).to have_attributes(status: "owned", status_source: "litres")
   end
 
+  it "keeps the start date entered by hand when the store knows more about the status" do
+    book = create(:book, user:, title: "Солярис", author: "Станислав Лем", format: "audio", status: "in_progress",
+      started_at: Time.zone.parse("2026-11-20"))
+
+    described_class.call(user, [ art(1, "Солярис", persons: [ { "role" => "author", "full_name" => "Станислав Лем" } ]).merge("status" => "done") ])
+
+    expect(book.editions.reload.sole.reading).to have_attributes(status: "done", status_source: "litres",
+      started_at: Time.zone.parse("2026-11-20"))
+  end
+
   it "skips entries without an id or a title" do
     expect(described_class.call(user, [ { "id" => 3 }, { "title" => "x" } ])[:books]).to eq(0)
   end
