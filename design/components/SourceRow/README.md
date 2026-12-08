@@ -1,9 +1,9 @@
 # SourceRow
 
-Строка источника на экране «Источники»: имя, когда был последний синк, одно действие.
+A source row on the "Sources" screen: the name, when the last sync was, one action.
 
-**Что передаёт потребитель:** имя источника (Литрес, Kindle, Выгрузка Amazon), мета-строку («Последний синк 12 дней назад · 148 книг»), состояние и действие. Ошибка последнего синка заменяет мету текстом в `bs-source__meta--error`.
+**What the consumer passes:** the source name (Litres, Kindle, Amazon export), the meta line ("Last sync 12 days ago · 148 books"), the state and the action. An error from the last sync replaces the meta with text in `bs-source__meta--error`.
 
-**Действия:** Литрес «Войти и обновить» (пароль не хранится, синк сразу после входа), Kindle «Sync Kindle» (вход в удалённом браузере с раскрытием «Пароль не сохраняется»), выгрузка «Загрузить архив» или неактивная «Ждём архив». Во время синка кнопка `aria-busy`, после него мета показывает «+12 книг, 40 хайлайтов».
+**Actions:** Litres "Sign in and refresh" (the password is not stored, the sync runs right after sign in), Kindle "Sync Kindle" (sign in in a remote browser with the "The password is not saved" disclosure), the export "Upload archive" or the inactive "Waiting for archive". During a sync the button gets `aria-busy`, after it the meta shows "+12 books, 40 highlights".
 
-**Не делайте:** не превращайте строки в карточки. Не прячьте ошибку в иконку без текста.
+**Don't:** do not turn rows into cards. Do not hide the error in an icon with no text.

@@ -1,19 +1,19 @@
 # BookSpread
 
-Открытая книга вместо карточки книги: тканевый переплёт, две страницы, корешок между ними и стопки страниц по внешним краям.
+An open book in place of a book card: a cloth binding, two pages, the spine between them and stacks of pages along the outer edges.
 
-**Устройство:** `div.bs-book` (задаёт контейнер) > `article.bs-spread.bs-cloth--<ткань>` (переплёт той же ткани, что корешок на полке) > `section.bs-page.bs-page--left` и `section.bs-page.bs-page--right`. Каждая страница уходит в тень у корешка (`page-shade`), снаружи виден обрез страниц (`page-edge`), внизу колонцифра `bs-page__folio`.
+**Structure:** `div.bs-book` (sets the container) > `article.bs-spread.bs-cloth--<cloth>` (a binding in the same cloth as the spine on the shelf) > `section.bs-page.bs-page--left` and `section.bs-page.bs-page--right`. Each page goes into shadow at the spine (`page-shade`), the page edge shows on the outside (`page-edge`), the page number `bs-page__folio` sits at the bottom.
 
-**Что передаёт потребитель:**
-- левая страница - титул (`bs-title-page`): обложка (`img.bs-cover` или блок `bs-cover bs-cloth--<ткань>` с названием, если обложки нет), автор прописными, название, разделитель `bs-ornament`, выходные данные `bs-colophon` (строка на издание: иконка формата, формат и магазин, статус и дата), строка «Вы купили эту книгу дважды», если изданий из разных магазинов два
-- правая страница: колонтитул с названием, заметки (`bs-note`, шрифт `hand`), хайлайты (`bs-highlight` с `mark`), «Ещё N хайлайтов» после первых пяти, внизу мелко «Разъединить издания» или «Объединить»
+**What the consumer passes:**
+- left page - the title page (`bs-title-page`): the cover (`img.bs-cover`, or a `bs-cover bs-cloth--<cloth>` block with the title if there is no cover), the author in capitals, the title, the `bs-ornament` divider, the colophon `bs-colophon` (one line per edition: format icon, format and store, status and date), the line "You bought this book twice" if there are two editions from different stores
+- right page: a running head with the title, notes (`bs-note`, `hand` font), highlights (`bs-highlight` with `mark`), "N more highlights" after the first five, and at the bottom in small type "Unmerge editions" or "Merge"
 
-**Ширина:** раскладку выбирает ширина самой книги, а не окна. От 640px две страницы рядом. Уже 640px остаётся та же книга с переплётом и обрезом, видна одна страница, вторая листается свайпом со snap. На любой ширине книга открывается поверх шкафа в Radix Dialog с затемнением, шкаф остаётся под ним. Esc закрывает, кроме Esc в поле ввода.
+**Width:** the layout is chosen by the width of the book itself, not the window. From 640px the two pages sit side by side. Below 640px it is the same book with the binding and page edge, one page shows and the second is reached by a swipe with snap. At any width the book opens over the bookcase in a Radix Dialog with a dimmed backdrop, the bookcase stays under it. Esc closes it, except Esc in an input field.
 
-**Движение:** разворот лежит в `div.bs-book__frame`, поверх правой половины - переплёт обложки `bs-flap`. Книга вылетает из корешка (`bs-fly`), затем обложка поворачивается на -180°, разворот смещается в центр, левая страница открывается на середине поворота. Уже 640px обложка закрывает одну страницу и открывает её на месте. Подробности и длительности - в разделе «Движение» `design/README.md`. Когда анимация кончилась, обложка убирается из разметки. При `prefers-reduced-motion` её нет совсем.
+**Motion:** the spread lies in `div.bs-book__frame`, and over the right half lies the cover flap `bs-flap`. The book flies out of the spine (`bs-fly`), then the cover turns -180°, the spread moves to the center, and the left page opens halfway through the turn. Below 640px the cover covers one page and opens it in place. Details and durations are in the Motion section of `design/README.md`. When the animation ends, the cover is removed from the markup. With `prefers-reduced-motion` it is not there at all.
 
-**Фокус:** при открытии на названии книги, после закрытия на корешке или строке, с которых открыли.
+**Focus:** on open, on the book title. After close, on the spine or row it was opened from.
 
-**Состояния:** загрузка - титул из данных полки, текст правой страницы приходит следом. Нет заметок - тихая кнопка «Добавить заметку» на месте заметок. Ошибка - «Не удалось загрузить» и «Повторить» на странице.
+**States:** loading - the title page comes from the shelf data, the right page text arrives after it. No notes - a quiet "Add note" button where the notes go. Error - "Could not load the book" and "Try again" on the page.
 
-**Не делайте:** не кладите на страницы карточки, плашки и строки с рамками. Не растягивайте одну страницу на всю ширину. Не ставьте на разворот главную кнопку.
+**Don't:** do not put cards, badges or bordered rows on the pages. Do not stretch one page to the full width. Do not put a primary button on the spread.

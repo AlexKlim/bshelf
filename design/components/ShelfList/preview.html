@@ -1,6 +1,6 @@
-<!-- @dsCard group="Шкаф" height=470 subtitle="Вид «Список»: те же полки строками, переключатель запоминается" -->
+<!-- @dsCard group="Bookcase" height=470 subtitle="List view: the same shelves as rows, the switch is remembered" -->
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>ShelfList</title>
@@ -11,23 +11,23 @@
 </head>
 <body>
 <fieldset class="bs-choices toggle">
-  <legend class="sr" style="position:absolute;clip-path:inset(50%)">Вид</legend>
-  <label class="bs-choice"><input type="radio" name="view" id="v-case"><span>Шкаф</span></label>
-  <label class="bs-choice"><input type="radio" name="view" id="v-list" checked><span>Список</span></label>
+  <legend class="sr" style="position:absolute;clip-path:inset(50%)">View</legend>
+  <label class="bs-choice"><input type="radio" name="view" id="v-case"><span>Bookcase</span></label>
+  <label class="bs-choice"><input type="radio" name="view" id="v-list" checked><span>List</span></label>
 </fieldset>
 <section class="bs-list" aria-labelledby="l-now">
-  <h2 class="bs-list__head" id="l-now">Сейчас · 2</h2>
+  <h2 class="bs-list__head" id="l-now">Now · 2</h2>
   <ul>
-    <li><button class="bs-row" type="button"><span class="bs-row__spine bs-cloth--navy" aria-hidden="true"></span><span class="bs-row__body"><span class="bs-row__title">Project Hail Mary</span><span class="bs-row__author">Andy Weir</span></span><span class="bs-status bs-status--strong"><i class="bs-ico bs-ico-ebook" aria-hidden="true"></i>Читаю</span></button></li>
-    <li><button class="bs-row" type="button"><span class="bs-row__spine bs-cloth--slate" aria-hidden="true"></span><span class="bs-row__body"><span class="bs-row__title">Дюна</span><span class="bs-row__author">Фрэнк Герберт</span></span><span class="bs-status bs-status--strong"><i class="bs-ico bs-ico-audio" aria-hidden="true"></i>Слушаю</span></button></li>
+    <li><button class="bs-row" type="button"><span class="bs-row__spine bs-cloth--navy" aria-hidden="true"></span><span class="bs-row__body"><span class="bs-row__title">Project Hail Mary</span><span class="bs-row__author">Andy Weir</span></span><span class="bs-status bs-status--strong"><i class="bs-ico bs-ico-ebook" aria-hidden="true"></i>Reading</span></button></li>
+    <li><button class="bs-row" type="button"><span class="bs-row__spine bs-cloth--slate" aria-hidden="true"></span><span class="bs-row__body"><span class="bs-row__title">Dune</span><span class="bs-row__author">Frank Herbert</span></span><span class="bs-status bs-status--strong"><i class="bs-ico bs-ico-audio" aria-hidden="true"></i>Listening</span></button></li>
   </ul>
 </section>
 <section class="bs-list" aria-labelledby="l-2025">
   <h2 class="bs-list__head" id="l-2025">2025 · 18</h2>
   <ul>
-    <li><button class="bs-row" type="button"><span class="bs-row__spine bs-cloth--oxblood" aria-hidden="true"></span><span class="bs-row__body"><span class="bs-row__title">Мастер и Маргарита</span><span class="bs-row__author">Михаил Булгаков</span></span><span class="bs-status"><i class="bs-ico bs-ico-audio" aria-hidden="true"></i>Прослушал · март</span></button></li>
-    <li><button class="bs-row" type="button"><span class="bs-row__spine bs-cloth--ochre" aria-hidden="true"></span><span class="bs-row__body"><span class="bs-row__title">Пикник на обочине</span><span class="bs-row__author">Аркадий и Борис Стругацкие</span></span><span class="bs-status"><span class="bs-status__formats"><i class="bs-ico bs-ico-audio" aria-hidden="true"></i><i class="bs-ico bs-ico-ebook" aria-hidden="true"></i></span>Май</span></button></li>
-    <li><button class="bs-row" type="button"><span class="bs-row__spine bs-cloth--sage" aria-hidden="true"></span><span class="bs-row__body"><span class="bs-row__title">The Remains of the Day</span><span class="bs-row__author">Kazuo Ishiguro</span></span><span class="bs-status"><i class="bs-ico bs-ico-ebook" aria-hidden="true"></i>Прочитал · авг</span></button></li>
+    <li><button class="bs-row" type="button"><span class="bs-row__spine bs-cloth--oxblood" aria-hidden="true"></span><span class="bs-row__body"><span class="bs-row__title">The Master and Margarita</span><span class="bs-row__author">Mikhail Bulgakov</span></span><span class="bs-status"><i class="bs-ico bs-ico-audio" aria-hidden="true"></i>Listened · Mar</span></button></li>
+    <li><button class="bs-row" type="button"><span class="bs-row__spine bs-cloth--ochre" aria-hidden="true"></span><span class="bs-row__body"><span class="bs-row__title">Roadside Picnic</span><span class="bs-row__author">Arkady and Boris Strugatsky</span></span><span class="bs-status"><span class="bs-status__formats"><i class="bs-ico bs-ico-audio" aria-hidden="true"></i><i class="bs-ico bs-ico-ebook" aria-hidden="true"></i></span>May</span></button></li>
+    <li><button class="bs-row" type="button"><span class="bs-row__spine bs-cloth--sage" aria-hidden="true"></span><span class="bs-row__body"><span class="bs-row__title">The Remains of the Day</span><span class="bs-row__author">Kazuo Ishiguro</span></span><span class="bs-status"><i class="bs-ico bs-ico-ebook" aria-hidden="true"></i>Read · Aug</span></button></li>
   </ul>
 </section>
 </body>

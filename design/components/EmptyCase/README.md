@@ -1,14 +1,14 @@
 # EmptyCase
 
-Первый экран после регистрации: пустые полки и лист с тремя способами наполнить шкаф.
+The first screen after sign up: empty shelves and a sheet with three ways to fill the bookcase.
 
-**Устройство:** `div.bs-empty` кладёт друг на друга пустой `bs-case` (две полки без корешков, `aria-hidden`) и лист `section.bs-onboard` на `page-paper` с путями `bs-path`.
+**Structure:** `div.bs-empty` stacks an empty `bs-case` (two shelves with no spines, `aria-hidden`) and the sheet `section.bs-onboard` on `page-paper` with `bs-path` paths.
 
-**Пути, по порядку:**
-1. «Войти в Литрес» - главная кнопка, полка наполняется сразу. Подпись «Пароль не хранится».
-2. «Запросить историю Kindle» - открывает инструкцию по запросу выгрузки у Amazon. После запроса кнопка неактивна, подпись показывает ожидание: «Запрошено 25 октября. Amazon готовит архив, обычно 1-3 дня.» Когда архив готов, об этом скажет баннер над шкафом.
-3. «Добавить книгу» - тихая кнопка, открывает `EntryForm`.
+**Paths, in order:**
+1. "Sign in to Litres" - the primary button, the shelf fills at once. Caption "The password is not stored".
+2. "Request Kindle history" - opens the instructions for requesting an export from Amazon. After the request the button is inactive and the caption shows the wait: "Requested October 25. Amazon is preparing the archive, usually 1-3 days." When the archive is ready, a banner above the bookcase says so.
+3. "Add book" - a quiet button, opens `EntryForm`.
 
-**Когда убирать:** лист исчезает, как только на полке появилась первая книга. Кнопка «Добавить книгу» остаётся на шкафу всегда.
+**When to remove:** the sheet goes away as soon as the first book is on the shelf. The "Add book" button always stays on the bookcase.
 
-**Не делайте:** не превращайте пути в три одинаковые карточки. Не ставьте вторую главную кнопку. Не пишите «Добро пожаловать».
+**Don't:** do not turn the paths into three identical cards. Do not add a second primary button. Do not write "Welcome".

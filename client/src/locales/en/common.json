@@ -472,8 +472,8 @@
     "assistantTitle": "Ask your assistant",
     "assistantLead": "Connect Book Shelf to Claude, and it answers from your shelf: what you have read, what you wanted to read, how much you listened to this year.",
     "chat": [
-      "Have I read \"Солярис\"?",
-      "Yes, you listened to \"Солярис\" by Станислав Лем in March 2024, an audiobook from Litres.",
+      "Have I read \"Solaris\"?",
+      "Yes, you listened to \"Solaris\" by Stanisław Lem in March 2024, an audiobook from Litres.",
       "Add Klara and the Sun to Want",
       "Done, the book is on the Want shelf."
     ],

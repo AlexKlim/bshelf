@@ -1,11 +1,11 @@
 # BookCover
 
-Закрытая книга лицом к человеку: второй шаг жеста, после выдвинутого корешка и перед разворотом. В клиенте её роль играет переплёт обложки `bs-flap` поверх разворота: та же ткань, тот же ярлык `bs-closed__label` или суперобложка `bs-closed__jacket`.
+The closed book facing the person: the second step of the gesture, after the pulled-out spine and before the spread. In the client this role is played by the cover flap `bs-flap` over the spread: the same cloth, the same label `bs-closed__label` or dust jacket `bs-closed__jacket`.
 
-**Устройство:** `div.bs-closed.bs-cloth--<ткань>` - переплёт той же ткани, что корешок и разворот. Слева канавка у корешка, справа и снизу виден обрез страниц. Если у книги есть обложка из каталога, она лежит поверх как суперобложка (`img.bs-closed__jacket`). Если обложки нет, на ткань наклеен бумажный ярлык `bs-closed__label` с автором и названием. Иконки форматов в правом нижнем углу (`bs-closed__format`).
+**Structure:** `div.bs-closed.bs-cloth--<cloth>` - a binding in the same cloth as the spine and the spread. On the left a groove by the spine, on the right and at the bottom the page edge shows. If the book has a cover from the catalog, it lies on top as a dust jacket (`img.bs-closed__jacket`). If there is no cover, a paper label `bs-closed__label` with the author and title is glued onto the cloth. Format icons sit in the bottom right corner (`bs-closed__format`).
 
-**Что передаёт потребитель:** ткань, обложку или название и автора, форматы, `aria-label`.
+**What the consumer passes:** cloth, cover or title and author, formats, `aria-label`.
 
-**Движение:** книга открывается поверх шкафа в диалоге на любой ширине. Закрытая книга вылетает с места корешка, маленькая и повёрнутая (`scale(.16) rotateY(75deg)`), к центру и поворачивается обложкой к человеку за `--dur-take` 420ms. Затем обложка `bs-flap` (`transform-origin` слева, обратная сторона скрыта) поворачивается на -180° за `--dur-open` 560ms и открывает `BookSpread`. Обложка не ждёт нажатия, это промежуточный кадр. При `prefers-reduced-motion` шаг пропускается, разворот появляется сразу.
+**Motion:** the book opens over the bookcase in a dialog at any width. The closed book flies out from the spine's place, small and turned (`scale(.16) rotateY(75deg)`), to the center and turns its cover to the person over `--dur-take` 420ms. Then the cover `bs-flap` (`transform-origin` on the left, back face hidden) turns -180° over `--dur-open` 560ms and reveals `BookSpread`. The cover does not wait for a tap, it is an in-between frame. With `prefers-reduced-motion` the step is skipped and the spread appears at once.
 
-**Не делайте:** не ставьте на обложку кнопки и статусы. Не показывайте её отдельным экраном.
+**Don't:** do not put buttons or statuses on the cover. Do not show it as a separate screen.

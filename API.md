@@ -179,7 +179,7 @@ If several books match and exactly one has the query as its whole title, only th
 }
 ```
 
-`cloth` is the spine cloth (design README «Корешки»): `oxblood`, `bottle`, `navy`, `plum`, `slate`, `ochre`, `sage` or `linen`, the nearest to the cover's dominant colour in OKLab, or a stable pick by book id while there is no cover. Never null. `language` (ISO 639-1, sets the spine text direction), `page_count` and `audio_minutes` (spine width) are null until a source or the catalog knows them.
+`cloth` is the spine cloth (design README "Spines"): `oxblood`, `bottle`, `navy`, `plum`, `slate`, `ochre`, `sage` or `linen`, the nearest to the cover's dominant colour in OKLab, or a stable pick by book id while there is no cover. Never null. `language` (ISO 639-1, sets the spine text direction), `page_count` and `audio_minutes` (spine width) are null until a source or the catalog knows them.
 
 `bought_twice` is true when the book has editions from both stores ("You bought this book twice"). `merges` lists merges into this book that can still be undone with `DELETE /merges/:id`.
 
@@ -232,7 +232,7 @@ Tools return `structuredContent` with codes and data (the REST shapes: search an
 | `search_shelf` | `query` | same as `GET /search` |
 | `list_shelf` | `status` (`done`, `in_progress`, `want`, `owned`), `format` (`audio` or `text`), `year` (for `done`), `offset`, `limit` (default 50, max 100) | `{ status, format, year, total, offset, books: BookSummary[] }`, newest first like the shelves |
 | `get_book` | `book_id` | `{ book: BookDetail }` |
-| `add_book` | `title`, `author`, `status` (default `want`), `format` (default `unknown`), `finished_at` (`YYYY-MM-DD`) | `{ code: "added", "updated" or "duplicate", book: BookSummary }`; the edition `source` is `mcp`. A book already on the shelf matches by title across scripts and by the title before brackets or a colon ("Реворк" finds "Rework (Бизнес без предрассудков)"); a started, owned or finished status above the stored one is recorded on the edition of that format, else on a `want` edition with no store or an `unknown` format one, else as a new edition: `updated` |
+| `add_book` | `title`, `author`, `status` (default `want`, `in_progress` for a book read or listened to now), `format` (default `unknown`), `started_at` and `finished_at` (`YYYY-MM-DD`) | `{ code: "added", "updated" or "duplicate", book: BookSummary }`; the edition `source` is `mcp`. A book already on the shelf matches by title across scripts and by the title before brackets or a colon ("Реворк" finds "Rework (Бизнес без предрассудков)"); a started, owned or finished status above the stored one is recorded on the edition of that format, else on a `want` edition with no store or an `unknown` format one, else as a new edition: `updated` |
 | `remove_book` | `book_id` | `{ code: "removed", book: BookSummary }`, same as `DELETE /books/:id`; marked destructive |
 | `reading_stats` | `year` (default current), `author` (substring) | `{ year, author, total, listened, read, top_authors, years, books }` |
 

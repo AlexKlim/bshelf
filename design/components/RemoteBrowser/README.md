@@ -1,15 +1,15 @@
 # RemoteBrowser
 
-Экраны входа через браузер на сервере: «Sync Kindle» с 2FA и капча Литрес. Человек видит живую трансляцию браузера и вводит данные сам, пароль не сохраняется.
+Sign-in screens through a browser on the server: "Sync Kindle" with 2FA and the Litres captcha. The person sees a live stream of the browser and enters the data themselves, the password is not saved.
 
-**Шаги по порядку:**
-1. **Раскрытие.** «Вы входите в Amazon в браузере на нашем сервере.» и три факта (`bs-facts`): пароль не сохраняется, сессия удаляется после синка, за кодом 2FA можно уйти. «Продолжить» и «Отмена».
-2. **Очередь** (если браузеры заняты). Тот же лист: «Браузер занят, вы следующий» и позиция в очереди.
-3. **Подключение.** Скелетон браузера в `bs-session__view`.
-4. **Вход.** Трансляция 390px на весь экран, системная клавиатура. Сверху таймер 5:00 (`bs-session__timer`, `role="timer"`) с полоской остатка времени: задайте `--left` в процентах на `bs-session__bar`. Последняя минута - `bs-session__timer--low`. «Отменить» всегда виден. Ушли в другое приложение за кодом - при возврате переподключаемся к той же сессии, таймер продолжает идти.
-5. **Сбор данных.** Шаги с иконками `done` и `progress` (`is-pending`), `aria-live`. Можно уйти, результат придёт баннером.
-6. **Результат.** «+12 книг, 40 хайлайтов» или причина: «Сессия прервана, войдите снова», «Время вышло», «Amazon не пустил вход».
+**Steps in order:**
+1. **Disclosure.** "You sign in to Amazon in a browser on our server." and three facts (`bs-facts`): the password is not saved, the session is deleted after the sync, you can leave for the 2FA code. "Continue" and "Cancel".
+2. **Queue** (if the browsers are busy). The same sheet: "The browser is busy, you are next" and the place in the queue.
+3. **Connecting.** A browser skeleton in `bs-session__view`.
+4. **Sign in.** A 390px stream on the full screen, the system keyboard. At the top a 5:00 timer (`bs-session__timer`, `role="timer"`) with a bar of the time left: set `--left` in percent on `bs-session__bar`. The last minute is `bs-session__timer--low`. "Cancel" is always visible. If the person leaves for another app to get the code, on return we reconnect to the same session and the timer keeps running.
+5. **Collecting data.** Steps with `done` and `progress` icons (`is-pending`), `aria-live`. The person can leave, the result comes as a banner.
+6. **Result.** "+12 books, 40 highlights" or the reason: "The session was interrupted, sign in again", "Time is up", "Amazon did not let you in".
 
-**Что передаёт потребитель:** поток трансляции, оставшееся время, шаги сбора, итог.
+**What the consumer passes:** the stream, the time left, the collection steps, the outcome.
 
-**Не делайте:** не рисуйте поверх трансляции свой интерфейс Amazon. Не прячьте «Отменить». Не просите пароль в своём поле.
+**Don't:** do not draw your own Amazon interface over the stream. Do not hide "Cancel". Do not ask for the password in your own field.

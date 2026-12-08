@@ -1,9 +1,9 @@
 # Button
 
-Кнопка действия в трёх весах: `bs-btn--primary`, `bs-btn--secondary`, `bs-btn--quiet`, плюс мелкий размер `bs-btn--sm`.
+An action button in three weights: `bs-btn--primary`, `bs-btn--secondary`, `bs-btn--quiet`, plus the small size `bs-btn--sm`.
 
-**Что передаёт потребитель:** текст действия глаголом («Войти в Литрес», «Записать», «Синхронизировать»), при желании иконку `bs-ico` перед текстом.
+**What the consumer passes:** the action as a verb ("Sign in to Litres", "Write it in", "Sync"), optionally a `bs-ico` icon before the text.
 
-**Правила:** одна `primary` на экран. `secondary` для действий в строках «Источников». `quiet` для ссылочных действий и действий внутри баннера и разворота. Во время запроса ставьте `aria-busy="true"` и меняйте текст на процесс («Синхронизирую…»). Высота всегда не меньше `touch-min`, даже у `sm`.
+**Rules:** one `primary` per screen. `secondary` for actions in the "Sources" rows. `quiet` for link-like actions and for actions inside a banner and the spread. During a request set `aria-busy="true"` and change the text to the process ("Syncing..."). The height is never less than `touch-min`, even for `sm`.
 
-**Не делайте:** не добавляйте кнопкам тени и градиенты. Не пишите «ОК» и «Да», называйте действие.
+**Don't:** do not add shadows or gradients to buttons. Do not write "OK" or "Yes", name the action.

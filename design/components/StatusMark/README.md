@@ -1,9 +1,9 @@
 # StatusMark
 
-Строка статуса книги: иконка статуса или формата и текст «Статус · дата» из общего словаря.
+A book's status line: a status or format icon and the text "Status · date" from the shared vocabulary.
 
-**Что передаёт потребитель:** статус (Хочу, На полке, Читаю или Слушаю, Прочитал или Прослушал), формат издания (от него зависит форма глагола), дату, уже отформатированную через `Intl`. Иконка статуса - `bs-ico-want|owned|progress|done`. Когда важнее формат (подпись над полкой, ответ поиска), вместо иконки статуса ставьте `bs-status__formats` с одной или двумя иконками формата.
+**What the consumer passes:** the status (Want, Owned, Reading or Listening, Read or Listened), the edition format (the verb form depends on it), the date already formatted with `Intl`. The status icon is `bs-ico-want|owned|progress|done`. When the format matters more (the caption above the shelf, the search answer), put `bs-status__formats` with one or two format icons in place of the status icon.
 
-**Варианты:** обычный `bs-status` (`ink-muted`) и `bs-status--strong` (`ink`) для текущей книги и изданий на развороте.
+**Variants:** the regular `bs-status` (`ink-muted`) and `bs-status--strong` (`ink`) for the current book and the editions on the spread.
 
-**Не делайте:** не красьте статусы цветом, статус кодируют полка, иконка и слово. Не придумывайте синонимы вне словаря из README.
+**Don't:** do not color statuses, the shelf, the icon and the word carry the status. Do not invent synonyms outside the vocabulary in README.

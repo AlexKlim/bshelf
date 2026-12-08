@@ -1,13 +1,13 @@
 # Shelf
 
-Полка шкафа: задняя стенка, ряд корешков, планка с латунной табличкой, плюс подпись над полкой для выдвинутой книги.
+A bookcase shelf: the back wall, a row of spines, a shelf plank with a brass plaque, plus a caption above the shelf for the pulled-out book.
 
-**Что передаёт потребитель:** название полки и число книг для таблички («Сейчас · 3», «2025 · 18»), список корешков (`Spine`) в порядке полки. Полки собираются в `bs-case` сверху вниз: «Сейчас», «Хочу», годы по убыванию, «Без даты».
+**What the consumer passes:** the shelf name and book count for the plaque ("Now · 3", "2025 · 18"), the list of spines (`Spine`) in shelf order. Shelves stack in `bs-case` from top to bottom: "Now", "Want", years in descending order, "No date".
 
-**Разметка:** `section.bs-shelf` с `h2.bs-shelf__plaque`, `ul.bs-shelf__row` и `div.bs-shelf__plank`. Заголовок идёт первым в DOM, CSS сам ставит табличку на планку.
+**Markup:** `section.bs-shelf` with `h2.bs-shelf__plaque`, `ul.bs-shelf__row` and `div.bs-shelf__plank`. The heading comes first in the DOM, CSS puts the plaque on the plank.
 
-**Подпись над полкой** (`bs-caption`): на телефоне после первого касания по корешку показывается над полкой рядом с книгой. Внутри название, автор и `StatusMark`. Касание по подписи открывает книгу так же, как второе касание по корешку. На десктопе подписи нет, наведение выдвигает книгу, клик открывает.
+**Caption above the shelf** (`bs-caption`): on a phone, after the first tap on a spine, it shows above the shelf next to the book. Inside are the title, author and `StatusMark`. A tap on the caption opens the book the same way as a second tap on the spine. On desktop there is no caption: hover pulls the book out, a click opens it.
 
-**Делайте:** длинная полка листается вбок, правый край тает. Пустая полка «Хочу» показывает `bs-shelf__empty` «Пока пусто». Стрелки двигают фокус вдоль полки, вверх и вниз между полками.
+**Do:** a long shelf scrolls sideways and its right edge fades. An empty "Want" shelf shows `bs-shelf__empty` "Nothing here yet". Arrow keys move focus along the shelf, and up and down between shelves.
 
-**Не делайте:** не переносите корешки на вторую строку. Не прячьте табличку при прокрутке. Не ставьте больше одной подписи над шкафом.
+**Don't:** do not wrap spines onto a second line. Do not hide the plaque on scroll. Do not show more than one caption above the bookcase.
