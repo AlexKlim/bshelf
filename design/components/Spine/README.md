@@ -1,16 +1,16 @@
 # Spine
 
-Корешок книги на полке: ткань, вертикальное название и автор, иконка формата внизу.
+A book spine on the shelf: cloth, a vertical title and author, a format icon at the bottom.
 
-**Что передаёт потребитель:** название, автор, язык книги (`lang`), ткань (`bs-cloth--<имя>` по правилу из README), ширину и высоту через `--spine-w` и `--spine-h`, форматы (одна или две иконки), `aria-label` вида «Название, автор. Статус, дата».
+**What the consumer passes:** the title, the author, the book language (`lang`), the cloth (`bs-cloth--<name>` per the rule in README), width and height through `--spine-w` and `--spine-h`, the formats (one or two icons), an `aria-label` like "Title, author. Status, date".
 
-**Состояния:**
-- покой - без модификаторов
-- выдвинут - `is-pulled` или `aria-expanded="true"` (первое касание на телефоне, наведение на десктопе)
-- найден поиском - `is-match`
-- узкий - `bs-spine--narrow`, автор скрыт
-- загрузка - `is-loading` на `bs-cloth--blank`, без текста, `aria-hidden`
+**States:**
+- rest - no modifiers
+- pulled out - `is-pulled` or `aria-expanded="true"` (first tap on a phone, hover on desktop)
+- found by search - `is-match`
+- narrow - `bs-spine--narrow`, the author is hidden
+- loading - `is-loading` on `bs-cloth--blank`, no text, `aria-hidden`
 
-**Делайте:** корешок - `button`. Второе нажатие на выдвинутый корешок открывает книгу. Язык ставьте по книге: русский текст повернётся снизу вверх.
+**Do:** the spine is a `button`. A second press on a pulled-out spine opens the book. Set the language from the book: Russian text turns to read bottom to top.
 
-**Не делайте:** не ставьте цвет обложки напрямую, только восемь тканей. Не пишите на корешке статус и дату, они в подписи над полкой. Не делайте корешок ниже `touch-min`.
+**Don't:** do not set the cover color directly, use only the eight cloths. Do not write the status and date on the spine, they are in the caption above the shelf. Do not make the spine smaller than `touch-min`.

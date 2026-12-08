@@ -1,141 +1,141 @@
-Book Shelf - личная полка для аудиокниг из Литрес и книг из Kindle. Интерфейс изображает настоящий книжный шкаф: книги стоят корешком к человеку, выдвигаются, достаются и раскрываются на развороте. Это не дашборд с карточками.
+Book Shelf is a personal shelf for audiobooks from Litres and books from Kindle. The interface shows a real bookcase: books stand with their spines to the reader, slide out, come out and open as a spread. It is not a dashboard with cards.
 
-## Принципы
+## Principles
 
-- **Шкаф, а не карточки.** Главный экран - полки с корешками (`Shelf`, `Spine`). Карточки с цифрами, плитки статистики и вложенные карточки не используйте нигде, включая статистику: там тоже корешки (`YearShelf`).
-- **Сначала ответ.** Поиск «Читал ли я…» отвечает одной строкой («Слушали в 2024 · Литрес») без перехода в книгу (`SearchField`). Совпавшие корешки выдвигаются на своих полках.
-- **Одно главное действие на экране.** Одна кнопка `bs-btn--primary` на экран. Остальное `secondary` или `quiet`.
-- **Один слот для сообщений.** Над шкафом не больше одного баннера (`SourceBanner`), приоритет: ошибка источника > выгрузка готова > напоминание Литрес > возможные дубли.
-- **Телефон в первую очередь.** Поиск сверху, вкладки снизу, все зоны касания не меньше `touch-min`.
-- **Только светлая тема в v1.** Тёмная тема отложена.
+- **A bookcase, not cards.** The main screen is shelves with spines (`Shelf`, `Spine`). Do not use cards with numbers, stat tiles or nested cards anywhere, including stats: there are spines there too (`YearShelf`).
+- **Answer first.** The "Have I read..." search answers in one line ("Listened in 2024 · Litres") without going into the book (`SearchField`). Matching spines slide out on their shelves.
+- **One main action per screen.** One `bs-btn--primary` button per screen. Everything else is `secondary` or `quiet`.
+- **One message slot.** No more than one banner over the bookcase (`SourceBanner`), by priority: source error > export ready > Litres reminder > possible duplicates.
+- **Phone first.** Search on top, tabs at the bottom, every touch target at least `touch-min`.
+- **Light theme only in v1.** The dark theme is postponed.
 
-## Тексты
+## Copy
 
-Голос спокойный и короткий, как подпись на полке. Обращение на «вы». Без восклицательных знаков и эмодзи. Кнопки называют действие с заглавной буквы только в первом слове: «Добавить книгу», «Войти в Литрес», «Записать». Названия книг и авторов показывайте как в источнике, не переводите.
+The voice is calm and short, like a label on a shelf. In Russian the interface uses the polite "вы". No exclamation marks, no emoji. Buttons name the action, with a capital letter only on the first word: "Add book", "Sign in to Litres", "Write it in". Show book titles and authors as the source has them, do not translate them.
 
-Интерфейс на английском и русском, язык по браузеру, переключатель в «Профиле». Все строки через i18n, даты и числа через `Intl`. Один словарь для приложения, шортката и MCP:
+The interface is in English and Russian, the language comes from the browser, with a switch in "Profile". All strings go through i18n, dates and numbers through `Intl`. One vocabulary for the app, the shortcut and MCP:
 
-| Смысл | RU | EN | Иконка |
+| Meaning | RU | EN | Icon |
 | --- | --- | --- | --- |
-| Хочу прочитать или послушать | Хочу | Want | `bs-ico-want` |
-| Куплено, не начато | На полке | Owned | `bs-ico-owned` |
-| В процессе | Читаю / Слушаю | Reading / Listening | `bs-ico-progress` |
-| Готово | Прочитал / Прослушал | Read / Listened | `bs-ico-done` |
-| Формат: аудио | Аудио | Audio | `bs-ico-audio` |
-| Формат: электронная | Книга | E-book | `bs-ico-ebook` |
+| Want to read or listen | Хочу | Want | `bs-ico-want` |
+| Bought, not started | На полке | Owned | `bs-ico-owned` |
+| In progress | Читаю / Слушаю | Reading / Listening | `bs-ico-progress` |
+| Finished | Прочитал / Прослушал | Read / Listened | `bs-ico-done` |
+| Format: audio | Аудио | Audio | `bs-ico-audio` |
+| Format: e-book | Книга | E-book | `bs-ico-ebook` |
 
-Форма статуса зависит от формата издания: аудио «Слушаю», электронная «Читаю». Статус и дата соединяются точкой по центру: «Прослушал · март 2024», «Listened · Mar 2024». Для месяца используйте `Intl.DateTimeFormat` с `{month: "long", year: "numeric"}` и уберите хвост « г.» в русском.
+The status form depends on the edition's format: audio is "Listening", e-book is "Reading". Status and date are joined with a middle dot: "Listened · Mar 2024", "Прослушал · март 2024". For the month use `Intl.DateTimeFormat` with `{month: "long", year: "numeric"}` and drop the trailing " г." in Russian.
 
-Полки: «Сейчас / Now», «Хочу / Want», годы по убыванию, «Без даты / No date».
+Shelves: "Now / Сейчас", "Want / Хочу", years in descending order, "No date / Без даты".
 
-Ответы «Поделиться» и поиска:
+Share and search answers:
 
-| Случай | Ответ |
-| --- | --- |
-| слушал | «Слушали · март 2024» |
-| читал | «Читали · 2023» |
-| и то и другое | «Читали и слушали · 2023, 2024» |
-| в «Хочу» | «В Хочу с мая 2025» |
-| несколько совпадений | «Похожие: 2 книги» и список названий |
-| не найдено | «Не на полке» и кнопки «Хочу», «Читал», «Слушал» |
+| Case | EN | RU |
+| --- | --- | --- |
+| listened | "Listened · Mar 2024" | «Слушали · март 2024» |
+| read | "Read · 2023" | «Читали · 2023» |
+| both | "Read and listened · 2023, 2024" | «Читали и слушали · 2023, 2024» |
+| in "Want" | "In Want since May 2025" | «В Хочу с мая 2025» |
+| several matches | "Similar: 2 books" and a list of titles | «Похожие: 2 книги» и список названий |
+| not found | "Not on the shelf" and the buttons "Want", "Read it", "Listened to it" | «Не на полке» и кнопки «Хочу», «Читал», «Слушал» |
 
-Ошибка говорит, что случилось и что делать: «Литрес не пустил вход: неверный пароль.» + «Войти снова». Ошибка поля пишется у поля, не общим тостом. Про пароли пишите прямо: «Пароль не хранится», «Вы входите в Amazon в браузере на нашем сервере. Пароль не сохраняется, сессия удаляется после синка.»
+An error says what happened and what to do: "Litres refused the sign in: wrong password." + "Sign in again". A field error goes next to the field, not in a shared toast. Be direct about passwords: "The password is not saved", "You sign in to Amazon in a browser on our server. The password is not saved, the session is deleted after the sync."
 
-## Цвет
+## Color
 
-Палитра из пяти мест: комната, книга, шкаф, ткани переплётов, сигналы.
+The palette comes from five places: the room, the book, the bookcase, the binding cloths, the signals.
 
-- Фон страницы `wall`. Шапка, вкладки, поиск, «Источники» на `surface`.
-- Страницы книги (разворот, форма записи) на `page-paper`, с обрезом `page-edge` и тенью у корешка `page-shade`. Подпись над полкой на `paper`.
-- Текст `ink`, вторичный `ink-muted`. Вписанное человеком от руки - только `pen` шрифтом `hand`.
-- Стена `wall` - краска Flügger IN 710, акцент `accent` - NCS S 6010-G30Y. Оба цвета выбраны по реальным краскам, на экране они приближение.
-- `accent` только для фона одной главной кнопки и полосок выбора (вкладка, таймер). Акцентный текст (тихие кнопки, выбранная вкладка) - `accent-text`. Не красьте акцентом декор.
-- Шкаф: задняя стенка `wood-back`, планка `wood-oak`, торец и рама `wood-edge`, табличка `brass`.
-- Ошибки `danger` на `danger-soft`. Прочие сообщения баннера `ink` на `notice-soft`.
-- Хайлайты Kindle подчёркнуты маркером `highlight`, как в самом Kindle.
-- Совпадения поиска на полке обводятся `match`.
+- The page background is `wall`. The header, tabs, search and "Sources" are on `surface`.
+- Book pages (the spread, the entry form) are on `page-paper`, with the `page-edge` page edge and the `page-shade` shadow at the spine. The caption over the shelf is on `paper`.
+- Text is `ink`, secondary text `ink-muted`. What a person wrote by hand is only `pen` in the `hand` font.
+- The `wall` is Flügger IN 710 paint, the `accent` is NCS S 6010-G30Y. Both colors come from real paints, on screen they are an approximation.
+- `accent` only for the background of the one main button and for selection bars (tab, timer). Accent text (quiet buttons, the selected tab) is `accent-text`. Do not paint decoration with the accent.
+- Bookcase: the back panel `wood-back`, the shelf plank `wood-oak`, the end and frame `wood-edge`, the plaque `brass`.
+- Errors are `danger` on `danger-soft`. Other banner messages are `ink` on `notice-soft`.
+- Kindle highlights are underlined with the `highlight` marker, as in Kindle itself.
+- Search matches on a shelf get a `match` outline.
 
-## Корешки
+## Spines
 
-**Цвет.** Возьмите доминирующий цвет обложки и приведите его к ближайшей из восьми тканей по расстоянию в OKLab: `spine-oxblood`, `spine-bottle`, `spine-navy`, `spine-plum`, `spine-slate`, `spine-ochre`, `spine-sage`, `spine-linen`. Произвольный цвет обложки на корешок не ставьте: шкаф должен выглядеть собранным. Нет обложки - ткань по хэшу id книги, всегда одна и та же. Нет данных каталога или идёт загрузка - `spine-blank`.
+**Color.** Take the dominant color of the cover and snap it to the nearest of the eight cloths by OKLab distance: `spine-oxblood`, `spine-bottle`, `spine-navy`, `spine-plum`, `spine-slate`, `spine-ochre`, `spine-sage`, `spine-linen`. Do not put an arbitrary cover color on a spine: the bookcase must look put together. No cover: the cloth comes from a hash of the book id, always the same one. No catalog data or still loading: `spine-blank`.
 
-**Текст на корешке.** Классы `.bs-cloth--<ткань>` ставят фон и цвет текста парой: `spine-text-light` на oxblood, bottle, navy, plum, slate и `spine-text-dark` на ochre, sage, linen, blank. Не смешивайте вручную.
+**Spine text.** The `.bs-cloth--<cloth>` classes set the background and text color as a pair: `spine-text-light` on oxblood, bottle, navy, plum, slate and `spine-text-dark` on ochre, sage, linen, blank. Do not mix them by hand.
 
-**Размер.** Ширина линейно от числа страниц или длительности аудио, между `spine-w-min` и `spine-w-max`. Высота стабильная по хэшу id, между `spine-h-min` и `spine-h-max`, шагом 8px, чтобы полка выглядела живой. Корешок уже 30px получает `bs-spine--narrow` и показывает только название.
+**Size.** The width is linear in the page count or audio length, between `spine-w-min` and `spine-w-max`. The height is stable from a hash of the id, between `spine-h-min` and `spine-h-max`, in 8px steps, so the shelf looks alive. A spine narrower than 30px gets `bs-spine--narrow` and shows only the title.
 
-**Направление текста.** Как на настоящих корешках: русские книги читаются снизу вверх, английские сверху вниз. Ставьте `lang` на корешок по языку книги, а не интерфейса, CSS повернёт текст сам.
+**Text direction.** As on real spines: Russian books read bottom to top, English ones top to bottom. Set `lang` on the spine from the book's language, not the interface's, and CSS turns the text.
 
-**Формат.** Внизу корешка иконка: наушники, книга или обе.
+**Format.** An icon at the bottom of the spine: headphones, a book, or both.
 
-## Шкаф
+## Bookcase
 
-Полки сверху вниз: «Сейчас», «Хочу», 2026, 2025, …, «Без даты». Табличка на планке слева, с числом книг. Длинная полка листается вбок, правый край тает, чтобы было видно продолжение. Каждая полка для скринридера - `section` с `h2` и списком `ul`.
+Shelves from top to bottom: "Now", "Want", 2026, 2025, ..., "No date". The plaque on the plank on the left, with the book count. A long shelf scrolls sideways, the right edge fades out to show there is more. For a screen reader each shelf is a `section` with an `h2` and a `ul` list.
 
-Переключатель «Шкаф / Список» запоминается. Список - строки книг с полками как заголовками (`ShelfList`).
+The "Bookcase / List" switch is remembered. The list is rows of books with shelves as headings (`ShelfList`).
 
-## Движение
+## Motion
 
-Три шага одного жеста, кривая `--ease-book`:
+Three steps of one gesture, curve `--ease-book`:
 
-1. **Выдвинуть.** Наведение на десктопе или первое касание на телефоне. Корешок поднимается на 12px и наклоняется на 5°, тень `shadow-lift`, `--dur-pull` 180ms. На телефоне над полкой появляется подпись (`Shelf`, подпись `bs-caption`).
-2. **Вылететь и повернуться обложкой.** Клик, второе касание по корешку или подписи, Enter с клавиатуры или строка «Списка». Поверх шкафа ложится затемнение, закрытая книга вылетает с места корешка (маленькая и повёрнутая, `scale(.16) rotateY(75deg)`) к центру и по пути поворачивается обложкой к человеку (`bs-fly`), `--dur-take` 420ms. Точку старта задают `--from-x` и `--from-y`: центр корешка на экране относительно книги.
-3. **Раскрыться.** Переплёт обложки (`bs-flap`: ткань и бумажный ярлык с автором и названием) поворачивается на корешке на -180°, книга смещается в центр, на середине поворота открывается левая страница, `--dur-open` 560ms. Если книга уже 640px, видна одна страница: обложка открывает её на месте, без смещения.
+1. **Slide out.** Hover on desktop or the first tap on a phone. The spine rises 12px and tilts 5°, shadow `shadow-lift`, `--dur-pull` 180ms. On a phone a caption appears over the shelf (`Shelf`, caption `bs-caption`).
+2. **Fly out and turn the cover.** A click, a second tap on the spine or the caption, Enter on the keyboard or a "List" row. A scrim covers the bookcase, the closed book flies from the spine's place (small and turned, `scale(.16) rotateY(75deg)`) to the center and turns its cover to the reader on the way (`bs-fly`), `--dur-take` 420ms. `--from-x` and `--from-y` set the start point: the center of the spine on screen relative to the book.
+3. **Open.** The cover board (`bs-flap`: cloth and a paper label with the author and title) turns -180° on the spine, the book moves to the center, the left page opens halfway through the turn, `--dur-open` 560ms. If the book is narrower than 640px, one page shows: the cover opens it in place, without moving.
 
-Закрытие короче: книга гаснет и сжимается обратно к корешку за `--dur-pull`. Фокус после закрытия возвращается на корешок или строку, с которых книгу открыли.
+Closing is shorter: the book fades and shrinks back to the spine in `--dur-pull`. After closing, focus returns to the spine or row the book was opened from.
 
-При `prefers-reduced-motion` ни полёта, ни обложки: разворот просто появляется поверх шкафа, состояния меняются сразу. Других движений нет: ни пружин, ни параллакса, ни анимации при загрузке.
+With `prefers-reduced-motion` there is no flight and no cover: the spread just appears over the bookcase, states change at once. There is no other motion: no springs, no parallax, no load animation.
 
-## Раскладки
+## Layouts
 
-Шкаф всегда один и по центру, деления экрана на шкаф и книгу нет. Книга на любой ширине открывается поверх шкафа в диалоге с затемнением.
+There is always one bookcase, in the center; the screen is never split into a bookcase and a book. At any width the book opens over the bookcase in a dialog with a scrim.
 
-- **Меньше 768px.** Шкаф на весь экран. Открытая книга - всё ещё разворот с переплётом и обрезом, видна одна страница, вторая листается свайпом (`BookSpread` переключается сам по своей ширине, порог 640px). Вкладки снизу (`bs-tabs`). Боковой отступ `space-4`.
-- **768-1199px.** Разворот на две страницы поверх шкафа.
-- **От 1200px.** Шкаф по центру, колонка `content-w` (720px), как у статистики, источников и аккаунта; поиск и «Добавить книгу» над ним по ширине шкафа. Вкладки сверху (`bs-tabs--top`).
+- **Below 768px.** The bookcase fills the screen. An open book is still a spread with a binding and a page edge; one page shows, the second comes with a swipe (`BookSpread` switches by its own width, threshold 640px). Tabs at the bottom (`bs-tabs`). Side padding `space-4`.
+- **768-1199px.** A two-page spread over the bookcase.
+- **From 1200px.** The bookcase in the center, in the `content-w` column (720px), like stats, sources and account; search and "Add book" above it, as wide as the bookcase. Tabs on top (`bs-tabs--top`).
 
-Разделы приложения: «Шкаф», «Статистика», «Источники». «Аккаунт» открывается по аватару: профиль и пароль, шорткат и токен, ассистенты (MCP), язык, удаление аккаунта.
+App sections: "Bookcase", "Stats", "Sources". "Account" opens from the avatar: profile and password, shortcut and token, assistants (MCP), language, account deletion.
 
-## Типографика
+## Typography
 
-Четыре семейства, у всех есть кириллица, все с Google Fonts (`bundle.css` их подключает):
+Four families, all with Cyrillic, all from Google Fonts (`bundle.css` loads them):
 
-- `page` (Literata) - всё внутри книги: название `book-title`, заголовки страниц `page-heading`, описание `page-body`, хайлайты `highlight-text`, колонтитулы `running-head`.
-- `ui` (Golos Text) - интерфейс: `ui-title`, `ui-body`, `ui-label`, `ui-caption`, табличка полки `shelf-label`, поле поиска `search-input`.
-- `spine` (IBM Plex Sans Condensed) - только корешки: `spine-title`, `spine-author`.
-- `hand` (Caveat) - только то, что вписал человек: `hand-entry` в форме записи, `hand-note` в заметках. Подписи интерфейса этим шрифтом не набирайте.
+- `page` (Literata) - everything inside the book: the title `book-title`, page headings `page-heading`, the description `page-body`, highlights `highlight-text`, running heads `running-head`.
+- `ui` (Golos Text) - the interface: `ui-title`, `ui-body`, `ui-label`, `ui-caption`, the shelf plaque `shelf-label`, the search field `search-input`.
+- `spine` (IBM Plex Sans Condensed) - spines only: `spine-title`, `spine-author`.
+- `hand` (Caveat) - only what a person wrote in: `hand-entry` in the entry form, `hand-note` in notes. Do not set interface labels in this font.
 
-Заголовки с `text-wrap: balance`. Цифры в колонках с `tabular-nums`.
+Headings use `text-wrap: balance`. Numbers in columns use `tabular-nums`.
 
-## Формы, края, тени
+## Shapes, edges, shadows
 
-- Книги почти прямоугольные: `radius-xs`, у корешка скруглены только верхние углы. Контролы `radius-sm`, чипы `radius-pill`. Поиск без рамки и фона, только линия `rule-strong` снизу, как у полей записи.
-- Тени только у физических предметов: планка `shadow-shelf`, выдвинутый корешок `shadow-lift`, табличка `shadow-plaque`, обложка и подпись `shadow-sheet`, открытая книга `shadow-spread`. У кнопок, полей и строк теней нет.
-- Разделители `hairline` на `wall` и `surface`, `paper-gutter` на бумаге. Границы контролов `rule-strong`.
+- Books are almost rectangular: `radius-xs`, the spine has only its top corners rounded. Controls `radius-sm`, chips `radius-pill`. Search has no border and no background, only a `rule-strong` line at the bottom, like the entry fields.
+- Shadows only on physical objects: the plank `shadow-shelf`, a pulled-out spine `shadow-lift`, the plaque `shadow-plaque`, the cover and the caption `shadow-sheet`, an open book `shadow-spread`. Buttons, fields and rows have no shadows.
+- Dividers are `hairline` on `wall` and `surface`, `paper-gutter` on paper. Control borders are `rule-strong`.
 
-## Иконки
+## Icons
 
-Свой набор линейных иконок 24×24, штрих 1.8, скруглённые концы, лежит в `bundle.css` масками: `.bs-ico` + `bs-ico-audio`, `bs-ico-ebook`, `bs-ico-want`, `bs-ico-owned`, `bs-ico-progress`, `bs-ico-done`, `bs-ico-search`, `bs-ico-close`, `bs-ico-pen`. Цвет берётся из `color`. Иконка всегда рядом с текстом или с `aria-label` у родителя, сама она `aria-hidden`. Эмодзи вместо иконок не используйте.
+Our own set of 24×24 line icons, stroke 1.8, round caps, stored in `bundle.css` as masks: `.bs-ico` + `bs-ico-audio`, `bs-ico-ebook`, `bs-ico-want`, `bs-ico-owned`, `bs-ico-progress`, `bs-ico-done`, `bs-ico-search`, `bs-ico-close`, `bs-ico-pen`. The color comes from `color`. An icon always sits next to text or has an `aria-label` on its parent, the icon itself is `aria-hidden`. Do not use emoji in place of icons.
 
-Логотипа пока нет: название «Book Shelf» набирается шрифтом `page`, полужирным.
+There is no logo yet: the name "Book Shelf" is set in the `page` font, semibold.
 
-## Доступность
+## Accessibility
 
-- Текст не ниже 4.5:1 на своём фоне, включая корешки. Пары указаны в описаниях токенов.
-- Фокус - два кольца: 2px `paper` и снаружи 2px `focus`. Пара видна и на тёмном дереве, и на бумаге. В CSS это `var(--ring)`.
-- Клавиатура: стрелки влево и вправо вдоль полки, вверх и вниз между полками, Enter открывает книгу, Esc закрывает разворот.
-- Корешок - кнопка с `aria-label` «Название, автор. Статус, дата». Иконки формата и статуса с текстом для скринридера.
-- Зона касания корешка по высоте не меньше `touch-min`.
+- Text is at least 4.5:1 on its background, spines included. The pairs are listed in the token descriptions.
+- Focus is two rings: 2px `paper` and 2px `focus` outside it. The pair shows on dark wood and on paper. In CSS it is `var(--ring)`.
+- Keyboard: left and right arrows along a shelf, up and down between shelves, Enter opens a book, Esc closes the spread.
+- A spine is a button with the `aria-label` "Title, author. Status, date". Format and status icons have text for the screen reader.
+- The spine's touch target is at least `touch-min` high.
 
-## Состояния
+## States
 
-- **Загрузка шкафа:** силуэты корешков `spine-blank` с `is-loading`.
-- **Пустой шкаф** (`EmptyCase`): три пути на `page-paper` поверх пустых полок: «Войти в Литрес», «Запросить историю Kindle», «Добавить книгу». «Добавить книгу» есть на шкафу всегда.
-- **Вход в Amazon и капча Литрес:** экраны `RemoteBrowser`.
-- **Ошибка источника:** баннер `bs-banner--error`, шкаф из кэша.
-- **Без сети:** баннер «Нет сети», шкаф из кэша, действия неактивны.
-- **Корешок без обложки:** ткань по хэшу или `spine-blank`.
-- **Дубль при записи:** ошибка у поля «Уже на полке: Слушал · 2024».
+- **Bookcase loading:** `spine-blank` spine silhouettes with `is-loading`.
+- **Empty bookcase** (`EmptyCase`): three paths on `page-paper` over empty shelves: "Sign in to Litres", "Request Kindle history", "Add book". "Add book" is always on the bookcase.
+- **Amazon sign in and Litres captcha:** `RemoteBrowser` screens.
+- **Source error:** a `bs-banner--error` banner, the bookcase from cache.
+- **Offline:** a "No network" banner, the bookcase from cache, actions disabled.
+- **Spine without a cover:** cloth from the hash or `spine-blank`.
+- **Duplicate on entry:** a field error "Already on the shelf: Listened · 2024".
 
-## Как подключать
+## How to connect it
 
-Загрузите `tokens.css`, затем `components/bundle.css`. Все классы с префиксом `bs-`. JS-бандла нет: в приложении (Vite + React + Radix) компоненты оборачивают эти классы. Radix берите для разворота поверх шкафа (Dialog). Вкладки - навигация `nav` со ссылками и `aria-current="page"`, чипы выбора - радиокнопки в `bs-choices`. Движение «достать» и «открыть» делайте через `transform` и `opacity`, длительности из `--dur-*`.
+Load `tokens.css`, then `components/bundle.css`. All classes have the `bs-` prefix. There is no JS bundle: in the app (Vite + React + Radix) components wrap these classes. Use Radix for the spread over the bookcase (Dialog). Tabs are a `nav` with links and `aria-current="page"`, choice chips are radio buttons in `bs-choices`. Do the "take out" and "open" motion with `transform` and `opacity`, durations from `--dur-*`.

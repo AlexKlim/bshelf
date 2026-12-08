@@ -179,7 +179,7 @@ export function LandingScreen() {
               <div className="lp-card">
                 <span className="lp-card__from">{t("landing.fromLitres")}</span>
                 <span className="bs-answer lp-answer">
-                  <span className="bs-answer__title">Солярис</span>
+                  <span className="bs-answer__title">{english ? "Solaris" : "Солярис"}</span>
                   <span className="bs-status bs-status--strong">
                     <Ico name="audio" />
                     {t("landing.listenedOn")}

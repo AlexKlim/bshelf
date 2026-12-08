@@ -1,6 +1,6 @@
-<!-- @dsCard group="Источники" height=600 width=1040 subtitle="Вход через браузер на сервере: раскрытие, вход с таймером, сбор данных" -->
+<!-- @dsCard group="Sources" height=600 width=1040 subtitle="Sign in through a browser on the server: disclosure, sign in with a timer, collecting data" -->
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>RemoteBrowser</title>
@@ -17,44 +17,44 @@
 </head>
 <body>
 <div class="row">
-  <section class="phone bs-session" aria-label="Раскрытие">
+  <section class="phone bs-session" aria-label="Disclosure">
     <div class="bs-session__bar"><span class="bs-session__title">Sync Kindle</span></div>
     <div class="bs-session__body">
-      <h2 class="bs-session__h">Вход в Amazon</h2>
-      <p class="bs-session__text">Вы входите в Amazon в браузере на нашем сервере.</p>
+      <h2 class="bs-session__h">Sign in to Amazon</h2>
+      <p class="bs-session__text">You sign in to Amazon in a browser on our server.</p>
       <ul class="bs-facts">
-        <li><i class="bs-ico bs-ico-done" aria-hidden="true"></i>Пароль не сохраняется</li>
-        <li><i class="bs-ico bs-ico-done" aria-hidden="true"></i>Сессия удаляется после синка</li>
-        <li><i class="bs-ico bs-ico-done" aria-hidden="true"></i>За кодом 2FA можно уйти в другое приложение, вход дождётся</li>
+        <li><i class="bs-ico bs-ico-done" aria-hidden="true"></i>The password is not saved</li>
+        <li><i class="bs-ico bs-ico-done" aria-hidden="true"></i>The session is deleted after the sync</li>
+        <li><i class="bs-ico bs-ico-done" aria-hidden="true"></i>You can leave for the 2FA code in another app, the sign in will wait</li>
       </ul>
       <div class="bs-session__actions">
-        <button class="bs-btn bs-btn--primary" type="button">Продолжить</button>
-        <button class="bs-btn bs-btn--quiet" type="button">Отмена</button>
+        <button class="bs-btn bs-btn--primary" type="button">Continue</button>
+        <button class="bs-btn bs-btn--quiet" type="button">Cancel</button>
       </div>
     </div>
   </section>
-  <section class="phone bs-session" aria-label="Вход">
+  <section class="phone bs-session" aria-label="Sign in">
     <div class="bs-session__bar" style="--left:84%">
-      <span class="bs-session__title">Вход в Amazon</span>
-      <span class="bs-session__timer" role="timer" aria-label="Осталось 4 минуты 12 секунд">4:12</span>
-      <button class="bs-btn bs-btn--quiet bs-btn--sm" type="button">Отменить</button>
+      <span class="bs-session__title">Sign in to Amazon</span>
+      <span class="bs-session__timer" role="timer" aria-label="Time left 4 minutes 12 seconds">4:12</span>
+      <button class="bs-btn bs-btn--quiet bs-btn--sm" type="button">Cancel</button>
     </div>
     <div class="bs-session__view">
-      <div class="skel" aria-hidden="true"><span></span><span></span><span></span><span></span><p>Здесь страница входа Amazon из браузера на сервере</p></div>
+      <div class="skel" aria-hidden="true"><span></span><span></span><span></span><span></span><p>The Amazon sign in page from the browser on the server goes here</p></div>
     </div>
   </section>
-  <section class="phone bs-session" aria-label="Сбор данных">
+  <section class="phone bs-session" aria-label="Collecting data">
     <div class="bs-session__bar"><span class="bs-session__title">Sync Kindle</span></div>
     <div class="bs-session__body">
-      <h2 class="bs-session__h">Читаем библиотеку</h2>
+      <h2 class="bs-session__h">Reading the library</h2>
       <ul class="bs-facts" aria-live="polite">
-        <li><i class="bs-ico bs-ico-done" aria-hidden="true"></i>Вход выполнен, сессия удалена</li>
-        <li><i class="bs-ico bs-ico-done" aria-hidden="true"></i>Библиотека: 214 книг</li>
-        <li class="is-pending"><i class="bs-ico bs-ico-progress" aria-hidden="true"></i>Хайлайты…</li>
+        <li><i class="bs-ico bs-ico-done" aria-hidden="true"></i>Signed in, the session is deleted</li>
+        <li><i class="bs-ico bs-ico-done" aria-hidden="true"></i>Library: 214 books</li>
+        <li class="is-pending"><i class="bs-ico bs-ico-progress" aria-hidden="true"></i>Highlights...</li>
       </ul>
-      <p class="bs-session__text">Можно уйти с этого экрана. Результат появится баннером над шкафом.</p>
+      <p class="bs-session__text">You can leave this screen. The result will appear as a banner above the bookcase.</p>
       <div class="bs-session__actions">
-        <button class="bs-btn bs-btn--secondary" type="button">К шкафу</button>
+        <button class="bs-btn bs-btn--secondary" type="button">To the bookcase</button>
       </div>
     </div>
   </section>

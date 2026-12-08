@@ -1,9 +1,9 @@
 # TabBar
 
-Три раздела приложения: «Шкаф», «Статистика», «Источники».
+The three sections of the app: "Bookcase", "Stats", "Sources".
 
-**Что передаёт потребитель:** текущий роут. Это навигация `nav` со ссылками, у текущей `aria-current="page"`, не Radix Tabs: вкладки ведут на разные экраны, а не переключают панели на одном.
+**What the consumer passes:** the current route. It is a `nav` with links, the current one has `aria-current="page"`. It is not Radix Tabs: the tabs lead to different screens, they do not switch panels on one screen.
 
-**Раскладка:** до 1200px панель снизу (`bs-tabs`), с отступом под домашний индикатор. От 1200px сверху (`bs-tabs--top`). «Аккаунт» не вкладка, он открывается по аватару в шапке.
+**Layout:** below 1200px the bar is at the bottom (`bs-tabs`), with space for the home indicator. From 1200px it is at the top (`bs-tabs--top`). "Account" is not a tab, it opens from the avatar in the header.
 
-**Не делайте:** не добавляйте четвёртую вкладку. Не ставьте счётчики на вкладки, ошибки источников показывает баннер над шкафом.
+**Don't:** do not add a fourth tab. Do not put counters on the tabs, the banner above the bookcase shows source errors.

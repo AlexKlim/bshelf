@@ -1,11 +1,11 @@
 # SourceBanner
 
-Единственный слот сообщений над шкафом: ошибка источника или одно событие, которое ждёт человека.
+The only message slot above the bookcase: a source error or one event that waits for the person.
 
-**Что передаёт потребитель:** текст (что случилось, коротко), одно действие (`bs-btn--quiet`), кнопку «Скрыть» для сообщений, которые можно закрыть. Ошибка источника не закрывается, пока её не исправят.
+**What the consumer passes:** the text (what happened, briefly), one action (`bs-btn--quiet`), a "Dismiss" button for messages that can be closed. A source error does not close until it is fixed.
 
-**Приоритет слота:** ошибка источника (`bs-banner--error`, `role="alert"`) > выгрузка готова > напоминание войти в Литрес > возможные дубли (все `bs-banner--notice`, `role="status"`). Закрытое сообщение не возвращается до следующего события. Остальное живёт в «Источниках».
+**Slot priority:** source error (`bs-banner--error`, `role="alert"`) > export ready > reminder to sign in to Litres > possible duplicates (all `bs-banner--notice`, `role="status"`). A dismissed message does not come back until the next event. Everything else lives in "Sources".
 
-**Тексты:** «Литрес не пустил вход: неверный пароль.» + «Войти снова». «Пора обновить полку: войдите в Литрес.» + «Войти». «Нашлись возможные дубли: 3.» + «Посмотреть». «Нет сети. Шкаф показан из кэша.» без действия.
+**Copy:** "Litres refused the sign in: wrong password." + "Sign in again". "Time to refresh the shelf: sign in to Litres." + "Sign in". "Possible duplicates found: 3." + "Review". "No network. The bookcase is shown from cache." with no action.
 
-**Не делайте:** не показывайте два баннера сразу. Не используйте баннер для успеха синка, результат «+12 книг» показывается на месте кнопки синка.
+**Don't:** do not show two banners at once. Do not use the banner for a sync success, the "+12 books" result shows in place of the sync button.

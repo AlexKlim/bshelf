@@ -1,43 +1,43 @@
 # DESIGN.md - Book Shelf
 
-Источник правды визуальной системы. Живая версия с превью: https://claude.ai/artifact/Uqv1iS8mzmUrJiVUJjU7ne (приватная). Копия в репозитории: `design/`.
+The source of truth for the visual system. Live version with previews: https://claude.ai/artifact/Uqv1iS8mzmUrJiVUJjU7ne (private). Copy in the repository: `design/`.
 
-## Файлы
+## Files
 
-| Путь | Что |
+| Path | What |
 | --- | --- |
-| `design/README.md` | Правила: принципы, тексты и словарь статусов RU/EN, цвет, корешки, шкаф, движение, раскладки, типографика, иконки, доступность, состояния. Читать первым. |
-| `design/tokens.json` | Токены: цвета (одна светлая тема), шрифты и стили текста, отступы, радиусы, размеры, тени. |
-| `design/tokens.css` | CSS-переменные из `tokens.json`. Собирается командой `npm run tokens` в `client/` (`client/scripts/tokens.mjs`), руками не править. Тест `client/src/tokens.test.ts` падает, если файл отстал от `tokens.json`. |
-| `design/components/bundle.css` | Стили компонентов, классы `bs-*`, иконки-маски, длительности движения `--dur-*`. |
-| `design/components/<Имя>/README.md` | Что передаёт потребитель, состояния, что делать и чего нет. |
-| `design/components/<Имя>/preview.html` | Эталонная разметка компонента. |
+| `design/README.md` | Rules: principles, copy and the RU/EN status vocabulary, color, spines, bookcase, motion, layouts, typography, icons, accessibility, states. Read it first. |
+| `design/tokens.json` | Tokens: colors (one light theme), fonts and text styles, spacing, radii, sizes, shadows. |
+| `design/tokens.css` | CSS variables from `tokens.json`. Built with `npm run tokens` in `client/` (`client/scripts/tokens.mjs`), do not edit by hand. The test `client/src/tokens.test.ts` fails if the file is behind `tokens.json`. |
+| `design/components/bundle.css` | Component styles, `bs-*` classes, icon masks, `--dur-*` motion durations. |
+| `design/components/<Name>/README.md` | What the consumer passes, states, what to do and what is not there. |
+| `design/components/<Name>/preview.html` | Reference markup of the component. |
 
-## Решения, на которых держится система
+## Decisions the system rests on
 
-- Шкаф, а не дашборд: полки с корешками, книга выдвигается, достаётся закрытой и раскрывается разворотом из двух страниц.
-- Шкаф всегда по центру экрана. Книга на любой ширине открывается поверх шкафа: вылетает из корешка, поворачивается обложкой и раскрывается.
-- Полки: «Сейчас», «Хочу» (купленные, но не начатые стоят на ней после желанных), годы по убыванию, «Без даты». Над шкафом один слот баннера: «нет сети» важнее баннера сервера, ошибка загрузки шкафа - строка с «Повторить», не второй баннер. Вкладки «Шкаф», «Статистика», «Источники»; «Аккаунт» открывается по аватару.
-- Цвет корешка - одна из 8 тканей, по обложке или хэшу id. Текст на корешке по языку книги: русский снизу вверх, английский сверху вниз.
-- Стена - краска Flügger IN 710 (`wall`), акцент - NCS S 6010-G30Y (`accent`), акцентный текст `accent-text`.
-- Шрифты: Literata (страницы книги), Golos Text (интерфейс), IBM Plex Sans Condensed (корешки), Caveat (вписанное от руки). Google Fonts.
-- Только светлая тема в v1. Тёмная - в TODOS.md.
-- Интерфейс EN и RU через i18n, один словарь статусов на оба языка: слово статуса следует формату («Прослушал», «Прочитал»).
-- Доступность: вид «Список» (`ShelfList`), `prefers-reduced-motion`, клавиатура вдоль полок, зоны касания от 44px, двойное кольцо фокуса `--ring` на каждом контроле.
+- A bookcase, not a dashboard: shelves with spines, a book slides out, comes out closed and opens as a spread of two pages.
+- The bookcase is always in the center of the screen. At any width a book opens over the bookcase: it flies out of the spine, turns its cover to the reader and opens.
+- Shelves: "Now", "Want" (books bought but not started stand on it after the wanted ones), years in descending order, "No date". Above the bookcase there is one banner slot: "no network" beats a server banner, and a bookcase load error is a line with "Try again", not a second banner. Tabs "Bookcase", "Stats", "Sources"; "Account" opens from the avatar.
+- The spine color is one of 8 cloths, from the cover or a hash of the id. Spine text follows the book's language: Russian reads bottom to top, English top to bottom.
+- The wall is Flügger IN 710 paint (`wall`), the accent is NCS S 6010-G30Y (`accent`), accent text is `accent-text`.
+- Fonts: Literata (book pages), Golos Text (interface), IBM Plex Sans Condensed (spines), Caveat (handwritten entries). Google Fonts.
+- Light theme only in v1. Dark is in TODOS.md.
+- The interface is EN and RU through i18n, with one status vocabulary for both languages: the status word follows the format ("Listened", "Read").
+- Accessibility: the "List" view (`ShelfList`), `prefers-reduced-motion`, keyboard along the shelves, touch targets from 44px, a double focus ring `--ring` on every control.
 
-## Компоненты
+## Components
 
-Основа: `Button`, `StatusMark`. Шкаф: `Spine`, `Shelf`, `ShelfList`, `EmptyCase`. Книга: `BookCover`, `BookSpread`, `EntryForm`. Поиск: `SearchField`. Сообщения: `SourceBanner`. Источники: `SourceRow`, `RemoteBrowser`. Навигация: `TabBar`. Статистика: `YearShelf`.
+Base: `Button`, `StatusMark`. Bookcase: `Spine`, `Shelf`, `ShelfList`, `EmptyCase`. Book: `BookCover`, `BookSpread`, `EntryForm`. Search: `SearchField`. Messages: `SourceBanner`. Sources: `SourceRow`, `RemoteBrowser`. Navigation: `TabBar`. Stats: `YearShelf`.
 
-## Как использовать в клиенте
+## How to use it in the client
 
-React-клиент подключает `tokens.css` и `bundle.css` и оборачивает классы `bs-*` в компоненты. Radix Dialog - разворот и форма поверх шкафа. Вкладки - `nav` со ссылками и `aria-current="page"`, чипы - радиокнопки в `bs-choices`. Новые цвета и размеры добавляются в `design/tokens.json`, затем `npm run tokens` в `client/` пересобирает `tokens.css`; оба файла коммитятся вместе.
+The React client loads `tokens.css` and `bundle.css` and wraps the `bs-*` classes in components. Radix Dialog holds the spread and the form over the bookcase. Tabs are a `nav` with links and `aria-current="page"`, chips are radio buttons in `bs-choices`. New colors and sizes go into `design/tokens.json`, then `npm run tokens` in `client/` rebuilds `tokens.css`; both files are committed together.
 
-## Собрано в клиенте из существующих компонентов
+## Built in the client from existing components
 
-- **«Аккаунт»** (`/account`, по аватару `bs-avatar` в шапке `bs-header`, внутри раздела у аватара `aria-current`): «Профиль и пароль», «Шорткат «Поделиться»», «Ассистенты (MCP)», «Язык», «Удалить аккаунт» (текст `danger`). До 768px `/account` - список строк на `surface` через `hairline` с подписью и шевроном, строка открывает `/account/<раздел>`, в шапке вместо словесного знака «‹ Аккаунт». От 768px колонка `content-w` делится на подменю 200px (активная ссылка на `surface` с полосой `accent` слева, `aria-current`) и раздел; `/account` ведёт на `/account/profile`. Разделы стоят на `wall`, без листа. Профиль: почта только для чтения, смена пароля (текущий и новый, «Сохранить пароль» - единственная `primary`), «Выйти» `secondary`. Шорткат: «Создать токен» `secondary`, токен один раз в `bs-token` с «Скопировать», токены - строки `bs-source` с тихой «Отозвать», шаги для iPhone (`bs-steps`) и строка про Android. Ассистенты: адрес `/mcp` в рамке на `paper` с «Скопировать», чипы `bs-choices` Claude / ChatGPT / Gemini (выбор в `#hash`), шаги с крупными номерами шрифтом `page` цвета `accent-text`; у Gemini первый шаг создаёт ключ (Client ID и секрет один раз, URL авторизации и токена, «Создать новый ключ», «Отозвать ключ»). Примеры вопросов - пузыри на `paper` с `shadow-sheet`. «Подключены» - строки `bs-source` с тихой «Отозвать». Раскладка - классы `ac-*` и `mc-*` в `AccountScreen.css`, только на токенах. Язык - чипы `bs-choices`. Удаление - поле с вводом слова «удалить» («delete» в EN), кнопка `secondary` с текстом `danger`, затем экран «Всё удалено» на листе `bs-entry`.
-- **Ответ «Поделиться»** (Android share target, `/share`): та же строка `bs-answer`, что у поиска. «Не на полке»: «Хочу», «Читал», «Слушал» - первое касание; формат вторым касанием только для «Хочу».
-- **Лендинг** (`/` без входа, `LandingScreen`): шапка со словесным знаком, якорями и «Войти» `quiet` / «Создать полку» `primary`; в первом экране шкаф `bs-case` из двух полок с подписью `bs-caption` над вытянутой книгой; дальше «Как это работает», ответы `bs-answer`, `bs-year`, пузыри ассистента, FAQ на `details`/`summary`, полоса с призывом и `bs-footer`. Раскладка - классы `lp-*` в `LandingScreen.css`, только на токенах. После входа на `/` по-прежнему шкаф.
-- **Вход и регистрация:** лист `bs-entry` под словесным знаком, поля `bs-field__input--plain` (шрифт `ui`, не `hand`: адрес и пароль не вписываются в книгу), ошибка у поля.
+- **"Account"** (`/account`, from the `bs-avatar` in the `bs-header`, the avatar gets `aria-current` inside the section): "Profile and password", "Share shortcut", "Assistants (MCP)", "Language", "Delete account" (`danger` text). Below 768px `/account` is a list of rows on `surface` split by `hairline`, each with a caption and a chevron; a row opens `/account/<section>`, and the header shows "‹ Account" instead of the wordmark. From 768px the `content-w` column splits into a 200px submenu (the active link on `surface` with an `accent` bar on the left, `aria-current`) and the section; `/account` leads to `/account/profile`. Sections sit on `wall`, with no sheet. Profile: read-only email, password change (current and new, "Save password" is the only `primary`), "Sign out" `secondary`. Shortcut: "Create token" `secondary`, the token shown once in `bs-token` with "Copy", tokens as `bs-source` rows with a quiet "Revoke", steps for iPhone (`bs-steps`) and a line about Android. Assistants: the `/mcp` address in a frame on `paper` with "Copy", `bs-choices` chips Claude / ChatGPT / Gemini (the choice lives in `#hash`), steps with large numbers in the `page` font in `accent-text`; for Gemini the first step creates a key (Client ID and secret shown once, authorization and token URLs, "Create a new key", "Revoke key"). Sample questions are bubbles on `paper` with `shadow-sheet`. "Connected" are `bs-source` rows with a quiet "Revoke". Layout is the `ac-*` and `mc-*` classes in `AccountScreen.css`, tokens only. Language is `bs-choices` chips. Deletion is a field where the user types the word "delete" ("удалить" in RU), a `secondary` button with `danger` text, then an "Everything is deleted" screen on a `bs-entry` sheet.
+- **Share answer** (Android share target, `/share`): the same `bs-answer` line as search. "Not on the shelf": "Want", "Read it", "Listened to it" on the first tap; the format on a second tap, only for "Want".
+- **Landing** (`/` when signed out, `LandingScreen`): a header with the wordmark, anchors and "Sign in" `quiet` / "Create a shelf" `primary`; the first screen has a `bs-case` bookcase of two shelves with a `bs-caption` over a pulled-out book; then "How it works", `bs-answer` answers, `bs-year`, assistant bubbles, an FAQ on `details`/`summary`, a call-to-action band and `bs-footer`. Layout is the `lp-*` classes in `LandingScreen.css`, tokens only. After sign in `/` is still the bookcase.
+- **Sign in and sign up:** a `bs-entry` sheet under the wordmark, `bs-field__input--plain` fields (the `ui` font, not `hand`: an email and a password are not written into a book), the error next to the field.
 
-Добавлено в `bundle.css`: `bs-sr`, `bs-field__input--plain`, `bs-field__hint`, `bs-btn--danger`, шапка и аватар, подпись над полкой по месту книги, `bs-scrim` и `bs-dialog` (разворот и форма поверх шкафа, токен `scrim`), кадры «вылететь» (`bs-fly`) и «раскрыть» (`bs-flap`), правка заметок и статуса изданий на развороте, подпись месяца на «Полке года» и её прокрутка вбок на телефоне (`bs-year__scroll`), строка повтора `bs-retry`, метка конца полки для догрузки `bs-shelf__end`, полноэкранный `RemoteBrowser`, `bs-steps`, `bs-token`. Токен `header-h`: высота шапки, под ней прилипают заголовки «Списка». Исправлено: базовый фон `.bs-spine` перебивал ткань `bs-cloth--*`, теперь цвет корешка задаёт только ткань.
+Added to `bundle.css`: `bs-sr`, `bs-field__input--plain`, `bs-field__hint`, `bs-btn--danger`, the header and avatar, the caption over the shelf at the book's place, `bs-scrim` and `bs-dialog` (the spread and the form over the bookcase, token `scrim`), the "fly out" (`bs-fly`) and "open" (`bs-flap`) keyframes, editing notes and edition status on the spread, the month caption on the "Year shelf" and its sideways scroll on a phone (`bs-year__scroll`), the `bs-retry` line, the `bs-shelf__end` shelf-end marker for loading more, the full-screen `RemoteBrowser`, `bs-steps`, `bs-token`. Token `header-h`: the header height, the "List" headings stick under it. Fixed: the base `.bs-spine` background overrode the `bs-cloth--*` cloth, now only the cloth sets the spine color.

@@ -1,11 +1,11 @@
 # ShelfList
 
-Вид «Список»: те же полки и книги, но строками. Это доступная альтернатива шкафу для тех, кому корешки неудобны.
+The "List" view: the same shelves and books, as rows. It is the accessible alternative to the bookcase for people who find spines hard to use.
 
-**Устройство:** переключатель «Шкаф / Список» из `bs-choices` над шкафом, выбор запоминается. Каждая полка - `section.bs-list` с липким заголовком `h2.bs-list__head` («2025 · 18») и списком кнопок `bs-row`. В строке маленький корешок `bs-row__spine` в ткани книги, название, автор и `StatusMark`.
+**Structure:** the "Bookcase / List" switch from `bs-choices` above the bookcase, the choice is remembered. Each shelf is a `section.bs-list` with a sticky heading `h2.bs-list__head` ("2025 · 18") and a list of `bs-row` buttons. A row has a small spine `bs-row__spine` in the book's cloth, the title, the author and `StatusMark`.
 
-**Что передаёт потребитель:** те же данные, что шкафу: полки по порядку, книги с тканью, статусом, форматом и датой.
+**What the consumer passes:** the same data as for the bookcase: shelves in order, books with cloth, status, format and date.
 
-**Делайте:** нажатие на строку открывает тот же `BookSpread`. Внутри полки статус можно сократить до месяца («Прослушал · март»), год уже стоит в заголовке. Стрелки вверх и вниз двигают фокус по строкам.
+**Do:** a tap on a row opens the same `BookSpread`. Inside a shelf the status can be shortened to the month ("Listened · Mar"), the year is already in the heading. Up and down arrows move focus through the rows.
 
-**Не делайте:** не меняйте порядок полок относительно шкафа. Не превращайте строки в карточки.
+**Don't:** do not change the shelf order relative to the bookcase. Do not turn rows into cards.

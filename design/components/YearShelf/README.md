@@ -1,11 +1,11 @@
 # YearShelf
 
-«Полка года» на экране статистики: итог одной строкой и двенадцать стопок корешков по месяцам вместо графиков и плиток с цифрами.
+"Year shelf" on the stats screen: the total in one line and twelve stacks of spines by month, in place of charts and number tiles.
 
-**Что передаёт потребитель:** год и переключение на соседние годы, итог («2025: 18 книг · 11 слушал · 7 читал»), книги по месяцам с тканью и форматом, число книг без даты, топ авторов.
+**What the consumer passes:** the year and switching to the neighboring years, the total ("2025: 18 books · 11 listened · 7 read"), the books by month with cloth and format, the number of books with no date, the top authors.
 
-**Правила:** высота стопки - число книг, каждая книга лежит корешком (`bs-stack__book` с тканью из того же правила, что и на полке) с иконкой формата. Стопка не нажимается, это `span role="img"` с `aria-label` «Март: 3 книги». Прокрутка полки (`bs-year__scroll`) получает фокус с клавиатуры и кольцо фокуса. Книги без даты не попадают в месяцы, они строкой «Без даты» под полкой.
+**Rules:** the stack height is the number of books, each book lies on its spine (`bs-stack__book` with a cloth from the same rule as on the shelf) with a format icon. A stack is not pressable, it is a `span role="img"` with the `aria-label` "March: 3 books". The shelf scroll area (`bs-year__scroll`) takes keyboard focus and shows a focus ring. Books with no date do not go into months, they are in a "No date" line under the shelf.
 
-**Состояния:** год без книг - пустая полка и «Пока нет прочитанных в 2026». Загрузка - стопки `spine-blank`.
+**States:** a year with no books - an empty shelf and "Nothing finished in 2026 yet". Loading - `spine-blank` stacks.
 
-**Не делайте:** не добавляйте круговые диаграммы, графики и плитки с крупными числами. Единственный график на экране - звезда жанров под полкой.
+**Don't:** do not add pie charts, graphs or tiles with big numbers. The only chart on the screen is the genre star under the shelf.
