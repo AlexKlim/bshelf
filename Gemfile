@@ -8,22 +8,22 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 
 gem "solid_queue", "~> 1.7"
 gem "devise", "~> 5.0"
-gem "doorkeeper", "6.0.0.rc2"
-gem "mcp", "~> 1.8"
+gem "doorkeeper", "6.0.0.rc4"
+gem "mcp", "~> 1.12"
 gem "ruby-vips", "~> 2.3", require: false
-gem "ferrum", "~> 0.19"
+gem "ferrum", "~> 1.0"
 
 group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
   gem "bundler-audit", require: false
   gem "brakeman", require: false
   gem "rubocop-rails-omakase", require: false
-  gem "rspec-rails", "~> 8.0"
+  gem "rspec-rails", "~> 8.1"
   gem "factory_bot_rails", "~> 6.5"
 end
 
 group :test do
-  gem "webmock", "~> 3.25"
+  gem "webmock", "~> 4.0"
 end
 
 group :development do
