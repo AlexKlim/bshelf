@@ -16,7 +16,7 @@ class LitresCollector
       const payload = await r.json().then((body) => body?.payload, () => null)
       if (!payload) return { status: 0 }
       return { status: 200, arts: payload.data || [], next: payload.pagination?.next_page || null }
-    })(URL, HEADERS).then(arguments[0])
+    })(URL, HEADERS)
   JS
 
   def steps = %w[library]
@@ -25,7 +25,7 @@ class LitresCollector
 
   def logged_in?(session)
     browse(session) do |page|
-      url = URI(page.current_url)
+      url = URI(page.url)
       next false unless litres?(url.host) && !url.path.start_with?("/auth/")
 
       fetch_page(page, list_url("arts", 1))["status"] == 200
@@ -34,7 +34,7 @@ class LitresCollector
 
   def collect(session)
     browse(session) do |page|
-      raise RemoteBrowser::PageChanged unless litres?(URI(page.current_url).host)
+      raise RemoteBrowser::PageChanged unless litres?(URI(page.url).host)
 
       lists = LISTS.keys.index_with { |path| list(page, path) { yield nil } }
       raise RemoteBrowser::ProviderRefused unless lists["arts"]
@@ -82,7 +82,7 @@ class LitresCollector
   def fetch_page(page, url, extra = {})
     cookies = page.cookies.select { litres?(it.domain) }.index_by(&:name)
     headers = { "Session-Id" => cookies["SID"]&.value, "supersid" => cookies["supersid"]&.value }.compact.merge(extra)
-    page.evaluate_async(PAGE_JS.sub("URL") { url.to_json }.sub("HEADERS") { headers.to_json }, TIMEOUT)
+    page.evaluate(PAGE_JS.sub("URL") { url.to_json }.sub("HEADERS") { headers.to_json }, timeout: TIMEOUT)
   end
 
   # ponytail: field names beyond id/title/art_type are unconfirmed, drop this once a real library has been read.

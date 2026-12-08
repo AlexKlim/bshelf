@@ -28,7 +28,7 @@ class StorytelCollector
       const body = await r.json().catch(() => null)
       if (!body?.items || typeof body.items !== "object") return { status: 0 }
       return { status: 200, items: Object.values(body.items) }
-    })().then(arguments[0])
+    })()
   JS
 
   def steps = %w[library]
@@ -37,7 +37,7 @@ class StorytelCollector
 
   def logged_in?(session)
     browse(session) do |page|
-      url = URI(page.current_url)
+      url = URI(page.url)
       next false unless storytel?(url.host) && !url.path.include?("login") && page.cookies["storytel_session"]
 
       # Some markets land on private.storytel.com after sign in, but the token lives on www.
@@ -50,7 +50,7 @@ class StorytelCollector
 
   def collect(session)
     browse(session) do |page|
-      raise RemoteBrowser::PageChanged unless storytel?(URI(page.current_url).host)
+      raise RemoteBrowser::PageChanged unless storytel?(URI(page.url).host)
 
       result = bookshelf(page)
       raise RemoteBrowser::ProviderRefused unless result["status"] == 200
@@ -65,7 +65,7 @@ class StorytelCollector
 
   def storytel?(host) = host.to_s.delete_prefix(".").then { it == "storytel.com" || it.end_with?(".storytel.com") }
 
-  def bookshelf(page) = page.evaluate_async(PAGE_JS, TIMEOUT)
+  def bookshelf(page) = page.evaluate(PAGE_JS, timeout: TIMEOUT)
 
   # ponytail: the shape comes from an unofficial client, drop this once a real bookshelf has been read.
   def log_shape(items)

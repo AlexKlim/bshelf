@@ -15,7 +15,7 @@ class KindleCollector
       const page = await r.json().catch(() => null)
       if (!Array.isArray(page?.itemsList)) return { error: "library answered no item list" }
       return { items: page.itemsList, token: page.paginationToken || "" }
-    })(TOKEN).then(arguments[0])
+    })(TOKEN)
   JS
 
   NOTEBOOK_JS = <<~JS.freeze
@@ -38,7 +38,7 @@ class KindleCollector
         state = doc.querySelector(".kp-notebook-content-limit-state")?.value || ""
       } while (token)
       return notes
-    })(ASIN).then(arguments[0])
+    })(ASIN)
   JS
 
   # One page of "Manage your content and devices": books with Kindle's own READ mark, documents, audiobooks.
@@ -54,22 +54,22 @@ class KindleCollector
       if (!r.ok) return { error: `HTTP ${r.status}` }
       const data = (await r.json()).GetContentOwnershipData || {}
       return { items: data.items || [], total: data.numberOfItems || 0 }
-    })(ARGS).then(arguments[0])
+    })(ARGS)
   JS
 
   def steps = %w[library highlights]
 
   def start(session) = RemoteBrowser.open(session, LIBRARY, timeout: TIMEOUT)
 
-  def logged_in?(session) = browse(session) { it.current_url.start_with?(LIBRARY) }
+  def logged_in?(session) = browse(session) { it.url.start_with?(LIBRARY) }
 
   def collect(session)
     browse(session) do |page|
       books = library(page) { yield nil }
       yield "library"
-      highlights = page.evaluate_async(NOTEBOOK_JS.sub("ASIN", "null"), TIMEOUT).index_with do |asin|
+      highlights = page.evaluate(NOTEBOOK_JS.sub("ASIN", "null"), timeout: TIMEOUT).index_with do |asin|
         yield nil
-        page.evaluate_async(NOTEBOOK_JS.sub("ASIN", asin.to_json), TIMEOUT)
+        page.evaluate(NOTEBOOK_JS.sub("ASIN", asin.to_json), timeout: TIMEOUT)
       end
       owned = content(page) { yield nil }
       yield "highlights"
@@ -102,13 +102,13 @@ class KindleCollector
   end
 
   def host(page)
-    URI(page.current_url).host
+    URI(page.url).host
   rescue Ferrum::Error, URI::Error
     "an unreachable tab"
   end
 
   def library_page(page, token)
-    page.evaluate_async(LIBRARY_JS.sub("TOKEN") { token.to_json }, TIMEOUT)
+    page.evaluate(LIBRARY_JS.sub("TOKEN") { token.to_json }, timeout: TIMEOUT)
   rescue Ferrum::Error => e
     { "error" => e.class.name }
   end
@@ -124,7 +124,7 @@ class KindleCollector
     items = []
     loop do
       args = [ kind, category, items.size, CONTENT_BATCH ].map(&:to_json).join(", ")
-      result = page.evaluate_async(CONTENT_JS.sub("ARGS") { args }, TIMEOUT)
+      result = page.evaluate(CONTENT_JS.sub("ARGS") { args }, timeout: TIMEOUT)
       if result["error"]
         # Best effort: the reader library already came in, so a content page that fails costs only its extras.
         Rails.logger.warn("[kindle] content #{kind} failed: #{result["error"]}")
