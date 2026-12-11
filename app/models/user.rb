@@ -13,6 +13,7 @@ class User < ApplicationRecord
   has_many :merge_events
   has_many :duplicate_candidates
   has_many :remote_browser_sessions
+  has_many :collections
 
   validate :shelf_look_known
 

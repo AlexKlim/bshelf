@@ -65,7 +65,19 @@ export type BookDetail = BookSummary & {
   highlights: Highlight[]
   highlights_count: number
   merges?: { id: string; title: string; author: string | null; created_at: string }[]
+  collections?: CollectionRef[]
 }
+
+export type CollectionRef = { id: string; name: string }
+export type CollectionCover = Pick<BookSummary, "id" | "title" | "author" | "cover_url" | "cloth" | "cloth_color">
+export type Collection = CollectionRef & {
+  description: string | null
+  count: number
+  covers: CollectionCover[]
+  created_at: string
+  updated_at: string
+}
+export type CollectionDetail = Collection & { books: BookSummary[] }
 
 export type Shelf = { key: ShelfKey; count: number; books: BookSummary[] }
 
