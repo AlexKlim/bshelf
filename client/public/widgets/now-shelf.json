@@ -1,0 +1,34 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    { "type": "TextBlock", "text": "${labels.title} · ${labels.count}", "weight": "Bolder", "wrap": false },
+    { "type": "TextBlock", "$when": "${count == 0}", "text": "${labels.empty}", "isSubtle": true, "wrap": true },
+    {
+      "type": "ColumnSet",
+      "spacing": "Small",
+      "columns": [
+        {
+          "type": "Column",
+          "$data": "${books}",
+          "$when": "${cover_url != null}",
+          "width": "auto",
+          "items": [{ "type": "Image", "url": "${cover_url}", "altText": "${title}", "height": "84px" }]
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "$data": "${books}",
+      "spacing": "Small",
+      "items": [
+        { "type": "TextBlock", "text": "${title}", "wrap": false },
+        { "type": "TextBlock", "$when": "${author != null}", "text": "${author}", "isSubtle": true, "size": "Small", "spacing": "None", "wrap": false }
+      ]
+    },
+    { "type": "TextBlock", "$when": "${count(up_next) > 0}", "text": "${labels.up_next}", "weight": "Bolder", "size": "Small", "spacing": "Medium" },
+    { "type": "TextBlock", "$data": "${up_next}", "text": "${title}", "size": "Small", "isSubtle": true, "spacing": "None", "wrap": false }
+  ],
+  "actions": [{ "type": "Action.Execute", "title": "${labels.open}", "verb": "open" }]
+}

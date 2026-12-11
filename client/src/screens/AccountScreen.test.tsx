@@ -58,6 +58,7 @@ describe("Account", () => {
     expect(within(nav).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual([
       "/account/profile",
       "/account/shortcut",
+      "/account/widget",
       "/account/assistants",
       "/account/language",
       "/account/delete",
@@ -165,5 +166,34 @@ describe("Account", () => {
       expect(await screen.findByText("Password changed")).toBeInTheDocument()
       expect(screen.getByLabelText("Current password")).toHaveValue("")
     })
+  })
+
+  it("previews the home screen widget and copies a script with a fresh token", async () => {
+    const widget = {
+      count: 1,
+      books: [{ id: "b1", title: "Solaris", author: "Stanislaw Lem", cover_url: null, color: "#23395b", ink: "#f4efe3", width: 44, height: 184 }],
+      up_next: [],
+      colors: { wall: "#5b3d27", plank: "#b88757", edge: "#e0b582", ink: "#f4efe3" },
+      labels: { title: "Reading now", up_next: "Up next", empty: "Nothing on the Now shelf", open: "Open the bookcase", count: "1 book" },
+    }
+    const fetch = serve((url, init) => {
+      if (url === "/api/v1/widget") return [200, widget]
+      if (url === "/api/v1/api_tokens" && init.method === "POST")
+        return [201, { api_token: { id: "t1", name: "Home screen widget", created_at: user.created_at, last_used_at: null }, token: "bsh_widget" }]
+    })
+    const writeText = vi.spyOn(navigator.clipboard, "writeText")
+    open("/account/widget")
+
+    expect(await screen.findByRole("figure", { name: "Reading now" })).toHaveTextContent("Reading now · 1 book")
+    expect(screen.getByTitle("Solaris")).toHaveStyle({ width: "22px", height: "92px" })
+
+    await userEvent.click(screen.getByRole("button", { name: "Create a token for the widget" }))
+    expect(fetch).toHaveBeenCalledWith("/api/v1/api_tokens", expect.objectContaining({ method: "POST", body: JSON.stringify({ name: "Home screen widget" }) }))
+    await userEvent.click(await screen.findByRole("button", { name: "Copy the script" }))
+
+    const script = writeText.mock.calls[0][0]
+    expect(script).toContain('args.widgetParameter || "bsh_widget"')
+    expect(script).toContain(`const SERVER = "${window.location.origin}"`)
+    expect(await screen.findByRole("button", { name: "Copied: paste it into Scriptable" })).toBeInTheDocument()
   })
 })

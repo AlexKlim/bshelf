@@ -13,5 +13,24 @@
     "action": "/share",
     "method": "GET",
     "params": { "title": "title", "text": "text", "url": "url" }
-  }
+  },
+  "widgets": [
+    {
+      "name": "Book Shelf: reading now",
+      "short_name": "Reading now",
+      "description": "The books on your Now shelf and what is up next.",
+      "tag": "now-shelf",
+      "template": "now-shelf",
+      "ms_ac_template": "/widgets/now-shelf.json",
+      "data": "/api/v1/widget",
+      "type": "application/json",
+      "auth": true,
+      "update": 21600,
+      "multiple": false,
+      "screenshots": [
+        { "src": "/widgets/now-shelf.png", "sizes": "600x400", "label": "Book Shelf widget with the books you are reading" }
+      ],
+      "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    }
+  ]
 }

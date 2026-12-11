@@ -14,6 +14,7 @@ import {
   signOut,
 } from "@/api"
 import { Choices, Field } from "@/components/ui"
+import { WidgetSection } from "@/components/WidgetSection"
 import type { ApiError } from "@/lib/api"
 import { useSession } from "@/lib/session"
 import type { ApiToken } from "@/lib/types"
@@ -24,18 +25,20 @@ import "./AccountScreen.css"
 
 const SHORTCUT_URL = import.meta.env.VITE_SHORTCUT_URL as string | undefined
 
-const SECTIONS = ["profile", "shortcut", "assistants", "language", "delete"] as const
+const SECTIONS = ["profile", "shortcut", "widget", "assistants", "language", "delete"] as const
 type Section = (typeof SECTIONS)[number]
 
 const TITLE: Record<Section, string> = {
   profile: "account.profileTitle",
   shortcut: "profile.shortcut",
+  widget: "widget.title",
   assistants: "profile.assistants",
   language: "profile.language",
   delete: "profile.deleteTitle",
 }
 const LEAD: Partial<Record<Section, string>> = {
   shortcut: "profile.shortcutLead",
+  widget: "widget.lead",
   assistants: "account.mcpLead",
   delete: "profile.deleteLead",
 }
@@ -109,6 +112,7 @@ function AccountMenu() {
   const meta: Partial<Record<Section, string>> = {
     profile: t("account.profileMeta"),
     shortcut: t("account.shortcutMeta"),
+    widget: t("widget.meta"),
     assistants: [t("account.assistantsMeta"), connected > 0 && t("account.connectedCount", { count: connected })]
       .filter(Boolean)
       .join(" · "),
@@ -150,6 +154,7 @@ function SectionBody({ section, wide }: { section: Section; wide: boolean }) {
       </div>
       {section === "profile" && <ProfileSection />}
       {section === "shortcut" && <ShortcutSection />}
+      {section === "widget" && <WidgetSection />}
       {section === "assistants" && <AssistantsSection />}
       {section === "language" && <LanguageSection />}
       {section === "delete" && <DeleteSection />}
