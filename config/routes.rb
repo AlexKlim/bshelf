@@ -18,7 +18,7 @@ Rails.application.routes.draw do
         post :resend
       end
       resource :password, only: %i[create update]
-      resource :profile, only: %i[show destroy], path: "me" do
+      resource :profile, only: %i[show update destroy], path: "me" do
         patch :password
       end
       resources :api_tokens, only: %i[index create destroy]
@@ -46,6 +46,7 @@ Rails.application.routes.draw do
       resources :merges, only: :destroy
       resources :duplicates, only: %i[index destroy]
       resource :stats, only: :show
+      resources :goals, only: %i[update destroy], constraints: { id: /\d{4}/ }
       resources :sources, only: :index
 
       resource :share, only: :create do

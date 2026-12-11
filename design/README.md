@@ -7,7 +7,7 @@ Book Shelf is a personal shelf for audiobooks from Litres and books from Kindle.
 - **One main action per screen.** One `bs-btn--primary` button per screen. Everything else is `secondary` or `quiet`.
 - **One message slot.** No more than one banner over the bookcase (`SourceBanner`), by priority: source error > export ready > Litres reminder > possible duplicates.
 - **Phone first.** Search on top, tabs at the bottom, every touch target at least `touch-min`.
-- **Light theme only in v1.** The dark theme is postponed.
+- **Light theme only in v1.** The dark theme is postponed. The bookcase itself can be dressed (see Looks), the interface stays light.
 
 ## Copy
 
@@ -72,6 +72,17 @@ The palette comes from five places: the room, the book, the bookcase, the bindin
 Shelves from top to bottom: "Now", "Want", 2026, 2025, ..., "No date". The plaque on the plank on the left, with the book count. A long shelf scrolls sideways, the right edge fades out to show there is more. For a screen reader each shelf is a `section` with an `h2` and a `ul` list.
 
 The "Bookcase / List" switch is remembered. The list is rows of books with shelves as headings (`ShelfList`).
+
+## Looks
+
+A person can dress the bookcase from the quiet "Look" button next to "Add book": a sheet slides up from the bottom (`bs-sheet`, no dimming, so the bookcase behind changes with every pick). The same picker is in Account, "Bookcase look", under a sample shelf. The picker has three tabs, "Themes", "Wall" and "Shelves". Themes, walls, woods and spine palettes are radio tiles (`bs-tiles`, `bs-tile`): each tile is a tiny bookcase drawn with its own look's tokens, passed as inline custom properties. Light and decor are `bs-choices` chips. The options live in `looks` in `tokens.json`; `npm run tokens` writes each one as a `:root[data-<group>="<id>"]` block in `tokens.css`. The client sets the data attributes on `<html>` only for non-default choices and keeps the look in the account (`PATCH /me`, `shelf_look`) and on the device, so the room is dressed before the account loads.
+
+- **Wall:** light paints, striped and dotted wallpaper, knit and wood panels (`wall-pattern`, one tiled layer). Only light walls: `ink-muted` keeps 4.5:1 and `rule-strong` about 3:1 on every one, so the whole interface stays readable.
+- **Wood:** oak, walnut, cherry, ebony, green paint, birch, white enamel. Light woods also set `shelf-empty-text` to `ink` and soften the shade tokens.
+- **Spines:** "Cover cloth" (the default, cover color snapped to a cloth) or a palette: jewel, dusty, leather, ink. A palette replaces the cover color with its cloth. Each palette keeps the cloth pairs: the first five cloths carry `spine-text-light`, the last three `spine-text-dark`, at least 4.5:1.
+- **Light:** none, lamps (a brass lamp and a warm glow over each shelf, `shelf-light` and `lamp-glow`), a garland of bulbs along the top of each shelf. Static, no flicker.
+- **On top:** a plant with ivy over the cornice, candles, or both (`bs-decor`, drawn in CSS, `aria-hidden`).
+- **Themes** are ready sets of one option per group: Classic, Evening library, Nordic, Night study, Autumn. Changing one group after a theme makes it "Your own".
 
 ## Motion
 

@@ -15,6 +15,8 @@ class User < ApplicationRecord
   has_many :remote_browser_sessions
   has_many :collections
 
+  validate :shelf_look_known
+
   def send_devise_notification(notification, token, *args)
     DeviseMailJob.perform_later(self, notification.to_s, DeviseMailJob.seal(token), *args)
   end
@@ -24,5 +26,11 @@ class User < ApplicationRecord
     api_tokens.active.update_all(revoked_at: now)
     Doorkeeper::AccessToken.where(resource_owner_id: id, revoked_at: nil).update_all(revoked_at: now)
     Doorkeeper::AccessGrant.where(resource_owner_id: id, revoked_at: nil).update_all(revoked_at: now)
+  end
+
+  private
+
+  def shelf_look_known
+    ShelfLook.errors(shelf_look).each { errors.add(it == "shelf_look" ? :shelf_look : it.to_sym, :inclusion) }
   end
 end

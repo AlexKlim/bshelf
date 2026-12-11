@@ -19,7 +19,7 @@ REST JSON under `/api/v1`. The React client, the share targets and scripts build
 Two ways in, both scoped to one user. Another user's id always returns `404 not_found`.
 
 1. **Cookie session** (the SPA, same origin). Every API response sets a readable `CSRF-TOKEN` cookie; send its value as `X-CSRF-Token` on every non-GET request. Missing or wrong token: `403 invalid_csrf`. The session lasts 30 days.
-2. **Bearer API token** (iOS Shortcut, Android share target, scripts): `Authorization: Bearer bsh_...`. No CSRF. A token may call `GET` endpoints and `POST /share`, `POST /share/add`; every other write (books, editions, notes, collections, merges, duplicates, remote browser) and `/api_tokens`, `/assistants`, `PATCH /me/password`, `DELETE /me`, `DELETE /session` answer `403 session_required`. An unknown or revoked token: `401 unauthorized`, no fallback to the cookie.
+2. **Bearer API token** (iOS Shortcut, Android share target, scripts): `Authorization: Bearer bsh_...`. No CSRF. A token may call `GET` endpoints and `POST /share`, `POST /share/add`; every other write (books, editions, notes, collections, merges, duplicates, remote browser) and `/api_tokens`, `/assistants`, `PATCH /me`, `PATCH /me/password`, `DELETE /me`, `DELETE /session` answer `403 session_required`. An unknown or revoked token: `401 unauthorized`, no fallback to the cookie.
 
 No credentials: `401 unauthorized`. Rate limited endpoints answer `429 rate_limited`.
 
@@ -35,6 +35,7 @@ No credentials: `401 unauthorized`. Rate limited endpoints answer `429 rate_limi
 | POST | `/session` | `email`, `password` | `200 { user }` | `401 invalid_credentials`, `403 unconfirmed`, `429` (10 attempts per 3 min per IP; after 10 failed attempts per 3 min for an email, that email answers `429` even with the right password) |
 | DELETE | `/session` | | `204` | |
 | GET | `/me` | | `200 { user }` | |
+| PATCH | `/me` | `shelf_look`: any of `wall`, `wood`, `spines`, `light`, `decor` with an option id from `looks` in `design/tokens.json` | `200 { user }`. Merges into the saved look | `422` `shelf_look.<group>: inclusion`; `403 session_required` |
 | PATCH | `/me/password` | `current_password`, `password` | `204`. This session stays signed in; other sessions, every API token and connected assistant are signed out | `422` `current_password: invalid` or `blank`, `password: too_short`; `403 session_required`; `429` (10/hour/account) |
 | DELETE | `/me` | | `204`. Ends a running remote browser session, then deletes the account and all its data. The client asks the user to type "удалить" first | `403 session_required` |
 | GET | `/api_tokens` | | `200 { api_tokens: [ApiToken] }` (active only) | |
@@ -47,7 +48,7 @@ No credentials: `401 unauthorized`. Rate limited endpoints answer `429 rate_limi
 
 ```json
 // User
-{ "id": "uuid", "email": "reader@example.com", "created_at": "2026-10-25T10:00:00.000Z" }
+{ "id": "uuid", "email": "reader@example.com", "created_at": "2026-10-25T10:00:00.000Z", "shelf_look": { "wood": "walnut", "light": "lamps" } }
 // ApiToken
 { "id": "uuid", "name": "iPhone shortcut", "created_at": "...", "last_used_at": null }
 // Assistant: name is the client's host; connected_at is the first grant or token ever issued to it,
@@ -84,6 +85,8 @@ Every sign up, confirmation, sign in (and failed attempt for a known email), sig
 | GET | `/duplicates` | | `200 { duplicates: [Duplicate] }`, open ones only |
 | DELETE | `/duplicates/:id` | | `204`, dismissed for good |
 | GET | `/stats` | `year` (default: current) | `200 Stats` |
+| PUT | `/goals/:year` | `books` (1 to 1000) | `200 { goal: { year, books } }` |
+| DELETE | `/goals/:year` | | `204` |
 | GET | `/sources` | | `200 { sources: [Source], banner: Banner \| null }` (see Sources) |
 
 Any `:id` that is not the caller's: `404 not_found`. Edition fields go in a nested `edition` object because a top-level `format` key is the request format in Rails.
@@ -201,11 +204,18 @@ Only finished editions with a `finished_at` count, by the latest finish in the y
   "total_minutes": null,
   "months": [ { "month": 1, "books": [ { "id": "uuid", "title": "...", "author": "...", "cloth": "navy", "formats": [ "audio" ], "finished_at": "...", "minutes": null } ] } ],
   "no_date_count": 3,
-  "top_authors": [ { "author": "Lem", "count": 3 } ]
+  "top_authors": [ { "author": "Lem", "count": 3 } ],
+  "goal": { "books": 24 },
+  "moments": [
+    { "kind": "first_book", "book": { "id": "uuid", "title": "...", "author": "...", "cover_url": null, "cloth": "navy", "cloth_color": null } },
+    { "kind": "busiest_month", "month": 3, "count": 4 }
+  ]
 }
 ```
 
-`listened` counts books with a finished audio edition, `read` books with any other finished format (the MCP `reading_stats` tool counts the same way), so a book can count in both. `cloth` follows the BookSummary rule. `months` always has 12 entries. `years` lists every year with a finished book, for the year picker. `no_date_count` covers all years. `total_minutes` and `minutes` are null when no duration is known.
+`listened` counts books with a finished audio edition, `read` books with any other finished format (the MCP `reading_stats` tool counts the same way), so a book can count in both. `cloth` follows the BookSummary rule. `months` always has 12 entries. `years` lists every year with a finished book, for the year picker. `no_date_count` covers all years. `total_minutes` and `minutes` are null when no duration is known. Each month book also has `cover_url`, `page_count` and `started_at` (of the finishing reading), so the client can draw the reading calendar: a book sits on the UTC day of its `finished_at`.
+
+`goal` is the year's reading challenge from `PUT /goals/:year`, or null. `moments` is the year's wrap-up, in this order, each only when the year supports it: `first_book`, `last_book` (2+ books), `longest_book` (`pages`, needs `page_count`), `quickest_read` (`days` from start to finish, at least 1), `busiest_month` (`month`, `count`, 2+ books), `favorite_author` (`author`, `count`, 2+ books), `top_genre` (`genre`, `count`), `pages` (sum of known `page_count`). Book moments carry a short `book` (`id`, `title`, `author`, `cover_url`, `cloth`, `cloth_color`). The MCP `reading_stats` tool returns `goal` too.
 
 ### Catalog enrichment
 

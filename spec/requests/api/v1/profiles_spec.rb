@@ -26,6 +26,41 @@ RSpec.describe "Profile" do
     expect(user.reload.locale).to eq("ru")
   end
 
+  describe "PATCH /api/v1/me" do
+    it "saves the bookcase look a group at a time" do
+      sign_in_as(user)
+
+      patch "/api/v1/me", params: { shelf_look: { wood: "walnut", light: "lamps" } }, as: :json
+      expect(response).to have_http_status(:ok)
+      expect(json.dig("user", "shelf_look")).to eq("wood" => "walnut", "light" => "lamps")
+
+      patch "/api/v1/me", params: { shelf_look: { light: "off" } }, as: :json
+      expect(user.reload.shelf_look).to eq("wood" => "walnut", "light" => "off")
+    end
+
+    it "refuses an unknown group or value and keeps the saved look" do
+      user.update!(shelf_look: { "wood" => "birch" })
+      sign_in_as(user)
+
+      patch "/api/v1/me", params: { shelf_look: { wood: "plastic", glitter: "on" } }, as: :json
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(json["errors"]).to contain_exactly(
+        { "field" => "shelf_look.wood", "code" => "inclusion" },
+        { "field" => "shelf_look.glitter", "code" => "inclusion" },
+      )
+      expect(user.reload.shelf_look).to eq("wood" => "birch")
+    end
+
+    it "is not open to API tokens" do
+      patch "/api/v1/me", params: { shelf_look: { wood: "walnut" } },
+        headers: bearer(ApiToken.issue!(user:, name: "Shortcut").last), as: :json
+
+      expect(response).to have_http_status(:forbidden)
+      expect(user.reload.shelf_look).to eq({})
+    end
+  end
+
   describe "DELETE /api/v1/me" do
     it "wipes the account and everything it owns, keeping an anonymous audit row" do
       ApiToken.issue!(user:, name: "Shortcut")
