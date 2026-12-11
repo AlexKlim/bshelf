@@ -32,7 +32,8 @@
     "viewList": "List",
     "loadError": "Could not load the bookcase.",
     "discarded": "“{{title}}” thrown away",
-    "undo": "Undo"
+    "undo": "Undo",
+    "customize": "Look"
   },
   "status": {
     "want": "Want",
@@ -422,7 +423,8 @@
       "How many books did I listen to in 2025?"
     ],
     "connectedTitle": "Connected",
-    "revokeNote": "Revoking disconnects the assistant at once. You can connect it again any time."
+    "revokeNote": "Revoking disconnects the assistant at once. You can connect it again any time.",
+    "lookMeta": "Theme, wood, spines, light"
   },
   "auth": {
     "email": "Email",
@@ -595,5 +597,71 @@
     "science": "Science",
     "history": "History",
     "other": "Other"
+  },
+  "look": {
+    "title": "Bookcase look",
+    "lead": "Pick a theme or put your own together: the wall, the wood, the spines, the light and what stands on top. It shows at once and is kept in your account.",
+    "preview": "Sample shelf",
+    "theme": "Theme",
+    "saveError": "The look was not saved. Try again.",
+    "groups": {
+      "wall": "Wall",
+      "wood": "Wood",
+      "spines": "Spines",
+      "light": "Light",
+      "decor": "On top"
+    },
+    "themes": {
+      "classic": "Classic",
+      "library": "Evening library",
+      "nordic": "Nordic",
+      "study": "Night study",
+      "autumn": "Autumn"
+    },
+    "wall": {
+      "grey": "Grey paint",
+      "ivory": "Ivory",
+      "sage": "Sage",
+      "blush": "Blush",
+      "mist": "Mist",
+      "stripes": "Striped wallpaper",
+      "sprig": "Dotted wallpaper",
+      "knit": "Knit",
+      "panel": "Wood panels"
+    },
+    "wood": {
+      "oak": "Oak",
+      "walnut": "Walnut",
+      "cherry": "Cherry",
+      "ebony": "Ebony",
+      "forest": "Green paint",
+      "birch": "Birch",
+      "enamel": "White enamel"
+    },
+    "spines": {
+      "cloth": "Cover cloth",
+      "jewel": "Jewel",
+      "dusty": "Dusty",
+      "leather": "Leather",
+      "ink": "Ink"
+    },
+    "light": {
+      "off": "No light",
+      "lamps": "Lamps",
+      "garland": "Garland"
+    },
+    "decor": {
+      "none": "Nothing",
+      "plant": "Plant",
+      "candles": "Candles",
+      "both": "Plant and candles"
+    },
+    "tabs": "Look sections",
+    "tab": {
+      "themes": "Themes",
+      "wall": "Wall",
+      "shelves": "Shelves"
+    },
+    "customNote": "Your own look now: picking a theme replaces it."
   }
 }

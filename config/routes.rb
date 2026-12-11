@@ -18,7 +18,7 @@ Rails.application.routes.draw do
         post :resend
       end
       resource :password, only: %i[create update]
-      resource :profile, only: %i[show destroy], path: "me" do
+      resource :profile, only: %i[show update destroy], path: "me" do
         patch :password
       end
       resources :api_tokens, only: %i[index create destroy]

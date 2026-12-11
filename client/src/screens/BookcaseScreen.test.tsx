@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react"
+import { render, screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { MemoryRouter } from "react-router-dom"
 import App from "@/App"
@@ -74,6 +74,28 @@ describe("BookcaseScreen opening a book", () => {
     )
   const spread = () => screen.queryByRole("heading", { level: 1, name: "Solaris" })
   const spine = (title: string) => document.querySelector<HTMLElement>(`.bs-spine[aria-label^="${title},"]`)!
+
+  it("opens the look sheet over the bookcase and dresses it at once", async () => {
+    const fetch = vi.mocked(globalThis.fetch)
+    fetch.mockImplementation(async (url, init) => {
+      if (url === "/api/v1/me" && init?.method === "PATCH")
+        return new Response(JSON.stringify({ user: { ...user, shelf_look: JSON.parse(String(init.body)).shelf_look } }))
+      if (String(url).startsWith("/api/v1/shelf"))
+        return new Response(JSON.stringify({ shelves: [{ key: "2024", count: 2, books: [solaris, dune] }] }))
+      return new Response(JSON.stringify({ sources: [], banner: null }))
+    })
+    renderAt()
+
+    await userEvent.click(await screen.findByRole("button", { name: "Look" }))
+    const sheet = screen.getByRole("dialog", { name: "Bookcase look" })
+    expect(spine("Solaris")).toBeInTheDocument()
+
+    await userEvent.click(within(sheet).getByRole("radio", { name: "Night study" }))
+    expect(document.documentElement).toHaveAttribute("data-wood", "ebony")
+
+    await userEvent.click(within(sheet).getByRole("radio", { name: "Classic" }))
+    expect(document.documentElement).not.toHaveAttribute("data-wood")
+  })
 
   it("flies the book out of the clicked spine inside a dialog over the bookcase", async () => {
     renderAt()

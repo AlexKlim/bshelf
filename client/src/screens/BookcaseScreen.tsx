@@ -7,6 +7,7 @@ import { BookView } from "@/components/BookView"
 import { EmptyCase } from "@/components/EmptyCase"
 import { EntryForm, type EntryDraft } from "@/components/EntryForm"
 import { LibrarianDesk } from "@/components/LibrarianDesk"
+import { LookSheet } from "@/components/LookSheet"
 // import { LibraryHall } from "@/components/LibraryHall"
 import { Overlay } from "@/components/Overlay"
 import { SearchField } from "@/components/SearchField"
@@ -56,6 +57,7 @@ export function BookcaseScreen() {
   })
   const [matches, setMatches] = useState<Set<string>>(new Set())
   const [entry, setEntry] = useState<EntryDraft | null>(null)
+  const [lookOpen, setLookOpen] = useState(false)
   const [serverBanner, setServerBanner] = useState<Banner | null>(null)
   const [dismissed, setDismissed] = useState(readDismissed)
 
@@ -227,10 +229,15 @@ export function BookcaseScreen() {
                 { value: "list", label: t("shelf.viewList") },
               ]}
             />
-            <button type="button" className="bs-btn bs-btn--secondary" disabled={offline} onClick={() => setEntry({})}>
-              <Ico name="pen" />
-              {t("shelf.addBook")}
-            </button>
+            <span className="bs-shelfscreen__actions">
+              <button type="button" className="bs-btn bs-btn--quiet" onClick={() => setLookOpen(true)}>
+                {t("shelf.customize")}
+              </button>
+              <button type="button" className="bs-btn bs-btn--secondary" disabled={offline} onClick={() => setEntry({})}>
+                <Ico name="pen" />
+                {t("shelf.addBook")}
+              </button>
+            </span>
           </div>
         )}
         {body}
@@ -269,6 +276,7 @@ export function BookcaseScreen() {
           />
         )}
       </Overlay>
+      <LookSheet open={lookOpen} onClose={() => setLookOpen(false)} />
       <Overlay open={!!entry} label={t("entry.title")} onClose={() => setEntry(null)}>
         {entry && (
           <EntryForm

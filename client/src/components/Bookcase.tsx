@@ -14,6 +14,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { shelfLabel } from "@/lib/arrange";
 import { bookLang, clothStyle, spineSize } from "@/lib/cloth";
+import { ShelfDecor } from "./ShelfDecor";
 import type { BookSummary, Shelf, ShelfKey } from "@/lib/types";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useShelfDrag } from "@/lib/useShelfDrag";
@@ -406,6 +407,7 @@ export function Bookcase({
           </span>
         </span>
       )}
+      <ShelfDecor />
     </div>
   );
 }

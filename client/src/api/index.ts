@@ -1,4 +1,5 @@
 import { api } from "@/lib/api"
+import type { ShelfLook } from "@/lib/look"
 import type {
   ApiToken,
   Assistant,
@@ -35,6 +36,7 @@ export const signIn = (email: string, password: string) => post<{ user: User }>(
 export const signOut = () => del("/session")
 export const me = () => api<{ user: User }>("/me")
 export const deleteAccount = () => del("/me")
+export const saveShelfLook = (look: ShelfLook) => patch<{ user: User }>("/me", { shelf_look: look })
 export const changePassword = (currentPassword: string, password: string) =>
   patch<void>("/me/password", { current_password: currentPassword, password })
 
