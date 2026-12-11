@@ -43,6 +43,7 @@ Rails.application.routes.draw do
       resources :merges, only: :destroy
       resources :duplicates, only: %i[index destroy]
       resource :stats, only: :show
+      resources :goals, only: %i[update destroy], constraints: { id: /\d{4}/ }
       resources :sources, only: :index
 
       resource :share, only: :create do

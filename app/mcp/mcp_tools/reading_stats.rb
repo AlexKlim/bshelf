@@ -16,7 +16,7 @@ module McpTools
       books = books.select { it[:author].to_s.downcase.include?(author.downcase) } if author.present?
       data = {
         year: stats[:year], author: author.presence, total: books.size, **YearStats.counts(books),
-        top_authors: stats[:top_authors], years: stats[:years],
+        top_authors: stats[:top_authors], years: stats[:years], goal: stats[:goal],
         books: books.map { it.slice(:id, :title, :author, :formats, :finished_at) }
       }.compact
       summary = [ "#{data[:year]}#{" #{author}" if author.present?}: #{data[:total]} books, " \

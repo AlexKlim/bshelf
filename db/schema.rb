@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_11_150000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_160000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -250,6 +250,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_150000) do
     t.index ["uid"], name: "index_oauth_applications_on_uid", unique: true
     t.index ["user_id"], name: "index_oauth_applications_on_user_id", unique: true
     t.index ["uuid"], name: "index_oauth_applications_on_uuid", unique: true
+  end
+
+  create_table "reading_goals", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.integer "year", null: false
+    t.integer "books", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id", "year"], name: "index_reading_goals_on_user_id_and_year", unique: true
+    t.check_constraint "books >= 1 AND books <= 1000", name: "reading_goals_books"
   end
 
   create_table "readings", force: :cascade do |t|
@@ -510,6 +520,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_150000) do
   add_foreign_key "oauth_access_tokens", "oauth_applications", column: "application_id", on_delete: :cascade
   add_foreign_key "oauth_access_tokens", "users", column: "resource_owner_id", on_delete: :cascade
   add_foreign_key "oauth_applications", "users", on_delete: :cascade
+  add_foreign_key "reading_goals", "users", on_delete: :cascade
   add_foreign_key "readings", "editions", on_delete: :cascade
   add_foreign_key "readings", "users", on_delete: :cascade
   add_foreign_key "remote_browser_sessions", "users", on_delete: :cascade

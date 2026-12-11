@@ -104,4 +104,84 @@ describe("StatsScreen", () => {
     expect(books[0]).toHaveClass("bs-cloth--plum")
     expect(books[1]).toHaveClass("bs-cloth--blank")
   })
+
+  it("sets a reading goal and shows the progress toward it", async () => {
+    const calls: { url: string; init: RequestInit }[] = []
+    mockFetch((url, init) => {
+      calls.push({ url, init })
+      if (init.method === "PUT") return [200, { goal: { year: thisYear, books: 20 } }]
+      return [200, stats(thisYear, { total: 5, goal: null })]
+    })
+    renderStats()
+
+    await userEvent.click(await screen.findByRole("button", { name: "Set a goal" }))
+    const input = screen.getByLabelText(`Books to finish in ${thisYear}`)
+    await userEvent.clear(input)
+    await userEvent.type(input, "20")
+    await userEvent.click(screen.getByRole("button", { name: "Save" }))
+
+    const bar = await screen.findByRole("progressbar", { name: "5 of 20 books" })
+    expect(bar).toHaveAttribute("aria-valuenow", "5")
+    const put = calls.find((c) => c.init.method === "PUT")
+    expect(put?.url).toContain(`/goals/${thisYear}`)
+    expect(JSON.parse(String(put?.init.body))).toEqual({ books: 20 })
+  })
+
+  it("refuses a goal that is not a whole number of books", async () => {
+    mockFetch(() => [200, stats(thisYear)])
+    renderStats()
+
+    await userEvent.click(await screen.findByRole("button", { name: "Set a goal" }))
+    const input = screen.getByLabelText(`Books to finish in ${thisYear}`)
+    await userEvent.clear(input)
+    await userEvent.type(input, "0")
+    await userEvent.click(screen.getByRole("button", { name: "Save" }))
+
+    expect(screen.getByText("Enter a whole number from 1 to 1000.")).toBeInTheDocument()
+  })
+
+  it("puts the covers of the books finished that day on the calendar", async () => {
+    const year = thisYear - 2
+    const months = stats(year).months
+    months[2].books = [
+      row("a", { title: "Dune", finished_at: `${year}-03-10T08:00:00.000Z`, cover_url: "https://covers.example/dune.jpg" }),
+      row("b", { title: "Solaris", finished_at: `${year}-03-10T20:00:00.000Z`, cloth: "navy" }),
+    ]
+    mockFetch(() => [200, stats(year, { total: 2, months })])
+    const { container } = renderStats()
+
+    const day = await screen.findByRole("button", { name: "March 10: Dune, Solaris" })
+    expect(day.querySelector("img")).toHaveAttribute("src", "https://covers.example/dune.jpg")
+    expect(day.querySelector(".bs-cloth--navy")).not.toBeNull()
+    expect(screen.getByText("2 books finished")).toBeInTheDocument()
+
+    await userEvent.click(day)
+    expect(container.querySelector(".bs-cal__list")).toHaveTextContent("Dune")
+
+    await userEvent.click(screen.getByRole("button", { name: "Previous month" }))
+    expect(screen.getByText("No books finished this month.")).toBeInTheDocument()
+  })
+
+  it("shows the moments of the year", async () => {
+    const book = { id: "a", title: "Dune", author: "Herbert", cover_url: null, cloth: "navy" as const }
+    mockFetch(() => [
+      200,
+      stats(thisYear, {
+        total: 3,
+        moments: [
+          { kind: "first_book", book },
+          { kind: "quickest_read", book, days: 3 },
+          { kind: "busiest_month", month: 5, count: 2 },
+          { kind: "pages", pages: 1200 },
+        ],
+      }),
+    ])
+    renderStats()
+
+    const section = await screen.findByRole("region", { name: `Moments of ${thisYear}` })
+    expect(section).toHaveTextContent("First book of the yearDuneHerbert")
+    expect(section).toHaveTextContent("Quickest readDunein 3 days")
+    expect(section).toHaveTextContent("Busiest monthMay2 books")
+    expect(section).toHaveTextContent("Pages turned1,200")
+  })
 })
