@@ -11,7 +11,8 @@
     "label": "Sections",
     "shelf": "Bookcase",
     "stats": "Stats",
-    "sources": "Sources"
+    "sources": "Sources",
+    "collections": "Collections"
   },
   "count": {
     "books_one": "{{count}} book",
@@ -201,6 +202,33 @@
     "nextYear": "Next year {{year}}",
     "loadError": "Could not load the stats.",
     "genres": "Genres"
+  },
+  "collections": {
+    "title": "Collections",
+    "lead": "Group books your own way: a theme, a trip, gifts. A book can be in several collections.",
+    "new": "New collection",
+    "name": "Name",
+    "description": "Description",
+    "optional": "Optional",
+    "create": "Create",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete collection",
+    "deleteConfirm": "Delete “{{name}}”? The books stay on the shelf.",
+    "deleteYes": "Delete",
+    "empty": "No collections yet. Make the first one and put books in it here or from a book.",
+    "emptyBooks": "No books here yet. Find one below or add it from the book itself.",
+    "find": "Find a book on your shelf",
+    "add": "Add",
+    "remove": "Remove {{title}} from the collection",
+    "back": "All collections",
+    "loadError": "Could not load the collections.",
+    "nameTaken": "You already have a collection with this name.",
+    "fan": "Covers: {{titles}}",
+    "inBook": "Collections",
+    "addTo": "Add to collection",
+    "done": "Done",
+    "newName": "New collection"
   },
   "challenge": {
     "title": "{{year}} reading challenge",

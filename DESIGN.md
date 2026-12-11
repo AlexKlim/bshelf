@@ -17,7 +17,7 @@ The source of truth for the visual system. Live version with previews: https://c
 
 - A bookcase, not a dashboard: shelves with spines, a book slides out, comes out closed and opens as a spread of two pages.
 - The bookcase is always in the center of the screen. At any width a book opens over the bookcase: it flies out of the spine, turns its cover to the reader and opens.
-- Shelves: "Now", "Want" (books bought but not started stand on it after the wanted ones), years in descending order, "No date". Above the bookcase there is one banner slot: "no network" beats a server banner, and a bookcase load error is a line with "Try again", not a second banner. Tabs "Bookcase", "Stats", "Sources"; "Account" opens from the avatar.
+- Shelves: "Now", "Want" (books bought but not started stand on it after the wanted ones), years in descending order, "No date". Above the bookcase there is one banner slot: "no network" beats a server banner, and a bookcase load error is a line with "Try again", not a second banner. Tabs "Bookcase", "Collections", "Stats", "Sources"; "Account" opens from the avatar.
 - The spine color is one of 8 cloths, from the cover or a hash of the id. Spine text follows the book's language: Russian reads bottom to top, English top to bottom.
 - The wall is Flügger IN 710 paint (`wall`), the accent is NCS S 6010-G30Y (`accent`), accent text is `accent-text`.
 - Fonts: Literata (book pages), Golos Text (interface), IBM Plex Sans Condensed (spines), Caveat (handwritten entries). Google Fonts.

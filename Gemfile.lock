@@ -381,7 +381,7 @@ DEPENDENCIES
   bootsnap
   brakeman
   bundler-audit
-  csv
+  csv (~> 3.3)
   debug
   devise (~> 5.0)
   doorkeeper (= 6.0.0.rc4)

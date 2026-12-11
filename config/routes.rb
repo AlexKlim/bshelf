@@ -40,6 +40,9 @@ Rails.application.routes.draw do
         resources :highlights, only: :index
       end
       resources :editions, only: %i[update destroy]
+      resources :collections, only: %i[index show create update destroy] do
+        resources :books, only: %i[create destroy], controller: "collection_books"
+      end
       resources :merges, only: :destroy
       resources :duplicates, only: %i[index destroy]
       resource :stats, only: :show

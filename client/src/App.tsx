@@ -29,6 +29,8 @@ const DeletedScreen = lazyScreen(account, "DeletedScreen")
 const sources = () => import("@/screens/SourcesScreen")
 const SourcesScreen = lazyScreen(sources, "SourcesScreen")
 const GoodreadsImportScreen = lazyScreen(() => import("@/screens/GoodreadsImportScreen"), "GoodreadsImportScreen")
+const CollectionsScreen = lazyScreen(() => import("@/screens/CollectionsScreen"), "CollectionsScreen")
+const CollectionScreen = lazyScreen(() => import("@/screens/CollectionScreen"), "CollectionScreen")
 const StatsScreen = lazyScreen(() => import("@/screens/StatsScreen"), "StatsScreen")
 const ShareScreen = lazyScreen(() => import("@/screens/ShareScreen"), "ShareScreen")
 const RemoteBrowserScreen = lazyScreen(() => import("@/screens/RemoteBrowserScreen"), "RemoteBrowserScreen")
@@ -137,6 +139,8 @@ export default function App({ initialUser }: { initialUser?: User | null }) {
               <Route path="/sources/storytel" element={<RemoteBrowserScreen purpose="storytel" />} />
               <Route element={<Shell />}>
                 <Route path="/" element={<BookcaseScreen />} />
+                <Route path="/collections" element={<CollectionsScreen />} />
+                <Route path="/collections/:id" element={<CollectionScreen />} />
                 <Route path="/stats" element={<StatsScreen />} />
                 <Route path="/sources" element={<SourcesScreen />} />
                 <Route path="/sources/goodreads" element={<GoodreadsImportScreen />} />

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_11_170000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_180000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -103,6 +103,27 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_170000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["key"], name: "index_catalog_entries_on_key", unique: true
+  end
+
+  create_table "collection_books", force: :cascade do |t|
+    t.bigint "collection_id", null: false
+    t.bigint "book_id", null: false
+    t.datetime "created_at", null: false
+    t.index ["book_id"], name: "index_collection_books_on_book_id"
+    t.index ["collection_id", "book_id"], name: "index_collection_books_on_collection_id_and_book_id", unique: true
+    t.index ["collection_id"], name: "index_collection_books_on_collection_id"
+  end
+
+  create_table "collections", force: :cascade do |t|
+    t.uuid "uuid", default: -> { "gen_random_uuid()" }, null: false
+    t.bigint "user_id", null: false
+    t.string "name", null: false
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "user_id, lower((name)::text)", name: "index_collections_on_user_id_and_lower_name", unique: true
+    t.index ["user_id"], name: "index_collections_on_user_id"
+    t.index ["uuid"], name: "index_collections_on_uuid", unique: true
   end
 
   create_table "discarded_editions", force: :cascade do |t|
@@ -504,6 +525,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_170000) do
   add_foreign_key "api_tokens", "users", on_delete: :cascade
   add_foreign_key "audit_events", "users", on_delete: :nullify
   add_foreign_key "books", "users", on_delete: :cascade
+  add_foreign_key "collection_books", "books", on_delete: :cascade
+  add_foreign_key "collection_books", "collections", on_delete: :cascade
+  add_foreign_key "collections", "users", on_delete: :cascade
   add_foreign_key "discarded_editions", "users", on_delete: :cascade
   add_foreign_key "duplicate_candidates", "books", column: "other_book_id", on_delete: :cascade
   add_foreign_key "duplicate_candidates", "books", on_delete: :cascade

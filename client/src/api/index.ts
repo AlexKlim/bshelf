@@ -10,6 +10,8 @@ import type {
   ShareSuggestion,
   BookDetail,
   BookSummary,
+  Collection,
+  CollectionDetail,
   Format,
   GoodreadsReport,
   Highlight,
@@ -80,6 +82,19 @@ export const mergeBooks = (id: string, otherId: string) =>
 export const unmerge = (mergeId: string) => api<{ books: BookSummary[] }>(`/merges/${mergeId}`, { method: "DELETE" })
 export const getDuplicates = () => api<{ duplicates: Duplicate[] }>("/duplicates")
 export const dismissDuplicate = (id: string) => del(`/duplicates/${id}`)
+
+export type CollectionFields = { name: string; description?: string }
+export const getCollections = () => api<{ collections: Collection[] }>("/collections")
+export const getCollection = (id: string) => api<{ collection: CollectionDetail }>(`/collections/${id}`)
+export const createCollection = (fields: CollectionFields & { book_ids?: string[] }) =>
+  post<{ collection: Collection }>("/collections", fields)
+export const updateCollection = (id: string, fields: CollectionFields) =>
+  patch<{ collection: Collection }>(`/collections/${id}`, fields)
+export const deleteCollection = (id: string) => del(`/collections/${id}`)
+export const addToCollection = (id: string, bookId: string) =>
+  post<{ collection: Collection }>(`/collections/${id}/books`, { book_id: bookId })
+export const removeFromCollection = (id: string, bookId: string) =>
+  api<{ collection: Collection }>(`/collections/${id}/books/${bookId}`, { method: "DELETE" })
 
 export const getAssistants = () =>
   api<{ assistants: Assistant[]; gemini_client: { client_id: string; created_at: string } | null }>("/assistants")
