@@ -2,9 +2,13 @@ import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { getStats } from "@/api"
 import { GenreStar } from "@/components/GenreStar"
+import { ReadingCalendar } from "@/components/ReadingCalendar"
+import { ReadingChallenge } from "@/components/ReadingChallenge"
 import { Ico } from "@/components/ui"
+import { YearMoments } from "@/components/YearMoments"
 import type { Stats } from "@/lib/types"
 import { clothStyle } from "@/lib/cloth"
+import "./StatsScreen.css"
 
 const monthName = (lng: string, month: number, style: "long" | "short") =>
   new Intl.DateTimeFormat(lng, { month: style, timeZone: "UTC" }).format(new Date(Date.UTC(2000, month - 1, 1)))
@@ -93,6 +97,15 @@ export function StatsScreen() {
             )}
           </div>
         </div>
+        {stats && !loading && (
+          <ReadingChallenge
+            key={stats.year}
+            year={stats.year}
+            done={stats.total}
+            goal={stats.goal?.books ?? null}
+            onChange={(books) => setStats({ ...stats, goal: books ? { books } : null })}
+          />
+        )}
         <div className="bs-year__case">
           <div className={`bs-year__scroll${!loading && stats.total === 0 ? " is-empty" : ""}`} tabIndex={0} role="group" aria-label={t("stats.title")}>
             <div className="bs-year__months">
@@ -146,6 +159,8 @@ export function StatsScreen() {
             )}
           </dl>
         )}
+        {stats && !loading && <ReadingCalendar key={stats.year} year={stats.year} books={stats.months.flatMap((m) => m.books)} />}
+        {stats && !loading && stats.moments && <YearMoments year={stats.year} moments={stats.moments} />}
         {stats && !loading && stats.by_genre && <GenreStar counts={stats.by_genre} total={stats.total} />}
       </section>
     </div>

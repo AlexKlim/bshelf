@@ -23,6 +23,7 @@ import type {
 
 const post = <T>(path: string, body?: unknown) => api<T>(path, { method: "POST", body })
 const patch = <T>(path: string, body?: unknown) => api<T>(path, { method: "PATCH", body })
+const put = <T>(path: string, body?: unknown) => api<T>(path, { method: "PUT", body })
 const del = (path: string) => api<void>(path, { method: "DELETE" })
 
 export const register = (email: string, password: string) => post<void>("/registration", { email, password })
@@ -83,6 +84,9 @@ export const createGeminiClient = () => post<{ client_id: string; client_secret:
 export const revokeGeminiClient = () => del("/assistants/gemini_client")
 
 export const getStats = (year?: number) => api<Stats>(year ? `/stats?year=${year}` : "/stats")
+export const saveGoal = (year: number, books: number) =>
+  put<{ goal: { year: number; books: number } }>(`/goals/${year}`, { books })
+export const clearGoal = (year: number) => del(`/goals/${year}`)
 export const getSources = () => api<{ sources: Source[]; banner: Banner | null }>("/sources")
 
 export const share = (fields: { url?: string; text?: string; title?: string; locale: string }) =>
