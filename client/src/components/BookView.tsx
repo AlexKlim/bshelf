@@ -19,6 +19,7 @@ import { clothStyle } from "@/lib/cloth"
 import { findOpener } from "@/lib/opener"
 import { useMediaQuery } from "@/lib/useMediaQuery"
 import { statusLine, statusWord, verbForm, errorMessage } from "@/lib/vocab"
+import { BookCollections } from "./BookCollections"
 import { Choices, Ico, MonthField } from "./ui"
 
 type ViewProps = {
@@ -163,6 +164,7 @@ export function BookSpread({ book, error, disabled, onBook, onReload }: SpreadPr
       <>
         <Notes book={detail} disabled={disabled} onBook={onBook} />
         <Highlights book={detail} />
+        <BookCollections book={detail} disabled={disabled} onBook={onBook} />
         <div className="bs-spread__foot">
           <MergeControl book={detail} disabled={disabled} onBook={onBook} onReload={onReload} />
         </div>

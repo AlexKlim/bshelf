@@ -28,7 +28,8 @@ module BookSerializer
       notes: book.notes.order(:created_at, :id).map { note(it) },
       highlights: highlights.map { highlight(it) },
       highlights_count: book.highlights.count,
-      merges: book.merge_events.active.order(:id).map { merge(it) }
+      merges: book.merge_events.active.order(:id).map { merge(it) },
+      collections: book.collections.order("collections.created_at", "collections.id").map { CollectionSerializer.ref(it) }
     )
   end
 

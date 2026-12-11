@@ -13,6 +13,7 @@ class User < ApplicationRecord
   has_many :merge_events
   has_many :duplicate_candidates
   has_many :remote_browser_sessions
+  has_many :collections
 
   def send_devise_notification(notification, token, *args)
     DeviseMailJob.perform_later(self, notification.to_s, DeviseMailJob.seal(token), *args)

@@ -93,7 +93,11 @@ There is always one bookcase, in the center; the screen is never split into a bo
 - **768-1199px.** A two-page spread over the bookcase.
 - **From 1200px.** The bookcase in the center, in the `content-w` column (720px), like stats, sources and account; search and "Add book" above it, as wide as the bookcase. Tabs on top (`bs-tabs--top`).
 
-App sections: "Bookcase", "Stats", "Sources". "Account" opens from the avatar: profile and password, shortcut and token, assistants (MCP), language, account deletion.
+App sections: "Bookcase", "Collections", "Stats", "Sources". "Account" opens from the avatar: profile and password, shortcut and token, assistants (MCP), language, account deletion.
+
+## Collections
+
+A collection is a group of books the reader makes by hand. It shows as a fan of up to four covers standing on a short `wood-oak` plank, with the name and the book count under it: covers, not a card. The fan turns out from the bottom corner, the first book added at the back; a cover without art is its cloth with the title. An empty collection is a dashed outline on the plank. Inside a collection the books stand as covers in the order they were added, open as the usual spread, and a search under them adds more. On the spread the right page lists the book's collections as chips and has "Add to collection".
 
 ## Typography
 

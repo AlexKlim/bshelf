@@ -23,12 +23,12 @@ describe("App shell", () => {
   beforeEach(() => i18n.changeLanguage("en"))
   afterEach(() => vi.unstubAllGlobals())
 
-  it("renders the three tabs and marks the current one", () => {
+  it("renders the four tabs and marks the current one", () => {
     serve()
     render(<MemoryRouter initialEntries={["/stats"]}><App initialUser={user} /></MemoryRouter>)
 
     const nav = screen.getByRole("navigation", { name: "Sections" })
-    expect(within(nav).getAllByRole("link")).toHaveLength(3)
+    expect(within(nav).getAllByRole("link")).toHaveLength(4)
     expect(within(nav).getByRole("link", { name: "Stats" })).toHaveAttribute("aria-current", "page")
     expect(within(nav).getByRole("link", { name: "Bookcase" })).not.toHaveAttribute("aria-current")
     expect(screen.queryByRole("tab")).toBeNull()

@@ -3,6 +3,7 @@ import { NavLink } from "react-router-dom"
 
 const TABS = [
   { path: "/", key: "shelf" },
+  { path: "/collections", key: "collections" },
   { path: "/stats", key: "stats" },
   { path: "/sources", key: "sources" },
 ] as const

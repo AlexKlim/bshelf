@@ -19,7 +19,7 @@ REST JSON under `/api/v1`. The React client, the share targets and scripts build
 Two ways in, both scoped to one user. Another user's id always returns `404 not_found`.
 
 1. **Cookie session** (the SPA, same origin). Every API response sets a readable `CSRF-TOKEN` cookie; send its value as `X-CSRF-Token` on every non-GET request. Missing or wrong token: `403 invalid_csrf`. The session lasts 30 days.
-2. **Bearer API token** (iOS Shortcut, Android share target, scripts): `Authorization: Bearer bsh_...`. No CSRF. A token may call `GET` endpoints and `POST /share`, `POST /share/add`; every other write (books, editions, notes, merges, duplicates, remote browser) and `/api_tokens`, `/assistants`, `PATCH /me/password`, `DELETE /me`, `DELETE /session` answer `403 session_required`. An unknown or revoked token: `401 unauthorized`, no fallback to the cookie.
+2. **Bearer API token** (iOS Shortcut, Android share target, scripts): `Authorization: Bearer bsh_...`. No CSRF. A token may call `GET` endpoints and `POST /share`, `POST /share/add`; every other write (books, editions, notes, collections, merges, duplicates, remote browser) and `/api_tokens`, `/assistants`, `PATCH /me/password`, `DELETE /me`, `DELETE /session` answer `403 session_required`. An unknown or revoked token: `401 unauthorized`, no fallback to the cookie.
 
 No credentials: `401 unauthorized`. Rate limited endpoints answer `429 rate_limited`.
 
@@ -164,7 +164,8 @@ If several books match and exactly one has the query as its whole title, only th
 // BookDetail = BookSummary +
 {
   "isbn": null, "match_source": "manual", "notes": [ Note ], "highlights": [ Highlight ], "highlights_count": 12,
-  "merges": [ { "id": "uuid", "title": "Solaris", "author": "Stanisław Lem", "created_at": "..." } ]
+  "merges": [ { "id": "uuid", "title": "Solaris", "author": "Stanisław Lem", "created_at": "..." } ],
+  "collections": [ { "id": "uuid", "name": "Space" } ]
 }
 // highlights holds the first 5; page the rest with /books/:id/highlights
 // Note
@@ -209,6 +210,30 @@ Only finished editions with a `finished_at` count, by the latest finish in the y
 ### Catalog enrichment
 
 Every new book is looked up in Open Library, then Google Books, in a background job, never during the request. The lookup fills only blank fields (`cover_url`, `year`, `language`, `page_count`, `original_title`, `isbn`), so manual values and covers from a store sync win. An ISBN is taken only from an ISBN lookup or a catalog entry with the same full title, so a series volume never borrows another volume's ISBN. It sets `match_source` to `catalog`. A book that was just added has no catalog data yet; poll `GET /books/:id` or refetch the shelf later. Rate limited lookups back off and retry; a daily job retries books whose lookup never finished. Cached catalog answers expire after 30 days and a daily job deletes them. `GOOGLE_BOOKS_API_KEY` raises the Google quota.
+
+## Collections
+
+A collection is a named group of books that the reader makes by hand: "Space", "For the trip", "Gifts". A book can be in any number of collections; a collection keeps its books in the order they were added. Deleting a collection keeps the books. A deleted book leaves every collection; a merged book's places go to the book that absorbed it and come back on unmerge.
+
+| Method | Path | Body | Success | Errors |
+| --- | --- | --- | --- | --- |
+| GET | `/collections` | | `200 { collections: [Collection] }`, oldest first | |
+| POST | `/collections` | `name`, `description`, optional `book_ids` | `201 { collection: Collection }` | `422` `name: blank`, `too_long` (80), `taken` (case ignored); `description: too_long` (1000) |
+| GET | `/collections/:id` | | `200 { collection: Collection + { books: [BookSummary] } }` | |
+| PATCH | `/collections/:id` | `name`, `description` | `200 { collection }` | as `POST` |
+| DELETE | `/collections/:id` | | `204` | |
+| POST | `/collections/:id/books` | `book_id` | `201 { collection }`; a book already there keeps its place | |
+| DELETE | `/collections/:id/books/:book_id` | | `200 { collection }` | |
+
+```json
+// Collection
+{
+  "id": "uuid", "name": "Space", "description": null, "count": 7,
+  "covers": [ { "id": "uuid", "title": "Solaris", "author": "Stanisław Lem", "cover_url": null, "cloth": "navy", "cloth_color": null } ],
+  "created_at": "...", "updated_at": "..."
+}
+// covers: the first four books, for the fan of covers
+```
 
 ## MCP (AI assistants)
 

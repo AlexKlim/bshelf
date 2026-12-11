@@ -1,6 +1,9 @@
 class MergeEvent < ApplicationRecord
   FILLABLE = %w[author original_title language isbn isbn_source year page_count audio_minutes cover_url cloth cloth_color].freeze
-  MOVED = { "editions" => Edition, "highlights" => Highlight, "notes" => Note, "merge_events" => MergeEvent }.freeze
+  MOVED = {
+    "editions" => Edition, "highlights" => Highlight, "notes" => Note, "merge_events" => MergeEvent,
+    "collection_books" => CollectionBook
+  }.freeze
 
   belongs_to :user
   belongs_to :book
@@ -18,6 +21,9 @@ class MergeEvent < ApplicationRecord
       survivor = locked.fetch(survivor.id)
       absorbed = locked.fetch(absorbed.id)
       moved = MOVED.to_h { |key, model| [ key, model.where(book_id: absorbed.id).ids ] }
+      # A collection holding both books keeps the survivor's row; the absorbed one goes with its book.
+      moved["collection_books"] = CollectionBook.where(id: moved["collection_books"])
+        .where.not(collection_id: CollectionBook.where(book_id: survivor.id).select(:collection_id)).ids
       filled = absorbed.attributes.slice(*FILLABLE).select { |field, value| !value.nil? && survivor[field].nil? }
       filled.delete("isbn_source") unless filled.key?("isbn")
       filled.except!("cloth", "cloth_color") if survivor.cover_url && survivor.cover_url != absorbed.cover_url

@@ -16,6 +16,8 @@ class Book < ApplicationRecord
   has_many :highlights
   has_many :notes
   has_many :merge_events
+  has_many :collection_books
+  has_many :collections, through: :collection_books
 
   normalizes :title, :author, :original_title, with: -> { it.delete("\u0301") }
   validates :title, presence: true, length: { maximum: 500 }
