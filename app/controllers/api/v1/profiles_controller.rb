@@ -13,7 +13,11 @@ module Api
         user = current_user
         look = params.require(:shelf_look)
         look = look.respond_to?(:to_unsafe_h) ? look.to_unsafe_h : look
-        return render_model_errors(user) unless user.update(shelf_look: look.is_a?(Hash) ? user.shelf_look.merge(look) : look)
+        # The lock keeps two quick saves from dropping each other's groups.
+        saved = user.with_lock do
+          user.update(shelf_look: look.is_a?(Hash) ? user.shelf_look.merge(look) : look)
+        end
+        return render_model_errors(user) unless saved
 
         render json: { user: UserSerializer.call(user) }
       end

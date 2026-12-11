@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react"
+import { render, screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { MemoryRouter } from "react-router-dom"
 import App from "@/App"
@@ -110,6 +110,26 @@ describe("Account", () => {
 
     expect(await screen.findByRole("alert")).toHaveTextContent("The look was not saved. Try again.")
     expect(document.documentElement).not.toHaveAttribute("data-wood")
+  })
+
+  it("saves quick picks in order and keeps the last one", async () => {
+    const bodies: unknown[] = []
+    serve((url, init) => {
+      if (url === "/api/v1/me" && init.method === "PATCH") {
+        const { shelf_look } = JSON.parse(String(init.body))
+        bodies.push(shelf_look)
+        return [200, { user: { ...user, shelf_look } }]
+      }
+    })
+    open("/account/look")
+
+    await userEvent.click(await screen.findByRole("radio", { name: "Night study" }))
+    await userEvent.click(screen.getByRole("radio", { name: "Nordic" }))
+
+    await waitFor(() => expect(bodies).toHaveLength(2))
+    expect(bodies.map((b) => (b as { wood: string }).wood)).toEqual(["ebony", "birch"])
+    await waitFor(() => expect(document.documentElement).toHaveAttribute("data-wood", "birch"))
+    expect(screen.queryByRole("alert")).toBeNull()
   })
 
   it("opens a section with a way back on a phone", async () => {
