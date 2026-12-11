@@ -557,7 +557,6 @@
     "lead": "Pick a theme or put your own together: the wall, the wood, the spines, the light and what stands on top. It shows at once and is kept in your account.",
     "preview": "Sample shelf",
     "theme": "Theme",
-    "custom": "Your own",
     "saveError": "The look was not saved. Try again.",
     "groups": {
       "wall": "Wall",
@@ -580,7 +579,9 @@
       "blush": "Blush",
       "mist": "Mist",
       "stripes": "Striped wallpaper",
-      "sprig": "Dotted wallpaper"
+      "sprig": "Dotted wallpaper",
+      "knit": "Knit",
+      "panel": "Wood panels"
     },
     "wood": {
       "oak": "Oak",
@@ -608,6 +609,13 @@
       "plant": "Plant",
       "candles": "Candles",
       "both": "Plant and candles"
-    }
+    },
+    "tabs": "Look sections",
+    "tab": {
+      "themes": "Themes",
+      "wall": "Wall",
+      "shelves": "Shelves"
+    },
+    "customNote": "Your own look now: picking a theme replaces it."
   }
 }

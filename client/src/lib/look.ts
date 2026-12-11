@@ -1,4 +1,5 @@
 import tokens from "@design/tokens.json"
+import type { CSSProperties } from "react"
 import { readPref, writePref } from "./cache"
 
 // The bookcase look: one option per group from "looks" in design/tokens.json.
@@ -14,8 +15,6 @@ export type Theme = { id: string; name: string; look: Required<ShelfLook> }
 export const LOOK_GROUPS = tokens.looks.groups as Group[]
 export const THEMES = tokens.looks.themes as Theme[]
 
-const group = (name: LookGroup) => LOOK_GROUPS.find((g) => g.name === name)!
-
 /** Every group filled in: a missing or unknown value falls back to the group's default. */
 export function fullLook(look: ShelfLook | null | undefined): Required<ShelfLook> {
   return Object.fromEntries(
@@ -29,19 +28,6 @@ export function fullLook(look: ShelfLook | null | undefined): Required<ShelfLook
 export function themeOf(look: ShelfLook | null | undefined) {
   const full = fullLook(look)
   return THEMES.find((theme) => LOOK_GROUPS.every((g) => theme.look[g.name] === full[g.name]))?.id ?? null
-}
-
-/** The swatch for a wall or wood chip: the token the option changes most visibly. */
-export function swatch(name: LookGroup, id: string) {
-  const option = group(name).options.find((o) => o.id === id)
-  const base = (token: string) => tokens.color.tokens.find((t) => t.name === token)?.value
-  if (name === "wall") return option?.tokens.wall ?? base("wall")
-  if (name === "wood") return option?.tokens["wood-oak"] ?? base("wood-oak")
-  if (name === "spines") {
-    const [a, b, c] = ["oxblood", "navy", "ochre"].map((cloth) => option?.tokens[`spine-${cloth}`] ?? base(`spine-${cloth}`))
-    return `linear-gradient(90deg, ${a} 0 34%, ${b} 34% 67%, ${c} 67%)`
-  }
-  return undefined
 }
 
 export function applyLook(look: ShelfLook | null | undefined, root: HTMLElement = document.documentElement) {
@@ -60,4 +46,22 @@ export function savedLook(): ShelfLook {
   } catch {
     return {}
   }
+}
+
+const BASE = Object.fromEntries(tokens.color.tokens.map((t) => [t.name, t.value]))
+const cssValue = (v: string) => v.replace(/^\{(.+)\}$/, "var(--$1)")
+
+/**
+ * The look's tokens as inline custom properties, for a preview tile that must show
+ * this look whatever the room around it wears.
+ */
+export function lookVars(look: ShelfLook): CSSProperties {
+  const full = fullLook(look)
+  const vars: Record<string, string> = {}
+  for (const g of LOOK_GROUPS) {
+    const chosen = g.options.find((o) => o.id === full[g.name])!
+    const names = new Set(g.options.flatMap((o) => Object.keys(o.tokens)))
+    for (const name of names) vars[`--${name}`] = cssValue(chosen.tokens[name] ?? BASE[name])
+  }
+  return vars as CSSProperties
 }

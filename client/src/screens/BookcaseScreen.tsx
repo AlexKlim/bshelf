@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
-import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom"
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom"
 import { deleteBook, getSources, moveBook } from "@/api"
 import { Bookcase, BookcaseSkeleton } from "@/components/Bookcase"
 import { BookView } from "@/components/BookView"
 import { EmptyCase } from "@/components/EmptyCase"
 import { EntryForm, type EntryDraft } from "@/components/EntryForm"
 import { LibrarianDesk } from "@/components/LibrarianDesk"
+import { LookSheet } from "@/components/LookSheet"
 // import { LibraryHall } from "@/components/LibraryHall"
 import { Overlay } from "@/components/Overlay"
 import { SearchField } from "@/components/SearchField"
@@ -56,6 +57,7 @@ export function BookcaseScreen() {
   })
   const [matches, setMatches] = useState<Set<string>>(new Set())
   const [entry, setEntry] = useState<EntryDraft | null>(null)
+  const [lookOpen, setLookOpen] = useState(false)
   const [serverBanner, setServerBanner] = useState<Banner | null>(null)
   const [dismissed, setDismissed] = useState(readDismissed)
 
@@ -228,9 +230,9 @@ export function BookcaseScreen() {
               ]}
             />
             <span className="bs-shelfscreen__actions">
-              <Link to="/account/look" className="bs-btn bs-btn--quiet">
+              <button type="button" className="bs-btn bs-btn--quiet" onClick={() => setLookOpen(true)}>
                 {t("shelf.customize")}
-              </Link>
+              </button>
               <button type="button" className="bs-btn bs-btn--secondary" disabled={offline} onClick={() => setEntry({})}>
                 <Ico name="pen" />
                 {t("shelf.addBook")}
@@ -274,6 +276,7 @@ export function BookcaseScreen() {
           />
         )}
       </Overlay>
+      <LookSheet open={lookOpen} onClose={() => setLookOpen(false)} />
       <Overlay open={!!entry} label={t("entry.title")} onClose={() => setEntry(null)}>
         {entry && (
           <EntryForm

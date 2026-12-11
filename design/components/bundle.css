@@ -520,8 +520,34 @@ img.bs-cover { aspect-ratio: auto; block-size: auto; }
 .bs-decor__candle::before { content: ""; position: absolute; bottom: 100%; left: 50%; inline-size: 7px; block-size: 12px; margin-bottom: 2px; translate: -50% 0; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; background: radial-gradient(ellipse at 50% 70%, #fff 0 25%, var(--garland-bulb) 45%, #f0a93a 100%); box-shadow: 0 0 12px 5px var(--lamp-glow); }
 .bs-decor__candle::after { content: ""; position: absolute; bottom: 100%; left: 50%; inline-size: 1.5px; block-size: 3px; translate: -50% 0; background: var(--ink); }
 
-/* "Bookcase look" in Account: swatch chips and a small preview bookcase. */
-.bs-swatch { display: inline-block; inline-size: 16px; block-size: 16px; flex: none; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .2); }
+/* "Bookcase look" in Account: a small preview bookcase. */
 .bs-look-preview { position: relative; margin-top: 76px; padding-top: var(--space-3); }
 .bs-look-preview .bs-shelf__row { min-block-size: 0; padding-block-start: var(--space-6); overflow: hidden; }
 .bs-look-preview .bs-spine { cursor: default; }
+
+/* Look picker: tabs, then radio tiles, each a tiny bookcase drawn with its own look's tokens (inline custom properties). */
+.bs-look { display: grid; gap: var(--space-4); min-inline-size: 0; }
+.bs-look__note { margin: 0; font: 400 13px/18px var(--font-ui); color: var(--ink-muted); }
+.bs-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--space-3); margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.bs-tiles > legend { margin-bottom: var(--space-2); padding: 0; font: 500 13px/18px var(--font-ui); color: var(--ink-muted); }
+.bs-tile { position: relative; display: grid; gap: var(--space-1); cursor: pointer; }
+.bs-tile > input { position: absolute; opacity: 0; inline-size: 1px; block-size: 1px; }
+.bs-tile__art { display: grid; place-items: end center; block-size: 72px; padding: 10px 12px 0; border-radius: var(--radius-sm); background: var(--wall-pattern) 0 0 / 14px 14px, var(--wall); box-shadow: inset 0 0 0 1px var(--hairline); }
+.bs-tile__case { display: flex; align-items: flex-end; gap: 2px; inline-size: 100%; block-size: 54px; padding: 8px 6px 0; box-sizing: border-box; background: var(--shelf-light), var(--wood-back); border: 3px solid var(--wood-frame); border-bottom: 6px solid var(--wood-oak); border-block-end-width: 6px; border-radius: 2px 2px 0 0; }
+.bs-tile__case > i { flex: 1; block-size: 78%; border-radius: 1px 1px 0 0; }
+.bs-tile__case > i:nth-child(2n) { block-size: 92%; }
+.bs-tile__case > i:nth-child(3n) { block-size: 66%; }
+.bs-tile__label { font: 500 13px/16px var(--font-ui); color: var(--ink); text-align: center; }
+.bs-tile > input:checked + .bs-tile__art { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent); }
+.bs-tile > input:focus-visible + .bs-tile__art { box-shadow: var(--ring); }
+.bs-tiles:disabled .bs-tile { cursor: not-allowed; opacity: .45; }
+
+/* The "Look" sheet over the bookcase: no dimming, so the bookcase behind shows each choice. */
+.bs-scrim--clear { background: transparent; }
+.bs-sheet { position: fixed; z-index: 21; left: 50%; bottom: 0; translate: -50% 0; box-sizing: border-box; inline-size: min(100%, 720px); max-block-size: min(60vh, 560px); overflow-y: auto; overscroll-behavior: contain; display: grid; gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-6); background: var(--surface); border-radius: 14px 14px 0 0; box-shadow: var(--shadow-sheet), 0 -8px 30px rgba(0, 0, 0, .18); }
+.bs-sheet:focus { outline: none; }
+.bs-sheet__head { display: flex; align-items: center; justify-content: space-between; }
+.bs-sheet__title { margin: 0; font: 600 17px/22px var(--font-ui); }
+.bs-sheet[data-state="open"] { animation: bs-sheet-up var(--dur-take) var(--ease-book) both; }
+@keyframes bs-sheet-up { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .bs-sheet[data-state="open"] { animation: none; } }

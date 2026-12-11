@@ -2,7 +2,7 @@
 # (spec/models/shelf_look_spec.rb keeps them in step); a missing group means its default.
 module ShelfLook
   OPTIONS = {
-    "wall" => %w[grey ivory sage blush mist stripes sprig],
+    "wall" => %w[grey ivory sage blush mist stripes sprig knit panel],
     "wood" => %w[oak walnut cherry ebony forest birch enamel],
     "spines" => %w[cloth jewel dusty leather ink],
     "light" => %w[off lamps garland],

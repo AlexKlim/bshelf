@@ -91,10 +91,12 @@ describe("Account", () => {
       shelf_look: { wall: "sage", wood: "walnut", spines: "leather", light: "lamps", decor: "plant" },
     })
 
+    await userEvent.click(screen.getByRole("radio", { name: "Shelves" }))
     await userEvent.click(within(screen.getByRole("group", { name: "Wood" })).getByRole("radio", { name: "Birch" }))
     expect(root).toHaveAttribute("data-wood", "birch")
-    expect(screen.getByRole("radio", { name: "Your own" })).toBeChecked()
 
+    await userEvent.click(screen.getByRole("radio", { name: "Themes" }))
+    expect(screen.getByText("Your own look now: picking a theme replaces it.")).toBeInTheDocument()
     await userEvent.click(screen.getByRole("radio", { name: "Classic" }))
     expect(root).not.toHaveAttribute("data-wood")
     expect(root).not.toHaveAttribute("data-light")
