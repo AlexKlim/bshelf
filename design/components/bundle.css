@@ -107,11 +107,11 @@
 .bs-case { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); min-inline-size: 0; margin-top: 22px; padding: var(--space-3) var(--space-3) 0; border-radius: 3px; background: repeating-linear-gradient(90deg, var(--wood-grain) 0 1px, transparent 1px 5px, var(--wood-sheen) 5px 6px, transparent 6px 11px), linear-gradient(90deg, var(--wood-edge), var(--wood-frame) 3%, var(--wood-frame) 97%, var(--wood-edge)); box-shadow: var(--shadow-case); }
 .bs-case::before { content: ""; position: absolute; left: -12px; right: -12px; top: -22px; block-size: 22px; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, var(--wood-light), var(--wood-frame) 40%, var(--wood-edge)); box-shadow: var(--shadow-cornice); }
 .bs-case::after { content: ""; display: block; block-size: 30px; margin: 0 calc(-1 * var(--space-3)); border-top: 5px solid var(--wood-oak); border-radius: 0 0 3px 3px; background: linear-gradient(180deg, var(--wood-edge), var(--wood-plinth)); }
-.bs-shelf { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); background: linear-gradient(180deg, var(--wood-shade), transparent 38px), linear-gradient(90deg, var(--wood-shade), transparent 26px, transparent calc(100% - 26px), var(--wood-shade)), repeating-linear-gradient(90deg, var(--wood-seam) 0 1px, var(--wood-sheen) 1px 2px, transparent 2px 120px), repeating-linear-gradient(90deg, var(--wood-sheen) 0 1px, transparent 1px 4px, var(--wood-grain) 4px 5px, transparent 5px 9px), var(--wood-back); }
+.bs-shelf { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--shelf-light), linear-gradient(180deg, var(--wood-shade), transparent 38px), linear-gradient(90deg, var(--wood-shade), transparent 26px, transparent calc(100% - 26px), var(--wood-shade)), repeating-linear-gradient(90deg, var(--wood-seam) 0 1px, var(--wood-sheen) 1px 2px, transparent 2px 120px), repeating-linear-gradient(90deg, var(--wood-sheen) 0 1px, transparent 1px 4px, var(--wood-grain) 4px 5px, transparent 5px 9px), var(--wood-back); }
 .bs-shelf__plaque { position: absolute; left: var(--space-3); bottom: 8px; z-index: 3; margin: 0; display: inline-flex; align-items: center; gap: 6px; padding: 2px 14px; background: radial-gradient(circle at 6px 50%, var(--brass-screw) 1.6px, transparent 2.2px), radial-gradient(circle at calc(100% - 6px) 50%, var(--brass-screw) 1.6px, transparent 2.2px), linear-gradient(180deg, var(--brass-light), var(--brass) 55%, var(--brass-dark)); color: var(--ink); border-radius: var(--radius-xs); box-shadow: var(--shadow-plaque); font: 600 11px/14px var(--font-ui); letter-spacing: .08em; text-transform: uppercase; }
 .bs-shelf__row { display: flex; overflow-x: clip; align-items: flex-end; gap: 2px; margin: 0; padding: var(--space-6) var(--space-6) 6px var(--space-3); list-style: none; min-block-size: calc(var(--spine-h-max) + var(--space-6) + 6px); background: linear-gradient(0deg, var(--wood-shelf-top), var(--wood-oak) 6px, transparent 6px); }
 .bs-shelf__row > li { display: flex; }
-.bs-shelf__empty { align-self: center; padding: var(--space-3); font: 400 13px/18px var(--font-ui); color: var(--spine-text-light); }
+.bs-shelf__empty { align-self: center; padding: var(--space-3); font: 400 13px/18px var(--font-ui); color: var(--shelf-empty-text); }
 .bs-shelf__end { flex: none; inline-size: 1px; block-size: 1px; }
 .bs-shelf__plank { block-size: var(--plank); background: repeating-linear-gradient(90deg, var(--wood-grain) 0 1px, transparent 1px 7px, var(--wood-sheen) 7px 8px, transparent 8px 15px), linear-gradient(180deg, var(--wood-light), var(--wood-oak) 45%, var(--wood-shelf-top)); box-shadow: var(--shadow-shelf); position: relative; z-index: 2; }
 .bs-case > .bs-shelf + .bs-shelf { margin-top: 0; }
@@ -370,7 +370,7 @@ img.bs-cover { aspect-ratio: auto; block-size: auto; }
   .bs-year__scroll:not(.is-empty) { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
   .bs-year__scroll:not(.is-empty) > * { grid-template-columns: repeat(12, minmax(var(--touch-min), 1fr)); min-inline-size: min-content; padding-inline-end: var(--space-6); }
 }
-.bs-year__empty { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font: 400 15px/22px var(--font-ui); color: var(--spine-text-light); }
+.bs-year__empty { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font: 400 15px/22px var(--font-ui); color: var(--shelf-empty-text); }
 
 .bs-session--full { min-block-size: 100dvh; }
 .bs-session__body--page { box-sizing: border-box; inline-size: 100%; max-inline-size: 480px; margin: 0 auto; }
@@ -483,3 +483,45 @@ img.bs-cover { aspect-ratio: auto; block-size: auto; }
   .bs-hall__box, .bs-hall__desk, .bs-hall__box > *, .bs-hall__desk > *, .bs-hall__dim, .bs-hall__window { transition: none; animation: none; }
   .bs-hall__glow { animation: none; }
 }
+
+/* ---------- Bookcase looks (tokens.json "looks": data-* on the root element) ---------- */
+/* A spine palette other than the cover cloth replaces the cover color with the palette's cloth. */
+:root[data-spines] .bs-cloth--oxblood { background-color: var(--spine-oxblood); }
+:root[data-spines] .bs-cloth--bottle  { background-color: var(--spine-bottle); }
+:root[data-spines] .bs-cloth--navy    { background-color: var(--spine-navy); }
+:root[data-spines] .bs-cloth--plum    { background-color: var(--spine-plum); }
+:root[data-spines] .bs-cloth--slate   { background-color: var(--spine-slate); }
+:root[data-spines] .bs-cloth--ochre   { background-color: var(--spine-ochre); }
+:root[data-spines] .bs-cloth--sage    { background-color: var(--spine-sage); }
+:root[data-spines] .bs-cloth--linen   { background-color: var(--spine-linen); }
+
+/* Light: a brass lamp over every shelf, or a garland of warm bulbs along its top. The glow itself is the --shelf-light token. */
+:root[data-light="lamps"] .bs-shelf::before { content: ""; position: absolute; z-index: 1; top: 0; left: 50%; translate: -50% 0; inline-size: 44px; block-size: 9px; border-radius: 0 0 22px 22px; background: linear-gradient(180deg, var(--brass-dark), var(--brass) 45%, var(--brass-light)); box-shadow: 0 6px 14px 4px var(--lamp-glow); pointer-events: none; }
+:root[data-light="garland"] .bs-shelf::before { content: ""; position: absolute; z-index: 1; top: 4px; left: var(--space-4); right: var(--space-4); block-size: 14px; background: radial-gradient(circle at 50% 70%, var(--garland-bulb) 0 2.6px, var(--lamp-glow) 3.2px, transparent 7px) 0 0 / 30px 14px repeat-x, radial-gradient(ellipse 50% 100% at 50% 0, transparent 0 calc(100% - 1.4px), rgba(0, 0, 0, .45) calc(100% - 1px), transparent 100%) 15px -7px / 30px 14px repeat-x; pointer-events: none; }
+
+/* Decor on top of the bookcase: a plant with ivy over the side, candles. Drawn, not pictures. */
+.bs-decor { display: none; position: absolute; z-index: 4; left: 0; right: 0; top: -22px; block-size: 0; pointer-events: none; }
+:root[data-decor] .bs-decor { display: block; }
+.bs-decor__plant, .bs-decor__candles { position: absolute; bottom: 0; }
+:root[data-decor="candles"] .bs-decor__plant, :root[data-decor="plant"] .bs-decor__candles { display: none; }
+.bs-decor__plant { right: 3%; inline-size: 56px; block-size: 70px; }
+.bs-decor__pot { position: absolute; bottom: 0; left: 12px; inline-size: 32px; block-size: 28px; clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%); background: linear-gradient(90deg, rgba(0, 0, 0, .18), transparent 40%, rgba(255, 255, 255, .12) 60%, rgba(0, 0, 0, .2)), var(--pot); }
+.bs-decor__pot::before { content: ""; position: absolute; inset: 0 0 auto; block-size: 6px; background: rgba(0, 0, 0, .14); }
+.bs-decor__leaf { position: absolute; bottom: 24px; left: 26px; inline-size: 12px; block-size: 30px; border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%; background: var(--plant-leaf); transform-origin: 50% 100%; }
+.bs-decor__leaf:nth-child(2) { rotate: -38deg; background: var(--plant-leaf-dark); }
+.bs-decor__leaf:nth-child(3) { rotate: 34deg; }
+.bs-decor__leaf:nth-child(4) { rotate: -70deg; block-size: 24px; }
+.bs-decor__leaf:nth-child(5) { rotate: 68deg; block-size: 24px; background: var(--plant-leaf-dark); }
+.bs-decor__ivy { position: absolute; top: 100%; left: 44px; inline-size: 14px; block-size: 96px; margin-top: 22px; background: radial-gradient(ellipse 5px 4px at 4px 50%, var(--plant-leaf) 98%, transparent) 0 0 / 14px 26px repeat-y, radial-gradient(ellipse 5px 4px at 10px 50%, var(--plant-leaf-dark) 98%, transparent) 0 13px / 14px 26px repeat-y, linear-gradient(90deg, transparent 6px, var(--plant-leaf-dark) 6px 7.5px, transparent 7.5px); mask-image: linear-gradient(180deg, #000 70%, transparent); -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); }
+.bs-decor__candles { left: 9%; display: flex; align-items: flex-end; gap: 6px; }
+.bs-decor__candle { position: relative; inline-size: 12px; block-size: 34px; border-radius: 2px 2px 1px 1px; background: linear-gradient(90deg, rgba(0, 0, 0, .12), transparent 40%, rgba(0, 0, 0, .1)), var(--candle); }
+.bs-decor__candle:nth-child(2) { block-size: 24px; }
+.bs-decor__candle:nth-child(3) { block-size: 18px; }
+.bs-decor__candle::before { content: ""; position: absolute; bottom: 100%; left: 50%; inline-size: 7px; block-size: 12px; margin-bottom: 2px; translate: -50% 0; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; background: radial-gradient(ellipse at 50% 70%, #fff 0 25%, var(--garland-bulb) 45%, #f0a93a 100%); box-shadow: 0 0 12px 5px var(--lamp-glow); }
+.bs-decor__candle::after { content: ""; position: absolute; bottom: 100%; left: 50%; inline-size: 1.5px; block-size: 3px; translate: -50% 0; background: var(--ink); }
+
+/* "Bookcase look" in Account: swatch chips and a small preview bookcase. */
+.bs-swatch { display: inline-block; inline-size: 16px; block-size: 16px; flex: none; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .2); }
+.bs-look-preview { position: relative; margin-top: 76px; padding-top: var(--space-3); }
+.bs-look-preview .bs-shelf__row { min-block-size: 0; padding-block-start: var(--space-6); overflow: hidden; }
+.bs-look-preview .bs-spine { cursor: default; }

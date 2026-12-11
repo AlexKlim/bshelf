@@ -8,7 +8,7 @@ RSpec.describe "Sessions" do
       post "/api/v1/session", params: { email: user.email.upcase, password: "password123" }, as: :json
 
       expect(response).to have_http_status(:ok)
-      expect(json["user"]).to eq("id" => user.uuid, "email" => user.email, "created_at" => user.created_at.as_json)
+      expect(json["user"]).to eq("id" => user.uuid, "email" => user.email, "created_at" => user.created_at.as_json, "shelf_look" => {})
       expect(AuditEvent.where(user:, action: "sign_in")).to exist
       get "/api/v1/me"
       expect(response).to have_http_status(:ok)

@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { me } from "@/api"
 import { ApiError, UNAUTHORIZED_EVENT } from "./api"
 import { readCache, writeCache, clearCaches } from "./cache"
+import { applyLook } from "./look"
 import type { User } from "./types"
 
 type Session = { user: User | null | undefined; setUser: (user: User | null) => void }
@@ -26,6 +27,10 @@ export function SessionProvider({ children, initialUser }: { children: ReactNode
         setUserState(e.code === "network" ? readCache<User>("user") : null)
       })
   }, [initialUser, setUser])
+
+  useEffect(() => {
+    if (user !== undefined) applyLook(user?.shelf_look)
+  }, [user])
 
   useEffect(() => {
     const onUnauthorized = () => setUser(null)

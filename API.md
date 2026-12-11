@@ -19,7 +19,7 @@ REST JSON under `/api/v1`. The React client, the share targets and scripts build
 Two ways in, both scoped to one user. Another user's id always returns `404 not_found`.
 
 1. **Cookie session** (the SPA, same origin). Every API response sets a readable `CSRF-TOKEN` cookie; send its value as `X-CSRF-Token` on every non-GET request. Missing or wrong token: `403 invalid_csrf`. The session lasts 30 days.
-2. **Bearer API token** (iOS Shortcut, Android share target, scripts): `Authorization: Bearer bsh_...`. No CSRF. A token may call `GET` endpoints and `POST /share`, `POST /share/add`; every other write (books, editions, notes, merges, duplicates, remote browser) and `/api_tokens`, `/assistants`, `PATCH /me/password`, `DELETE /me`, `DELETE /session` answer `403 session_required`. An unknown or revoked token: `401 unauthorized`, no fallback to the cookie.
+2. **Bearer API token** (iOS Shortcut, Android share target, scripts): `Authorization: Bearer bsh_...`. No CSRF. A token may call `GET` endpoints and `POST /share`, `POST /share/add`; every other write (books, editions, notes, merges, duplicates, remote browser) and `/api_tokens`, `/assistants`, `PATCH /me`, `PATCH /me/password`, `DELETE /me`, `DELETE /session` answer `403 session_required`. An unknown or revoked token: `401 unauthorized`, no fallback to the cookie.
 
 No credentials: `401 unauthorized`. Rate limited endpoints answer `429 rate_limited`.
 
@@ -35,6 +35,7 @@ No credentials: `401 unauthorized`. Rate limited endpoints answer `429 rate_limi
 | POST | `/session` | `email`, `password` | `200 { user }` | `401 invalid_credentials`, `403 unconfirmed`, `429` (10 attempts per 3 min per IP; after 10 failed attempts per 3 min for an email, that email answers `429` even with the right password) |
 | DELETE | `/session` | | `204` | |
 | GET | `/me` | | `200 { user }` | |
+| PATCH | `/me` | `shelf_look`: any of `wall`, `wood`, `spines`, `light`, `decor` with an option id from `looks` in `design/tokens.json` | `200 { user }`. Merges into the saved look | `422` `shelf_look.<group>: inclusion`; `403 session_required` |
 | PATCH | `/me/password` | `current_password`, `password` | `204`. This session stays signed in; other sessions, every API token and connected assistant are signed out | `422` `current_password: invalid` or `blank`, `password: too_short`; `403 session_required`; `429` (10/hour/account) |
 | DELETE | `/me` | | `204`. Ends a running remote browser session, then deletes the account and all its data. The client asks the user to type "удалить" first | `403 session_required` |
 | GET | `/api_tokens` | | `200 { api_tokens: [ApiToken] }` (active only) | |
@@ -47,7 +48,7 @@ No credentials: `401 unauthorized`. Rate limited endpoints answer `429 rate_limi
 
 ```json
 // User
-{ "id": "uuid", "email": "reader@example.com", "created_at": "2026-10-25T10:00:00.000Z" }
+{ "id": "uuid", "email": "reader@example.com", "created_at": "2026-10-25T10:00:00.000Z", "shelf_look": { "wood": "walnut", "light": "lamps" } }
 // ApiToken
 { "id": "uuid", "name": "iPhone shortcut", "created_at": "...", "last_used_at": null }
 // Assistant: name is the client's host; connected_at is the first grant or token ever issued to it,

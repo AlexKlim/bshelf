@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
-import { useLocation, useNavigate, useSearchParams } from "react-router-dom"
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom"
 import { deleteBook, getSources, moveBook } from "@/api"
 import { Bookcase, BookcaseSkeleton } from "@/components/Bookcase"
 import { BookView } from "@/components/BookView"
@@ -227,10 +227,15 @@ export function BookcaseScreen() {
                 { value: "list", label: t("shelf.viewList") },
               ]}
             />
-            <button type="button" className="bs-btn bs-btn--secondary" disabled={offline} onClick={() => setEntry({})}>
-              <Ico name="pen" />
-              {t("shelf.addBook")}
-            </button>
+            <span className="bs-shelfscreen__actions">
+              <Link to="/account/look" className="bs-btn bs-btn--quiet">
+                {t("shelf.customize")}
+              </Link>
+              <button type="button" className="bs-btn bs-btn--secondary" disabled={offline} onClick={() => setEntry({})}>
+                <Ico name="pen" />
+                {t("shelf.addBook")}
+              </button>
+            </span>
           </div>
         )}
         {body}

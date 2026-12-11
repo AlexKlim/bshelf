@@ -1,6 +1,7 @@
 /* Book Shelf - generated from design/tokens.json */
 :root {
   --wall: #e6e6e5;
+  --wall-pattern: none;
   --surface: #f6f7f3;
   --paper: #fbf8f0;
   --page-paper: #f3ead6;
@@ -28,6 +29,14 @@
   --wood-seam: rgba(0,0,0,0.28);
   --wood-grain: rgba(0,0,0,0.06);
   --wood-sheen: rgba(255,255,255,0.05);
+  --shelf-empty-text: var(--spine-text-light);
+  --shelf-light: none;
+  --lamp-glow: rgba(255,214,140,0.42);
+  --garland-bulb: #ffe3a3;
+  --plant-leaf: #5f7d4c;
+  --plant-leaf-dark: #3f5a35;
+  --pot: #b5694a;
+  --candle: #f1e8d2;
   --brass: #c8a65a;
   --brass-light: #ecd08d;
   --brass-dark: #a4853f;
@@ -82,4 +91,150 @@
   --font-page: Literata, Georgia, "Times New Roman", serif;
   --font-spine: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif-condensed, sans-serif;
   --font-hand: Caveat, "Segoe Print", "Bradley Hand", cursive;
+}
+
+:root[data-wall="ivory"] {
+  --wall: #efe9dc;
+}
+
+:root[data-wall="sage"] {
+  --wall: #dfe3d6;
+}
+
+:root[data-wall="blush"] {
+  --wall: #eedfd8;
+}
+
+:root[data-wall="mist"] {
+  --wall: #dde4ea;
+}
+
+:root[data-wall="stripes"] {
+  --wall: #efe9dc;
+  --wall-pattern: repeating-linear-gradient(90deg, rgba(150,120,80,0.08) 0 14px, transparent 14px 22px, rgba(150,120,80,0.05) 22px 24px, transparent 24px 40px);
+}
+
+:root[data-wall="sprig"] {
+  --wall: #e8ebe1;
+  --wall-pattern: radial-gradient(circle at 50% 50%, rgba(95,125,76,0.2) 0 2px, rgba(95,125,76,0.1) 2.5px 4px, transparent 4.5px);
+}
+
+:root[data-wood="walnut"] {
+  --wood-back: #3b2618;
+  --wood-oak: #7a5232;
+  --wood-edge: #2e1c10;
+  --wood-frame: #5a3a22;
+  --wood-light: #a57a52;
+  --wood-shelf-top: #65432a;
+  --wood-plinth: #2a1a0f;
+}
+
+:root[data-wood="cherry"] {
+  --wood-back: #5a2a1c;
+  --wood-oak: #a5573a;
+  --wood-edge: #5e2a18;
+  --wood-frame: #82412a;
+  --wood-light: #d08a66;
+  --wood-shelf-top: #8c4a30;
+  --wood-plinth: #4d2214;
+}
+
+:root[data-wood="ebony"] {
+  --wood-back: #1f1b1a;
+  --wood-oak: #3a3431;
+  --wood-edge: #141110;
+  --wood-frame: #2b2624;
+  --wood-light: #5a514c;
+  --wood-shelf-top: #322c29;
+  --wood-plinth: #121010;
+}
+
+:root[data-wood="forest"] {
+  --wood-back: #34453a;
+  --wood-oak: #5d7563;
+  --wood-edge: #26332b;
+  --wood-frame: #4a5f50;
+  --wood-light: #8aa190;
+  --wood-shelf-top: #4f6555;
+  --wood-plinth: #222e26;
+}
+
+:root[data-wood="birch"] {
+  --wood-back: #d8c3a0;
+  --wood-oak: #e6d2ad;
+  --wood-edge: #b09470;
+  --wood-frame: #cdb48c;
+  --wood-light: #f4e6c8;
+  --wood-shelf-top: #cfb68e;
+  --wood-plinth: #a68a66;
+  --shelf-empty-text: var(--ink);
+  --wood-shade: rgba(60,40,20,0.22);
+  --wood-seam: rgba(60,40,20,0.14);
+  --wood-grain: rgba(60,40,20,0.05);
+}
+
+:root[data-wood="enamel"] {
+  --wood-back: #e9e6df;
+  --wood-oak: #f4f2ec;
+  --wood-edge: #c9c4b8;
+  --wood-frame: #dedad0;
+  --wood-light: #ffffff;
+  --wood-shelf-top: #d6d1c5;
+  --wood-plinth: #bdb7aa;
+  --shelf-empty-text: var(--ink);
+  --wood-shade: rgba(60,40,20,0.22);
+  --wood-seam: rgba(60,40,20,0.14);
+  --wood-grain: rgba(60,40,20,0.05);
+}
+
+:root[data-spines="jewel"] {
+  --spine-oxblood: #7a1f3d;
+  --spine-bottle: #0f5a4a;
+  --spine-navy: #1b3a7a;
+  --spine-plum: #4b2a6e;
+  --spine-slate: #1f5560;
+  --spine-ochre: #c9a23a;
+  --spine-sage: #9cc3b2;
+  --spine-linen: #e3d3a8;
+}
+
+:root[data-spines="dusty"] {
+  --spine-oxblood: #7a4f5a;
+  --spine-bottle: #4f6b66;
+  --spine-navy: #4c5d7a;
+  --spine-plum: #6b5470;
+  --spine-slate: #5f6a74;
+  --spine-ochre: #d9b8a8;
+  --spine-sage: #b8c7bf;
+  --spine-linen: #e8ddd0;
+}
+
+:root[data-spines="leather"] {
+  --spine-oxblood: #5c3420;
+  --spine-bottle: #3f4a2a;
+  --spine-navy: #2f3a40;
+  --spine-plum: #4a2c2a;
+  --spine-slate: #6b4a2f;
+  --spine-ochre: #c08a4a;
+  --spine-sage: #aea07a;
+  --spine-linen: #dccbaa;
+}
+
+:root[data-spines="ink"] {
+  --spine-oxblood: #1f2d4a;
+  --spine-bottle: #2c3e5e;
+  --spine-navy: #3a4f73;
+  --spine-plum: #24384f;
+  --spine-slate: #45597a;
+  --spine-ochre: #9fb1c9;
+  --spine-sage: #c2cede;
+  --spine-linen: #e2e8f0;
+}
+
+:root[data-light="lamps"] {
+  --shelf-light: radial-gradient(ellipse 38% 90% at 50% 0, var(--lamp-glow), transparent 72%);
+}
+
+:root[data-light="garland"] {
+  --shelf-light: linear-gradient(180deg, rgba(255,214,140,0.22), transparent 60px);
 }

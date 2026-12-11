@@ -1,11 +1,21 @@
 module Api
   module V1
     class ProfilesController < BaseController
-      before_action :require_session!, only: %i[destroy password]
+      before_action :require_session!, only: %i[update destroy password]
       limit_rate to: 10, within: 1.hour, only: :password, by: -> { current_user.id }
 
       def show
         render json: { user: UserSerializer.call(current_user) }
+      end
+
+      # Only the bookcase look is editable here; the email and password have their own flows.
+      def update
+        user = current_user
+        look = params.require(:shelf_look)
+        look = look.respond_to?(:to_unsafe_h) ? look.to_unsafe_h : look
+        return render_model_errors(user) unless user.update(shelf_look: look.is_a?(Hash) ? user.shelf_look.merge(look) : look)
+
+        render json: { user: UserSerializer.call(user) }
       end
 
       def password

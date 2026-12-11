@@ -57,6 +57,7 @@ describe("Account", () => {
     const nav = screen.getByRole("navigation", { name: "Account sections" })
     expect(within(nav).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual([
       "/account/profile",
+      "/account/look",
       "/account/shortcut",
       "/account/assistants",
       "/account/language",
@@ -65,6 +66,48 @@ describe("Account", () => {
     expect(await within(nav).findByText("Claude, ChatGPT, Gemini · 1 connected")).toBeInTheDocument()
     expect(within(nav).getByRole("link", { name: "Delete account" })).toHaveClass("ac-danger")
     expect(screen.getByRole("link", { name: "Account" })).toHaveAttribute("aria-current", "page")
+  })
+
+  it("dresses the bookcase with a theme and keeps it in the account", async () => {
+    const fetch = serve((url, init) => {
+      if (url === "/api/v1/me" && init.method === "PATCH") {
+        const { shelf_look } = JSON.parse(String(init.body))
+        return [200, { user: { ...user, shelf_look } }]
+      }
+    })
+    open("/account/look")
+
+    expect(await screen.findByRole("heading", { name: "Bookcase look" })).toBeInTheDocument()
+    expect(screen.getByRole("radio", { name: "Classic" })).toBeChecked()
+
+    await userEvent.click(screen.getByRole("radio", { name: "Evening library" }))
+
+    const root = document.documentElement
+    expect(root).toHaveAttribute("data-wood", "walnut")
+    expect(root).toHaveAttribute("data-light", "lamps")
+    expect(root).toHaveAttribute("data-spines", "leather")
+    const saved = fetch.mock.calls.find(([url, init]) => url === "/api/v1/me" && init?.method === "PATCH")
+    expect(JSON.parse(String(saved?.[1]?.body))).toEqual({
+      shelf_look: { wall: "sage", wood: "walnut", spines: "leather", light: "lamps", decor: "plant" },
+    })
+
+    await userEvent.click(within(screen.getByRole("group", { name: "Wood" })).getByRole("radio", { name: "Birch" }))
+    expect(root).toHaveAttribute("data-wood", "birch")
+    expect(screen.getByRole("radio", { name: "Your own" })).toBeChecked()
+
+    await userEvent.click(screen.getByRole("radio", { name: "Classic" }))
+    expect(root).not.toHaveAttribute("data-wood")
+    expect(root).not.toHaveAttribute("data-light")
+  })
+
+  it("puts the look back when it cannot be saved", async () => {
+    serve((url, init) => (url === "/api/v1/me" && init.method === "PATCH" ? [500, { errors: [] }] : undefined))
+    open("/account/look")
+
+    await userEvent.click(await screen.findByRole("radio", { name: "Night study" }))
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("The look was not saved. Try again.")
+    expect(document.documentElement).not.toHaveAttribute("data-wood")
   })
 
   it("opens a section with a way back on a phone", async () => {

@@ -1,10 +1,11 @@
+import type { ShelfLook } from "./look"
 // Mirrors API.md. Keep both in sync.
 export type Status = "want" | "owned" | "in_progress" | "done"
 export type Format = "audio" | "ebook" | "personal_doc" | "unknown"
 export type ShelfKey = "now" | "want" | "owned" | "no_date" | `${number}`
 export type Cloth = "oxblood" | "bottle" | "navy" | "plum" | "slate" | "ochre" | "sage" | "linen"
 
-export type User = { id: string; email: string; created_at: string }
+export type User = { id: string; email: string; created_at: string; shelf_look?: ShelfLook }
 export type ApiToken = { id: string; name: string; created_at: string; last_used_at: string | null }
 export type Assistant = {
   id: string
