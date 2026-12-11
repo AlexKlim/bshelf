@@ -16,6 +16,14 @@ en:
     added: "Added · %{status}"
     months: [~, Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
     months_since: [~, Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+  widget:
+    title: "Reading now"
+    up_next: "Up next"
+    empty: "Nothing on the Now shelf"
+    open: "Open the bookcase"
+    count:
+      one: "%{count} book"
+      other: "%{count} books"
   devise:
     mailer:
       confirmation_instructions:

@@ -49,6 +49,8 @@ export async function api<T>(path: string, options: { method?: Method; body?: un
     throw new ApiError(0, { errors: [{ code: "network" }] })
   }
 
+  // Installed home-screen widgets redraw from the new shelf.
+  if (method !== "GET" && response.ok) navigator.serviceWorker?.controller?.postMessage({ type: "widgets:refresh" })
   if (response.status === 204) return undefined as T
   const body = await response.json().catch(() => ({}))
   if (!response.ok) {

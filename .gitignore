@@ -72,6 +72,7 @@ book-shelf-design.md
 /public/sw.js
 /public/manifest.webmanifest
 /public/icon.svg
+/public/widgets/
 
 .claude/worktrees/
 /.railway/node_modules

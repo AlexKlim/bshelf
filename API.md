@@ -84,6 +84,7 @@ Every sign up, confirmation, sign in (and failed attempt for a known email), sig
 | GET | `/duplicates` | | `200 { duplicates: [Duplicate] }`, open ones only |
 | DELETE | `/duplicates/:id` | | `204`, dismissed for good |
 | GET | `/stats` | `year` (default: current) | `200 Stats` |
+| GET | `/widget` | `locale` (or `Accept-Language`) | `200 Widget` (see Home screen widget) |
 | GET | `/sources` | | `200 { sources: [Source], banner: Banner \| null }` (see Sources) |
 
 Any `:id` that is not the caller's: `404 not_found`. Edition fields go in a nested `edition` object because a top-level `format` key is the request format in Rails.
@@ -205,6 +206,19 @@ Only finished editions with a `finished_at` count, by the latest finish in the y
 ```
 
 `listened` counts books with a finished audio edition, `read` books with any other finished format (the MCP `reading_stats` tool counts the same way), so a book can count in both. `cloth` follows the BookSummary rule. `months` always has 12 entries. `years` lists every year with a finished book, for the year picker. `no_date_count` covers all years. `total_minutes` and `minutes` are null when no duration is known.
+
+### Home screen widget
+
+`GET /widget` takes the session cookie or a Bearer token from `/api_tokens` and answers `Cache-Control: private, no-store`:
+
+```
+{ count, books: [{ id, title, author, cover_url, color, ink, width, height }], up_next: [{ id, title, author }],
+  colors: { wall, plank, edge, ink }, labels: { title, count, up_next, empty, open } }
+```
+
+`books` are the first 8 of the Now shelf in shelf order and `count` is the whole shelf. `color` is `cloth_color` or the cloth token, `ink` the text token for that cloth, `width` and `height` the same spine size in px as the bookcase draws (`spineSize`). `up_next` is the first 3 of Want. `labels` follow the request locale.
+
+Three clients draw it: the iPhone widget is a Scriptable script (`client/src/widget/scriptable.js`) that the account page copies with the origin, a fresh token and the texts filled in; it refreshes every 30 minutes and keeps the last answer for offline. The Windows 11 Widgets board uses the manifest `widgets` entry with the Adaptive Card `/widgets/now-shelf.json`; the service worker renders it on install and resume, every 6 hours by periodic sync, and after every write the app makes. Android has no home-screen widgets for web apps.
 
 ### Catalog enrichment
 

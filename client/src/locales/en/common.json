@@ -284,6 +284,26 @@
     "deletedTitle": "Everything is deleted",
     "deletedLead": "The account and all its books, notes and highlights are gone."
   },
+  "widget": {
+    "title": "Home screen widget",
+    "lead": "The books you are reading now, as spines on a shelf, right on the home screen. It refreshes every half hour.",
+    "meta": "Reading now on the home screen",
+    "installScriptable": "Install the free app",
+    "iphoneSteps": [
+      "Create a token below and copy the script.",
+      "In Scriptable tap +, paste the script and name it Book Shelf.",
+      "Touch and hold the home screen, tap Edit, then Add Widget, and pick Scriptable and a size.",
+      "Touch and hold the new widget, tap Edit Widget and choose the Book Shelf script."
+    ],
+    "createToken": "Create a token for the widget",
+    "tokenName": "Home screen widget",
+    "copyScript": "Copy the script",
+    "copied": "Copied: paste it into Scriptable",
+    "scriptOnce": "The script holds the token. Copy it now: the token is shown only once. You can revoke it under Share shortcut.",
+    "androidText": "Android does not let web apps put widgets on the home screen yet.",
+    "revoked": "Book Shelf: the token was revoked. Copy the script again from your account.",
+    "offline": "Book Shelf: no connection. The shelf shows once it is back."
+  },
   "account": {
     "title": "Account",
     "back": "‹ Account",
