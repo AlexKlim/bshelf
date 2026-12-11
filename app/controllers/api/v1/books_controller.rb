@@ -17,7 +17,7 @@ module Api
       end
 
       def update
-        return render_model_errors(book) unless book.update(params.permit(:title, :author, :original_title, :language, :year))
+        return render_model_errors(book) unless book.update(params.permit(:title, :author, :original_title, :language, :year, :rating))
 
         render_book(book)
       end

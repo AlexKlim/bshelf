@@ -19,6 +19,7 @@ import { clothStyle } from "@/lib/cloth"
 import { findOpener } from "@/lib/opener"
 import { useMediaQuery } from "@/lib/useMediaQuery"
 import { statusLine, statusWord, verbForm, errorMessage } from "@/lib/vocab"
+import { BookRating } from "./BookRating"
 import { BookCollections } from "./BookCollections"
 import { Choices, Ico, MonthField } from "./ui"
 
@@ -199,6 +200,7 @@ export function BookSpread({ book, error, disabled, onBook, onReload }: SpreadPr
         <h1 className="bs-book__title" id="book-title" tabIndex={-1} ref={title}>
           {book.title}
         </h1>
+        {detail && <BookRating book={detail} disabled={disabled} onBook={onBook} />}
         <span className="bs-ornament" aria-hidden="true" />
         <ul className="bs-colophon">
           {book.editions.map((edition) => (

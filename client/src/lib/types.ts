@@ -21,10 +21,10 @@ export type Edition = {
   id: string
   format: Format
   store: "litres" | "amazon" | "storytel" | null
-  source: "manual" | "share" | "mcp" | "litres" | "kindle_export" | "kindle_browser" | "storytel"
+  source: "manual" | "share" | "mcp" | "litres" | "kindle_export" | "kindle_browser" | "storytel" | "goodreads"
   purchased_at: string | null
   status: Status | null
-  status_source: "manual" | "litres" | "kindle_browser" | "kindle_export" | "purchase" | "storytel" | null
+  status_source: "manual" | "litres" | "kindle_browser" | "kindle_export" | "purchase" | "storytel" | "goodreads" | null
   status_updated_at: string | null
   started_at: string | null
   finished_at: string | null
@@ -45,6 +45,7 @@ export type BookSummary = {
   cloth_color?: string | null
   shelf: ShelfKey
   bought_twice?: boolean
+  rating?: number | null
   editions: Edition[]
 }
 
@@ -151,12 +152,24 @@ export type RemoteSession = {
 }
 
 export type Source = {
-  kind: "litres" | "storytel" | "kindle_browser"
+  kind: "litres" | "storytel" | "kindle_browser" | "goodreads"
   status: "never" | "ok" | "error" | "needs_login"
   last_sync_at: string | null
   error: string | null
   books_count: number
   session: { id: string; status: RemoteStatus; result: RemoteResult | null; interruption: RemoteInterruption | null } | null
+}
+
+export type GoodreadsReport = {
+  total: number
+  added: number
+  updated: number
+  unchanged: number
+  skipped: number
+  ratings: number
+  notes: number
+  statuses: Record<Status, number>
+  skipped_shelves: Record<string, number>
 }
 
 export type Banner =

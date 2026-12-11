@@ -140,6 +140,12 @@ img.bs-cover { aspect-ratio: auto; block-size: auto; }
 .bs-colophon li { display: flex; justify-content: center; align-items: center; gap: var(--space-2); }
 .bs-colophon .bs-ico { color: var(--ink-muted); }
 .bs-book__twice { margin: 0; font: italic 400 13px/18px var(--font-page); color: var(--ink-muted); }
+.bs-rating { display: grid; justify-items: center; gap: var(--space-1); }
+.bs-rating__stars { display: flex; }
+.bs-rating__star { display: grid; place-items: center; min-inline-size: var(--touch-min); min-block-size: var(--touch-min); padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--ink-muted); font: 400 22px/1 var(--font-page); cursor: pointer; }
+.bs-rating__star[data-on] { color: var(--ink); }
+.bs-rating__star:focus-visible { outline: none; box-shadow: var(--ring); }
+.bs-rating__star:disabled { cursor: default; }
 .bs-page__h { margin: 0; font: 600 13px/18px var(--font-page); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
 .bs-note { margin: 0; font: 400 22px/28px var(--font-hand); color: var(--pen); }
 .bs-highlights { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
@@ -230,6 +236,13 @@ img.bs-cover { aspect-ratio: auto; block-size: auto; }
 .bs-source__name { font: 600 15px/22px var(--font-ui); color: var(--ink); }
 .bs-source__meta { font: 400 13px/18px var(--font-ui); color: var(--ink-muted); }
 .bs-source__meta--error { color: var(--danger); }
+
+.bs-import { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; font: 400 15px/22px var(--font-ui); color: var(--ink); }
+.bs-import__line--lead { font-weight: 600; }
+.bs-import__line--muted { color: var(--ink-muted); }
+.bs-import__how { display: grid; gap: var(--space-2); margin: 0; padding-inline-start: var(--space-6); font: 400 15px/22px var(--font-ui); color: var(--ink); }
+.bs-import__how a { color: var(--accent-text); }
+.bs-import__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
 
 .bs-closed { position: relative; display: grid; place-items: center; inline-size: 200px; max-inline-size: 100%; aspect-ratio: 2 / 3; padding: var(--space-6) var(--space-4); border-radius: 2px 4px 4px 2px; background-image: linear-gradient(90deg, var(--spine-shade), transparent 7%, var(--spine-band) 8%, transparent 9.5%); box-shadow: 2px 2px 0 -1px var(--page-paper), 3px 3px 0 -1px var(--page-edge), 4px 4px 0 -1px var(--page-paper), 5px 5px 0 -1px var(--page-edge), var(--shadow-spread); }
 .bs-closed__jacket { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: contain; border-radius: inherit; }

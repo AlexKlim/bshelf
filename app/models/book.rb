@@ -23,6 +23,7 @@ class Book < ApplicationRecord
   validates :title, presence: true, length: { maximum: 500 }
   validates :author, length: { maximum: 500 }
   validates :genre, inclusion: { in: GENRES.keys }, allow_nil: true
+  validates :rating, inclusion: { in: 1..5 }, allow_nil: true
 
   before_save do
     if cover_url_changed?

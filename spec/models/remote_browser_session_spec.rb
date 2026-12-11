@@ -82,7 +82,7 @@ RSpec.describe RemoteBrowserSession do
 
     row = users.first.source_connections.create!(kind: "litres")
     [ [ session, :status, "paused" ], [ session, :purpose, "audible" ], [ session, :interruption, "crashed" ],
-      [ row, :status, "broken" ], [ row, :kind, "goodreads" ] ].each do |record, column, value|
+      [ row, :status, "broken" ], [ row, :kind, "audible" ] ].each do |record, column, value|
       expect { described_class.transaction(requires_new: true) { record.update_columns(column => value) } }
         .to raise_error(ActiveRecord::CheckViolation), "#{record.class}.#{column}"
     end

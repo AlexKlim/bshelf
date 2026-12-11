@@ -48,6 +48,7 @@ Rails.application.routes.draw do
       resource :stats, only: :show
       resources :goals, only: %i[update destroy], constraints: { id: /\d{4}/ }
       resources :sources, only: :index
+      post "imports/goodreads", to: "imports#goodreads"
 
       resource :share, only: :create do
         post :add

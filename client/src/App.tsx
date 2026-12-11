@@ -28,6 +28,7 @@ const AccountScreen = lazyScreen(account, "AccountScreen")
 const DeletedScreen = lazyScreen(account, "DeletedScreen")
 const sources = () => import("@/screens/SourcesScreen")
 const SourcesScreen = lazyScreen(sources, "SourcesScreen")
+const GoodreadsImportScreen = lazyScreen(() => import("@/screens/GoodreadsImportScreen"), "GoodreadsImportScreen")
 const CollectionsScreen = lazyScreen(() => import("@/screens/CollectionsScreen"), "CollectionsScreen")
 const CollectionScreen = lazyScreen(() => import("@/screens/CollectionScreen"), "CollectionScreen")
 const StatsScreen = lazyScreen(() => import("@/screens/StatsScreen"), "StatsScreen")
@@ -142,6 +143,7 @@ export default function App({ initialUser }: { initialUser?: User | null }) {
                 <Route path="/collections/:id" element={<CollectionScreen />} />
                 <Route path="/stats" element={<StatsScreen />} />
                 <Route path="/sources" element={<SourcesScreen />} />
+                <Route path="/sources/goodreads" element={<GoodreadsImportScreen />} />
                 <Route path="/account/:section?" element={<AccountScreen />} />
                 <Route path="/profile" element={<Navigate to="/account" replace />} />
                 <Route path="/share" element={<ShareScreen />} />

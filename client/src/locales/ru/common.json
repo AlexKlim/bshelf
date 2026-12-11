@@ -172,7 +172,8 @@
     "name": {
       "litres": "Литрес",
       "storytel": "Storytel",
-      "kindle_browser": "Kindle"
+      "kindle_browser": "Kindle",
+      "goodreads": "Goodreads"
     },
     "never": "Не подключено",
     "lastSync": "Последний синк {{when}}",
@@ -185,7 +186,9 @@
     "backToSources": "К источникам",
     "collecting": "Читаем библиотеку…",
     "interrupted": "Последний синк прервался",
-    "kindleSync": "Синхронизировать Kindle"
+    "kindleSync": "Синхронизировать Kindle",
+    "goodreadsAction": "Загрузить CSV",
+    "neverImported": "Ещё не загружали"
   },
   "duplicates": {
     "title": "Возможные дубли",
@@ -540,7 +543,8 @@
     "accepted": "Сначала подтвердите, что прочитали это.",
     "unavailable": "Сейчас недоступно. Попробуйте позже.",
     "not_live": "Вход уже закончился.",
-    "invalid_token": "Ссылка устарела. Попробуйте ещё раз."
+    "invalid_token": "Ссылка устарела. Попробуйте ещё раз.",
+    "too_large": "Файл слишком большой."
   },
   "footer": {
     "tagline": "Book Shelf · одна полка для Литрес и Kindle"
@@ -721,5 +725,77 @@
       "shelves": "Полки"
     },
     "customNote": "Сейчас своё оформление: тема меняется целиком при выборе."
+  },
+  "rating": {
+    "label": "Ваша оценка",
+    "stars_one": "{{count}} звезда",
+    "stars_few": "{{count}} звезды",
+    "stars_many": "{{count}} звёзд",
+    "stars_other": "{{count}} звезды"
+  },
+  "goodreads": {
+    "title": "Импорт из Goodreads",
+    "how": {
+      "open": "На Goodreads откройте",
+      "link": "Import and export",
+      "export": "Нажмите Export Library и скачайте CSV-файл, когда он будет готов.",
+      "choose": "Выберите этот файл здесь. Сначала вы увидите, что в нём, и только потом что-то изменится."
+    },
+    "file": "Файл экспорта Goodreads",
+    "chooseFile": "Выбрать CSV-файл",
+    "another": "Выбрать другой файл",
+    "reading": "Читаю файл...",
+    "previewTitle": "В файле",
+    "doneTitle": "Загружено",
+    "preview_one": "В файле {{count}} книга: новых {{added}}, уже на полке {{unchanged}}",
+    "preview_few": "В файле {{count}} книги: новых {{added}}, уже на полке {{unchanged}}",
+    "preview_many": "В файле {{count}} книг: новых {{added}}, уже на полке {{unchanged}}",
+    "preview_other": "В файле {{count}} книги: новых {{added}}, уже на полке {{unchanged}}",
+    "done_one": "Добавлена {{count}} книга, обновлено {{updated}}",
+    "done_few": "Добавлены {{count}} книги, обновлено {{updated}}",
+    "done_many": "Добавлено {{count}} книг, обновлено {{updated}}",
+    "done_other": "Добавлено {{count}} книги, обновлено {{updated}}",
+    "status": {
+      "done_one": "прочитано {{count}}",
+      "done_few": "прочитано {{count}}",
+      "done_many": "прочитано {{count}}",
+      "done_other": "прочитано {{count}}",
+      "in_progress_one": "читаю {{count}}",
+      "in_progress_few": "читаю {{count}}",
+      "in_progress_many": "читаю {{count}}",
+      "in_progress_other": "читаю {{count}}",
+      "want_one": "хочу {{count}}",
+      "want_few": "хочу {{count}}",
+      "want_many": "хочу {{count}}",
+      "want_other": "хочу {{count}}",
+      "owned_one": "на полке {{count}}",
+      "owned_few": "на полке {{count}}",
+      "owned_many": "на полке {{count}}",
+      "owned_other": "на полке {{count}}"
+    },
+    "ratings_one": "{{count}} оценка",
+    "ratings_few": "{{count}} оценки",
+    "ratings_many": "{{count}} оценок",
+    "ratings_other": "{{count}} оценки",
+    "notes_one": "{{count}} отзыв или заметка",
+    "notes_few": "{{count}} отзыва и заметки",
+    "notes_many": "{{count}} отзывов и заметок",
+    "notes_other": "{{count}} отзыва и заметки",
+    "skipped_one": "Пропущена {{count}} строка",
+    "skipped_few": "Пропущены {{count}} строки",
+    "skipped_many": "Пропущено {{count}} строк",
+    "skipped_other": "Пропущено {{count}} строки",
+    "skippedShelves_one": "Пропущена {{count}} книга с полки {{shelves}}",
+    "skippedShelves_few": "Пропущены {{count}} книги с полок {{shelves}}",
+    "skippedShelves_many": "Пропущено {{count}} книг с полок {{shelves}}",
+    "skippedShelves_other": "Пропущено {{count}} книги с полок {{shelves}}",
+    "import_one": "Загрузить {{count}} книгу",
+    "import_few": "Загрузить {{count}} книги",
+    "import_many": "Загрузить {{count}} книг",
+    "import_other": "Загрузить {{count}} книги",
+    "importing": "Загружаю...",
+    "error": {
+      "invalid": "Это не экспорт Goodreads. Выберите CSV-файл из Export Library."
+    }
   }
 }

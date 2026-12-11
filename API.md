@@ -155,7 +155,7 @@ If several books match and exactly one has the query as its whole title, only th
 {
   "id": "uuid", "title": "Solaris", "author": "Stanisław Lem", "original_title": null,
   "language": null, "year": null, "page_count": null, "audio_minutes": null, "cover_url": null,
-  "cloth": "navy", "shelf": "2024", "bought_twice": false,
+  "cloth": "navy", "shelf": "2024", "bought_twice": false, "rating": null,
   "editions": [ Edition ]
 }
 // Edition
@@ -187,7 +187,9 @@ If several books match and exactly one has the query as its whole title, only th
 
 `bought_twice` is true when the book has editions from both stores ("You bought this book twice"). `merges` lists merges into this book that can still be undone with `DELETE /merges/:id`.
 
-`store`: `litres`, `amazon` or null. `source`: `manual`, `share`, `mcp`, `litres`, `kindle_export`, `kindle_browser`. `status_source`: `manual`, `litres`, `kindle_browser`, `kindle_export`, `purchase`. `Source.error` is a code.
+`rating` is the person's own rating, 1 to 5, or null. Set or clear it with `PATCH /books/:id` and `{ "rating": 4 }` or `{ "rating": null }`.
+
+`store`: `litres`, `amazon` or null. `source`: `manual`, `share`, `mcp`, `litres`, `kindle_export`, `kindle_browser`, `storytel`, `goodreads`. `status_source`: `manual`, `litres`, `kindle_browser`, `kindle_export`, `purchase`, `storytel`, `goodreads`. `Source.error` is a code.
 
 ### Stats
 
@@ -373,7 +375,7 @@ Limits: `REMOTE_BROWSER_MAX_SESSIONS` browsers at once (default 1), the rest wai
 
 ## Error codes
 
-`unauthorized`, `session_required`, `invalid_csrf`, `not_found`, `rate_limited`, `blank`, `invalid_credentials`, `unconfirmed`, `taken`, `invalid`, `too_short`, `too_long`, `inclusion`, `already_confirmed`, `confirmation_period_expired`, `expired`, `duplicate`, `already_unmerged`, `accepted`, `unavailable`, `not_live`, `invalid_token`.
+`unauthorized`, `session_required`, `invalid_csrf`, `not_found`, `rate_limited`, `blank`, `invalid_credentials`, `unconfirmed`, `taken`, `invalid`, `too_short`, `too_long`, `inclusion`, `already_confirmed`, `confirmation_period_expired`, `expired`, `duplicate`, `already_unmerged`, `accepted`, `unavailable`, `not_live`, `invalid_token`, `too_large`.
 
 ## Sources
 
@@ -389,6 +391,17 @@ Limits: `REMOTE_BROWSER_MAX_SESSIONS` browsers at once (default 1), the rest wai
 | `possible_duplicates` | undismissed `GET /duplicates` rows exist; `key` follows the newest pair | `count` |
 
 Every banner has `dismissible` (false for `source_error`) and `key`, which changes with each new event: the client stores dismissed keys, so a dismissed banner returns only for the next event.
+
+## Goodreads import
+
+`POST /imports/goodreads` takes the CSV from Goodreads "Export Library" as multipart `file` (at most 20 MB, 5,000 rows). With `preview=true` it reads the file, matches it against the shelf and saves nothing; without it, it imports and records a `goodreads` sync, so the Sources row shows the date and `books_count`. Both answer:
+
+```json
+{ "preview": true, "import": { "total": 5, "added": 4, "updated": 0, "unchanged": 0, "skipped": 1, "ratings": 1, "notes": 2,
+  "statuses": { "want": 1, "owned": 1, "in_progress": 1, "done": 1 }, "skipped_shelves": { "did-not-finish": 1 } } }
+```
+
+The exclusive shelf sets the status: `read` -> `done` (with Date Read as `finished_at`), `currently-reading` -> `in_progress`, `to-read` -> `want`, or `owned` when Owned Copies is above 0. Books on other exclusive shelves are skipped and counted in `skipped_shelves`. Binding sets the format (Kindle and ebook -> `ebook`, audio -> `audio`, anything else `unknown`). My Rating becomes `rating`, My Review and Private Notes become notes, ISBN13, Original Publication Year and Number of Pages fill the book. A book already on the shelf (same title and author rules as adding one) only moves forward: its status never goes back, and an import never replaces a rating, a date or a field it already has, so running the same export twice changes nothing. `invalid` on `file` means the file is not a Goodreads export.
 
 ## Operations
 
