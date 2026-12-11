@@ -198,6 +198,52 @@
     "loadError": "Could not load the stats.",
     "genres": "Genres"
   },
+  "challenge": {
+    "title": "{{year}} reading challenge",
+    "lead": "Pick how many books you want to finish in {{year}} and watch the bar fill up.",
+    "set": "Set a goal",
+    "change": "Change goal",
+    "goalLabel": "Books to finish in {{year}}",
+    "save": "Save",
+    "cancel": "Cancel",
+    "remove": "Remove goal",
+    "invalid": "Enter a whole number from 1 to {{max}}.",
+    "progress_one": "{{done}} of {{count}} book",
+    "progress_other": "{{done}} of {{count}} books",
+    "reached": "Goal reached",
+    "onTrack": "Right on pace",
+    "ahead_year": "The year has not started yet",
+    "ahead_one": "{{count}} book ahead of pace",
+    "ahead_other": "{{count}} books ahead of pace",
+    "behind_one": "{{count}} book behind pace",
+    "behind_other": "{{count}} books behind pace",
+    "missed_one": "{{count}} book short",
+    "missed_other": "{{count}} books short"
+  },
+  "calendar": {
+    "prev": "Previous month",
+    "next": "Next month",
+    "count_one": "{{count}} book finished",
+    "count_other": "{{count}} books finished",
+    "day": "{{day}}: {{titles}}",
+    "empty": "No books finished this month."
+  },
+  "moments": {
+    "title": "Moments of {{year}}",
+    "first_book": "First book of the year",
+    "last_book": "Latest finish",
+    "longest_book": "Longest book",
+    "quickest_read": "Quickest read",
+    "busiest_month": "Busiest month",
+    "favorite_author": "Favourite author",
+    "top_genre": "Top genre",
+    "pages": "Pages turned",
+    "pagesNote": "across the year's books",
+    "pagesCount_one": "{{count}} page",
+    "pagesCount_other": "{{count}} pages",
+    "days_one": "in {{count}} day",
+    "days_other": "in {{count}} days"
+  },
   "remote": {
     "kindle": {
       "title": "Sync Kindle",
