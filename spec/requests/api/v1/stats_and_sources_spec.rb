@@ -67,6 +67,8 @@ RSpec.describe "Stats and sources" do
         { "kind" => "storytel", "status" => "never", "last_sync_at" => nil, "error" => nil,
           "books_count" => 0, "session" => nil },
         { "kind" => "kindle_browser", "status" => "never", "last_sync_at" => nil, "error" => nil,
+          "books_count" => 0, "session" => nil },
+        { "kind" => "goodreads", "status" => "never", "last_sync_at" => nil, "error" => nil,
           "books_count" => 0, "session" => nil }
       ])
     end

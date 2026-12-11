@@ -12,6 +12,8 @@ gem "doorkeeper", "6.0.0.rc4"
 gem "mcp", "~> 1.12"
 gem "ruby-vips", "~> 2.3", require: false
 gem "ferrum", "~> 1.0"
+# Ruby 3.4 ships csv as a bundled gem; the Goodreads import reads its CSV export.
+gem "csv", "~> 3.3"
 
 group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"

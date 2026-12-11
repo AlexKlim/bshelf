@@ -11,6 +11,7 @@ import type {
   BookDetail,
   BookSummary,
   Format,
+  GoodreadsReport,
   Highlight,
   Note,
   SearchResult,
@@ -68,6 +69,7 @@ export const addNote = (bookId: string, body: string) => post<{ note: Note }>(`/
 export const updateNote = (id: string, body: string) => patch<{ note: Note }>(`/notes/${id}`, { body })
 export const deleteNote = (id: string) => del(`/notes/${id}`)
 export const deleteBook = (id: string) => del(`/books/${id}`)
+export const rateBook = (id: string, rating: number | null) => patch<{ book: BookDetail }>(`/books/${id}`, { rating })
 export const getHighlights = (bookId: string, offset: number) =>
   api<{ highlights: Highlight[]; count: number }>(`/books/${bookId}/highlights?offset=${offset}&limit=50`)
 
@@ -90,6 +92,12 @@ export const saveGoal = (year: number, books: number) =>
   put<{ goal: { year: number; books: number } }>(`/goals/${year}`, { books })
 export const clearGoal = (year: number) => del(`/goals/${year}`)
 export const getSources = () => api<{ sources: Source[]; banner: Banner | null }>("/sources")
+export const importGoodreads = (file: File, preview: boolean) => {
+  const body = new FormData()
+  body.append("file", file)
+  body.append("preview", String(preview))
+  return post<{ import: GoodreadsReport; preview: boolean }>("/imports/goodreads", body)
+}
 
 export const share = (fields: { url?: string; text?: string; title?: string; locale: string }) =>
   post<ShareAnswer>("/share", fields)

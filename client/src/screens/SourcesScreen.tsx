@@ -46,7 +46,7 @@ function SourceRow({ source }: { source: Source }) {
   const online = useOnline()
   const lng = i18n.language
 
-  let meta = t("sources.never")
+  let meta = t(source.kind === "goodreads" ? "sources.neverImported" : "sources.never")
   if (source.last_sync_at) {
     meta = [t("sources.lastSync", { when: ago(source.last_sync_at, lng) }), source.books_count > 0 && t("count.books", { count: source.books_count })]
       .filter(Boolean)
@@ -69,6 +69,12 @@ function SourceRow({ source }: { source: Source }) {
     action = (
       <button type="button" className="bs-btn bs-btn--secondary" disabled={!online} onClick={() => navigate("/sources/storytel")}>
         {t("sources.litresAction")}
+      </button>
+    )
+  } else if (source.kind === "goodreads") {
+    action = (
+      <button type="button" className="bs-btn bs-btn--secondary" disabled={!online} onClick={() => navigate("/sources/goodreads")}>
+        {t("sources.goodreadsAction")}
       </button>
     )
   } else if (source.kind === "kindle_browser") {

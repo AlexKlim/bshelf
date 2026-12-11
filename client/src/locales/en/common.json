@@ -163,7 +163,8 @@
     "name": {
       "litres": "Litres",
       "storytel": "Storytel",
-      "kindle_browser": "Kindle"
+      "kindle_browser": "Kindle",
+      "goodreads": "Goodreads"
     },
     "never": "Not connected",
     "lastSync": "Last sync {{when}}",
@@ -176,7 +177,9 @@
     "backToSources": "Back to sources",
     "collecting": "Reading the library...",
     "interrupted": "The last sync was interrupted",
-    "kindleSync": "Sync Kindle"
+    "kindleSync": "Sync Kindle",
+    "goodreadsAction": "Import CSV",
+    "neverImported": "No import yet"
   },
   "duplicates": {
     "title": "Possible duplicates",
@@ -484,7 +487,8 @@
     "accepted": "Confirm that you have read this first.",
     "unavailable": "Not available right now. Try later.",
     "not_live": "The sign in has already ended.",
-    "invalid_token": "The link has expired. Try again."
+    "invalid_token": "The link has expired. Try again.",
+    "too_large": "The file is too large."
   },
   "footer": {
     "tagline": "Book Shelf · one shelf for Litres and Kindle"
@@ -663,5 +667,53 @@
       "shelves": "Shelves"
     },
     "customNote": "Your own look now: picking a theme replaces it."
+  },
+  "rating": {
+    "label": "Your rating",
+    "stars_one": "{{count}} star",
+    "stars_other": "{{count}} stars"
+  },
+  "goodreads": {
+    "title": "Import from Goodreads",
+    "how": {
+      "open": "On Goodreads, open",
+      "link": "Import and export",
+      "export": "Press Export Library and download the CSV file when it is ready.",
+      "choose": "Choose that file here. You will see what it holds before anything changes."
+    },
+    "file": "Goodreads export file",
+    "chooseFile": "Choose CSV file",
+    "another": "Choose another file",
+    "reading": "Reading the file...",
+    "previewTitle": "In the file",
+    "doneTitle": "Imported",
+    "preview_one": "{{count}} book in the file: {{added}} new, {{unchanged}} already on the shelf",
+    "preview_other": "{{count}} books in the file: {{added}} new, {{unchanged}} already on the shelf",
+    "done_one": "Added {{count}} book, updated {{updated}}",
+    "done_other": "Added {{count}} books, updated {{updated}}",
+    "status": {
+      "done_one": "{{count}} read",
+      "done_other": "{{count}} read",
+      "in_progress_one": "{{count}} reading",
+      "in_progress_other": "{{count}} reading",
+      "want_one": "{{count}} want",
+      "want_other": "{{count}} want",
+      "owned_one": "{{count}} owned",
+      "owned_other": "{{count}} owned"
+    },
+    "ratings_one": "{{count}} rating",
+    "ratings_other": "{{count}} ratings",
+    "notes_one": "{{count}} review or note",
+    "notes_other": "{{count}} reviews and notes",
+    "skipped_one": "{{count}} row skipped",
+    "skipped_other": "{{count}} rows skipped",
+    "skippedShelves_one": "{{count}} book skipped, it is on the shelf {{shelves}}",
+    "skippedShelves_other": "{{count}} books skipped, they are on the shelves {{shelves}}",
+    "import_one": "Import {{count}} book",
+    "import_other": "Import {{count}} books",
+    "importing": "Importing...",
+    "error": {
+      "invalid": "This is not a Goodreads export. Choose the CSV file from Export Library."
+    }
   }
 }
