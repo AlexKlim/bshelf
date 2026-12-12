@@ -6,7 +6,8 @@ module McpTools
       "with format audio (listening, listened) or ebook (reading, read). " \
       "If the book is already on the shelf, also under a title in another script or a shorter title, a started or " \
       "finished reading is recorded on that book (code updated); a format it does not have yet becomes a new edition. " \
-      "Otherwise nothing changes and code is duplicate with the existing book."
+      "Otherwise nothing changes and code is duplicate with the existing book. " \
+      "To change the status of a book you already found on the shelf, use set_status with its id."
     input_schema(
       properties: {
         title: { type: "string" },

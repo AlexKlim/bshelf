@@ -93,7 +93,7 @@ RSpec.describe "MCP endpoint" do
     it "lists only the tools the token's scopes allow" do
       mcp_call(token, "tools/list")
       expect(json.dig("result", "tools").map { it["name"] })
-        .to match_array(%w[search_shelf list_shelf get_book add_book remove_book reading_stats])
+        .to match_array(%w[search_shelf list_shelf get_book add_book set_status remove_book reading_stats])
 
       mcp_call(mcp_token(user, scopes: "books:read"), "tools/list")
       expect(json.dig("result", "tools").map { it["name"] }).to match_array(%w[search_shelf list_shelf get_book reading_stats])
@@ -183,6 +183,69 @@ RSpec.describe "MCP endpoint" do
       expect(result.dig("structuredContent", "code")).to eq("duplicate")
       expect(existing.editions.count).to eq(2)
       expect(existing.editions.joins(:reading).where(format: "audio").pick("readings.status")).to eq("done")
+    end
+
+    it "sets the status of a book on the shelf by id, adding the edition for a new format" do
+      book = create(:book, user:, title: "Hyperion", format: "ebook", status: "owned")
+
+      result = tool_result(token, "set_status", book_id: book.uuid, status: "in_progress", format: "audio", started_at: "2026-12-01")
+
+      expect(result.dig("structuredContent", "code")).to eq("updated")
+      audio = book.editions.find_by!(format: "audio")
+      expect(audio).to have_attributes(source: "mcp")
+      expect(audio.reading).to have_attributes(status: "in_progress", started_at: Time.zone.parse("2026-12-01"))
+      expect(book.editions.find_by!(format: "ebook").reading.status).to eq("owned")
+    end
+
+    it "dates a new edition's start or finish today when no date is given" do
+      book = create(:book, user:, title: "Piranesi", format: "ebook", status: "owned")
+
+      tool_result(token, "set_status", book_id: book.uuid, status: "done", format: "audio")
+
+      expect(book.editions.find_by!(format: "audio").reading.finished_at.to_date).to eq(Date.current)
+    end
+
+    it "changes the single edition without a format and allows going back to an earlier status" do
+      book = create(:book, user:, title: "Dune", format: "audio", status: "done")
+
+      result = tool_result(token, "set_status", book_id: book.uuid, status: "in_progress")
+
+      expect(result.dig("structuredContent", "code")).to eq("updated")
+      expect(book.editions.sole.reading).to have_attributes(status: "in_progress", started_at: be_present)
+    end
+
+    it "gives the unknown edition the asked format" do
+      book = create(:book, user:, title: "Solaris", format: "unknown", status: "want")
+
+      tool_result(token, "set_status", book_id: book.uuid, status: "in_progress", format: "audio")
+
+      expect(book.editions.sole).to have_attributes(format: "audio")
+      expect(book.editions.sole.reading.status).to eq("in_progress")
+    end
+
+    it "asks for a format when the book has several editions, and never touches another user's book" do
+      book = create(:book, user:, title: "Circe", format: "ebook", status: "owned")
+      AddBook.add_edition(book, format: "audio", status: "want")
+      other = create(:book, title: "Circe", status: "want")
+
+      result = tool_result(token, "set_status", book_id: book.uuid, status: "done")
+      expect(result["isError"]).to be(true)
+      expect(result["structuredContent"]).to include("error" => { "code" => "ambiguous", "field" => "format" })
+      expect(result.dig("structuredContent", "formats")).to match_array(%w[ebook audio])
+
+      result = tool_result(token, "set_status", book_id: other.uuid, status: "done", format: "ebook")
+      expect(result["structuredContent"]).to include("error" => { "code" => "not_found", "field" => "book_id" })
+      expect(other.readings.sole.status).to eq("want")
+    end
+
+    it "refuses set_status to a read-only token" do
+      book = create(:book, user:, title: "Emma", status: "want")
+      read_only = mcp_token(user, scopes: "books:read")
+
+      mcp_call(read_only, "tools/call", { name: "set_status", arguments: { book_id: book.uuid, status: "done" } })
+
+      expect(json["error"]).to be_present
+      expect(book.readings.sole.status).to eq("want")
     end
 
     it "finds a book by a title in the other script" do
