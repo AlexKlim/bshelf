@@ -197,6 +197,14 @@ RSpec.describe "MCP endpoint" do
       expect(book.editions.find_by!(format: "ebook").reading.status).to eq("owned")
     end
 
+    it "dates a new edition's start or finish today when no date is given" do
+      book = create(:book, user:, title: "Piranesi", format: "ebook", status: "owned")
+
+      tool_result(token, "set_status", book_id: book.uuid, status: "done", format: "audio")
+
+      expect(book.editions.find_by!(format: "audio").reading.finished_at.to_date).to eq(Date.current)
+    end
+
     it "changes the single edition without a format and allows going back to an earlier status" do
       book = create(:book, user:, title: "Dune", format: "audio", status: "done")
 

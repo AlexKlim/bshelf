@@ -44,7 +44,8 @@ module McpTools
       if edition.nil?
         return unless format
 
-        return ::AddBook.add_edition(book, format:, status:, source: "mcp", **dates)
+        field = StatusResolver::DEFAULT_DATE[status]
+        return ::AddBook.add_edition(book, format:, status:, source: "mcp", **{ field => Time.current }.compact, **dates)
       end
 
       edition.update!(format:) if format && edition.format == "unknown"
